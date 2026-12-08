@@ -8,14 +8,18 @@
     @apply transition-all duration-150 shadow-[0px_0px_0px_0px_theme(colors.accent)];
     @apply relative top-0 left-0;
 
-    &:hover {
+    &:not([data-disabled]):hover {
       @apply -top-1 -left-1;
       @apply shadow-[4px_4px_0px_0px_theme(colors.accent)];
     }
 
-    &:active {
+    &:not([data-disabled]):active {
       @apply top-0 left-0;
       @apply shadow-[0px_0px_0px_0px_theme(colors.accent)];
+    }
+
+    &[data-disabled] {
+      @apply bg-neutral-300 text-background;
     }
 
     .with-icon {

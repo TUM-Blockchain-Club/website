@@ -1,11 +1,8 @@
 "use client";
 import { motion } from "framer-motion";
 import { Button } from "@/components/button";
-import Link from "next/link";
 import { CalendarHeart, Users, Trophy, Lightbulb, Code, BookText } from "lucide-react";
 import { Fragment, HTMLAttributes, ReactNode } from "react";
-
-const joinApplicationUrl = "https://tally.so/r/Qo2WEk";
 
 
 type CardProps = HTMLAttributes<HTMLDivElement> & {
@@ -234,14 +231,12 @@ export default function MembershipInfo() {
           className="flex flex-col items-center gap-3"
         >
           <div className="flex flex-col items-center gap-3 sm:flex-row">
-            <Button asChild buttonType="cta" className="px-12 py-4 text-lg">
-              <Link href={joinApplicationUrl} target="_blank" rel="noopener noreferrer">
-                Apply Now
-              </Link>
+            <Button type="button" disabled buttonType="cta" className="px-12 py-4 text-lg">
+              Apply Now
             </Button>
           </div>
           <p className="text-center text-sm text-white/80 font-body">
-            Applications are open until Sunday, 15 November 2026, 23:59 CET.
+            Applications closed on Sunday, 15 November 2026, 23:59 CET.
           </p>
         </motion.div>
       </section>

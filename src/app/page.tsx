@@ -83,8 +83,16 @@ export default function Home() {
                 <br /> Less than a corporate
               </h1>
             </div>
-            <div className="relative w-full lg:hidden h-[360px] rounded-2xl overflow-hidden">
-              <Image src="/group_photo.jpeg" alt="Our group photo" fill className="object-cover" />
+            <div className="w-full lg:hidden">
+              <Image
+                src="/group_photo_2026.jpg"
+                alt="Our group photo"
+                width={5013}
+                height={2914}
+                quality={95}
+                className="w-full h-auto rounded-2xl"
+                sizes="100vw"
+              />
             </div>
             <p className="font-body text-center lg:text-start text-md lg:text-lg">
               TUM Blockchain Club is a legally registered non-profit organization under German law and an officially accredited student club at the
@@ -93,8 +101,16 @@ export default function Home() {
               lasting mark on the global blockchain ecosystem.
             </p>
           </div>
-          <div className="relative w-full hidden lg:block h-[720px] mt-20 rounded-2xl overflow-hidden">
-            <Image src="/group_photo.jpeg" alt="Our group photo" fill className="object-cover" />
+          <div className="w-full hidden lg:block mt-20">
+            <Image
+              src="/group_photo_2026.jpg"
+              alt="Our group photo"
+              width={5013}
+              height={2914}
+              quality={95}
+              className="w-full h-auto rounded-2xl"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+            />
           </div>
         </section>
       </Container>

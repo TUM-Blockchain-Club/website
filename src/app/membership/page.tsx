@@ -3,10 +3,7 @@ import Image from 'next/image';
 import  MembershipInfo from "./info/info";
 import FAQ from "./faq/faq";
 // import ContactPage from "./contact/contact_page";
-import Link from "next/link";
 import { Button } from "@/components/button";
-
-const joinApplicationUrl = "https://tally.so/r/Qo2WEk";
 
 export default async function MembershipPage() {
     return (
@@ -24,11 +21,17 @@ export default async function MembershipPage() {
               <p className="text-white text-md lg:text-lg text-center font-body tracking-wide">
                 Our membership is open to all university students in Munich!
               </p>
-              <div className="relative w-full lg:hidden h-[360px] rounded-2xl overflow-hidden mt-8 mb-12 lg:mb-0">
-                <Image src="/group_photo.jpeg" alt="Our group photo" fill className="object-cover" />
-              </div>
-              <div className="relative w-full hidden lg:block h-[720px] mt-8 mb-12 lg:mb-0 rounded-2xl overflow-hidden">
-                <Image src="/group_photo.jpeg" alt="Our group photo" fill className="object-cover" />
+              <div className="w-full mt-8 mb-12 lg:mb-0">
+                <Image
+                  src="/group_photo_2026.jpg"
+                  alt="Our group photo"
+                  width={5013}
+                  height={2914}
+                  quality={95}
+                  className="w-full h-auto rounded-2xl"
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  preload
+                />
               </div>
             </div>
           </section>
@@ -36,17 +39,16 @@ export default async function MembershipPage() {
         <div className="flex flex-col items-center gap-3 px-4">
           <div className="flex flex-col items-center gap-3 sm:flex-row">
             <Button
-              asChild
+              type="button"
+              disabled
               buttonType="cta"
               className="px-8 py-4 text-xl justify-center mx-auto"
             >
-              <Link href={joinApplicationUrl} target="_blank" rel="noopener noreferrer">
-                Apply Now
-              </Link>
+              Apply Now
             </Button>
           </div>
           <p className="text-center text-sm text-white/80 font-body">
-            Applications are open until Sunday, 15 November 2026, 23:59 CET.
+            Applications closed on Sunday, 15 November 2026, 23:59 CET.
           </p>
         </div>
         <Container asChild className="py-0 mt-0 xl:mt-24">
