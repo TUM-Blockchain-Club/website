@@ -9,3 +9,4 @@ The team page is a client component, so everything passed to it is readable in t
 - Social fields may hold a full URL, an address without `https://` or a handle. They are turned into profile URLs on the server, and values that cannot be are dropped.
 - Only the original profile picture is downloaded at build time. The page never displayed the resized copies, and downloading them pushed `/about` past the 60 second static generation limit.
 - `/about` is built statically, so Strapi changes appear only after a redeploy.
+- Card order (`Team.tsx`): President, Vice President, the rest of the board, then by status (advisor, core, honorary, alumni). Within each group members with a profile picture come first, and ties keep Strapi's name order.

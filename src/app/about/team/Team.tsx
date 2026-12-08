@@ -50,7 +50,8 @@ export const OurTeam = ({ members }: OurTeamProps) => {
           return statusA - statusB;
       }
 
-      return 0;
+      // Within a group, members with a photo come first. Ties keep Strapi's name order.
+      return Number(!a.profile_picture) - Number(!b.profile_picture);
     });
   }, [selectedDepartment, members]);
 
