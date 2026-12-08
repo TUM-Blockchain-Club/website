@@ -23,12 +23,15 @@ export const OurTeam = ({ members }: OurTeamProps) => {
   }, [members]);
 
   const filteredMembers = useMemo(() => {
+    // President, then Vice President, then the rest of the board.
+    const boardRank = (member: PublicMember) =>
+      member.title === 'President' ? 0 : member.title === 'Vice President' ? 1 : member.is_board ? 2 : 3;
+
     // fetchMembers already limits the list to publicly visible statuses.
     return members.filter(member =>
       !selectedDepartment || member.departments.some(dep => dep.name === selectedDepartment)
     ).sort((a, b) => {
-      if (a.is_board && !b.is_board) return -1;
-      if (!a.is_board && b.is_board) return 1;
+      if (boardRank(a) !== boardRank(b)) return boardRank(a) - boardRank(b);
 
       const statusOrder: Record<string, number> = {
         advisor: 1,

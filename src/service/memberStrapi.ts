@@ -100,10 +100,16 @@ export interface Member {
 // page source. Add a field here only if the page displays it.
 export type PublicDepartment = Pick<Department, "name" | "short_name" | "description">;
 
+// The member database keeps these titles in the department field, so Strapi holds
+// them as departments. The website shows them as a title, not as a department.
+export type BoardTitle = "President" | "Vice President";
+const BOARD_TITLES: readonly string[] = ["President", "Vice President"] satisfies BoardTitle[];
+
 export type PublicMember = Pick<Member, "id" | "name" | "is_board" | "membership_status"> & {
     profile_picture: Pick<ProfilePicture, "url"> | null;
     social_media: SocialMedia[];
     departments: Pick<Department, "name" | "short_name">[];
+    title?: BoardTitle;
 };
 
 const PUBLIC_STATUSES: readonly string[] = ["core", "trainees", "alumni", "advisor", "supporting", "honorary"];
@@ -113,16 +119,45 @@ const PUBLIC_PLATFORMS: readonly string[] = ["github", "linkedin", "twitter", "x
 const isPublicMember = (member: Member) =>
     PUBLIC_STATUSES.includes(member.membership_status ?? "");
 
+const PROFILE_BASE_URLS: Record<string, string> = {
+    github: "https://github.com/",
+    linkedin: "https://www.linkedin.com/in/",
+    twitter: "https://x.com/",
+    x: "https://x.com/",
+    "x (twitter)": "https://x.com/",
+    facebook: "https://www.facebook.com/",
+    instagram: "https://www.instagram.com/",
+    youtube: "https://www.youtube.com/@",
+    tiktok: "https://www.tiktok.com/@",
+};
+
+// Social fields are free text: full URLs, addresses without "https://" and bare
+// handles all occur. Returns null when no profile address can be derived.
+const toProfileUrl = (platform: string, value: string) => {
+    const text = value.trim();
+    if (/^https?:\/\//i.test(text)) return text;
+    if (/^(www\.|([\w-]+\.)+[a-z]{2,}\/)/i.test(text)) return `https://${text}`;
+
+    const handle = text.startsWith("@") ? text.slice(1).split(/\s/)[0] : text;
+    const baseUrl = PROFILE_BASE_URLS[platform.toLowerCase()];
+    return baseUrl && /^[\w.-]*[a-z0-9][\w.-]*$/i.test(handle) ? baseUrl + handle : null;
+};
+
 const toPublicMember = (member: Member): PublicMember => ({
     id: member.id,
     name: member.name,
     is_board: member.is_board,
     membership_status: member.membership_status,
     profile_picture: member.profile_picture ? { url: member.profile_picture.url } : null,
-    social_media: (member.social_media ?? [])
-        .filter(({ platform }) => PUBLIC_PLATFORMS.includes(platform?.toLowerCase() ?? ""))
-        .map(({ id, platform, link }) => ({ id, platform, link })),
-    departments: (member.departments ?? []).map(({ name, short_name }) => ({ name, short_name })),
+    social_media: (member.social_media ?? []).flatMap(({ id, platform, link }) => {
+        if (!platform || !PUBLIC_PLATFORMS.includes(platform.toLowerCase())) return [];
+        const url = toProfileUrl(platform, link ?? "");
+        return url ? [{ id, platform, link: url }] : [];
+    }),
+    departments: (member.departments ?? [])
+        .filter(({ name }) => !BOARD_TITLES.includes(name))
+        .map(({ name, short_name }) => ({ name, short_name })),
+    title: member.departments?.find(({ name }) => BOARD_TITLES.includes(name))?.name as BoardTitle | undefined,
 });
 
 const CACHE_DURATION_DAYS = Number(process.env.IMAGE_CACHE_DURATION_DAYS) || 1;
@@ -174,7 +209,9 @@ export const fetchDepartments = async () : Promise<PublicDepartment[]> => {
         return [];
     }
 
-    return departments.map(({ name, short_name, description }) => ({ name, short_name, description }));
+    return departments
+        .filter(({ name }) => !BOARD_TITLES.includes(name))
+        .map(({ name, short_name, description }) => ({ name, short_name, description }));
 }
 
 export const fetchMembers = async () : Promise<PublicMember[]> => {    

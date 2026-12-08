@@ -74,7 +74,7 @@ export const MemberCard = React.forwardRef<HTMLDivElement, MemberCardProps>(({ m
         <div className="flex flex-row lg:flex-col items-center w-64 lg:w-60 h-auto lg:h-96 relative lg:opacity-80 hover:opacity-100 lg:scale-95 hover:scale-100 transition-all duration-200 font-body text-foreground ease-in-out border p-4 rounded-xl lg:pt-16 before:none lg:before:content-[''] lg:before:absolute lg:before:top-4 lg:before:left-1/2 lg:before:w-10 lg:before:h-2 lg:before:bg-background lg:before:border lg:before:rounded-full lg:before:scale-x-[-1] lg:before:scale-y-100 lg:before:translate-x-[-50%] lg:before:translate-y-[-50%] lg:before:z-[-1] gap-6" ref={ref}>
             {/* Ribbons */}
             <div className="absolute top-3 right-0 flex flex-col gap-1 items-end justify-end">
-                {member.is_board && <Ribbon text="Board" color="blue" />}
+                {(member.title || member.is_board) && <Ribbon text={member.title ?? "Board"} color="blue" />}
                 {member.membership_status === 'advisor' && <Ribbon text="Advisor" color="green" />}
                 {member.membership_status === 'alumni' && <Ribbon text="Alumni" color="gray" />}
                 {member.membership_status === 'honorary' && <Ribbon text="Honorary" color="orange" />}
