@@ -95,6 +95,36 @@ export interface Member {
     social_media?: SocialMedia[];
     departments?: Department[];
 }
+
+// Pages pass this data to client components, so all of it ends up in the public
+// page source. Add a field here only if the page displays it.
+export type PublicDepartment = Pick<Department, "name" | "short_name" | "description">;
+
+export type PublicMember = Pick<Member, "id" | "name" | "is_board" | "membership_status"> & {
+    profile_picture: Pick<ProfilePicture, "url"> | null;
+    social_media: SocialMedia[];
+    departments: Pick<Department, "name" | "short_name">[];
+};
+
+const PUBLIC_STATUSES: readonly string[] = ["core", "trainees", "alumni", "advisor", "supporting", "honorary"];
+// The platforms MemberCard has an icon for.
+const PUBLIC_PLATFORMS: readonly string[] = ["github", "linkedin", "twitter", "x", "x (twitter)", "facebook", "instagram", "youtube", "tiktok"];
+
+const isPublicMember = (member: Member) =>
+    PUBLIC_STATUSES.includes(member.membership_status ?? "");
+
+const toPublicMember = (member: Member): PublicMember => ({
+    id: member.id,
+    name: member.name,
+    is_board: member.is_board,
+    membership_status: member.membership_status,
+    profile_picture: member.profile_picture ? { url: member.profile_picture.url } : null,
+    social_media: (member.social_media ?? [])
+        .filter(({ platform }) => PUBLIC_PLATFORMS.includes(platform?.toLowerCase() ?? ""))
+        .map(({ id, platform, link }) => ({ id, platform, link })),
+    departments: (member.departments ?? []).map(({ name, short_name }) => ({ name, short_name })),
+});
+
 const CACHE_DURATION_DAYS = Number(process.env.IMAGE_CACHE_DURATION_DAYS) || 1;
 const CACHE_DURATION_MS = CACHE_DURATION_DAYS * 24 * 60 * 60 * 1000;
 const STRAPI_API_URL = "https://strapi.rbg.tum-blockchain.com";
@@ -119,7 +149,7 @@ const handleStrapiError = (error: unknown, resource: string) => {
     console.warn(`Could not fetch ${resource} from Strapi:`, error);
 };
 
-export const fetchDepartments = async () : Promise<Department[]> => {
+export const fetchDepartments = async () : Promise<PublicDepartment[]> => {
     const headers = getStrapiHeaders();
     if (!headers) return [];
 
@@ -130,7 +160,7 @@ export const fetchDepartments = async () : Promise<Department[]> => {
     try {
         do {
             const res = await axios.get(
-                `${STRAPI_API_URL}/api/Departments?sort=name:asc&pagination[page]=${page}&pagination[pageSize]=25&populate=head`,
+                `${STRAPI_API_URL}/api/Departments?sort=name:asc&pagination[page]=${page}&pagination[pageSize]=25`,
                 { headers }
             )
 
@@ -144,14 +174,14 @@ export const fetchDepartments = async () : Promise<Department[]> => {
         return [];
     }
 
-    return departments;
+    return departments.map(({ name, short_name, description }) => ({ name, short_name, description }));
 }
 
-export const fetchMembers = async () : Promise<Member[]> => {    
+export const fetchMembers = async () : Promise<PublicMember[]> => {    
     const headers = getStrapiHeaders();
     if (!headers) return [];
 
-    const members: Member[] = [];
+    const members: PublicMember[] = [];
 
     let hasMore = true;
     let page = 1;
@@ -162,11 +192,12 @@ export const fetchMembers = async () : Promise<Member[]> => {
                 { headers }
             )
 
-            for (const member of res.data.data) {
+            for (const member of res.data.data as Member[]) {
+                if (!isPublicMember(member)) continue;
                 if (member.profile_picture) {
                     await downloadProfilePicture(member);
                 }
-                members.push(member);
+                members.push(toPublicMember(member));
             }
             
             hasMore = res.data.meta.pagination.page < res.data.meta.pagination.pageCount;
@@ -228,47 +259,6 @@ const downloadProfilePicture = async (member: Member) => {
 
             const publicUrl = `/members/${fileName}`;
             member.profile_picture.url = publicUrl;
-        }
-
-        if (member.profile_picture.formats) {
-            const formats = member.profile_picture.formats;
-            const formatSizes = ['thumbnail', 'small', 'medium', 'large'] as const;
-            
-            for (const size of formatSizes) {
-                if (formats[size]) {
-                    // Download and save each format
-                    const formatFileName = `${member.documentId}_${size}${ext}`;
-                    const formatFilePath = path.join(membersDir, formatFileName);
-                    const fmtPublicUrl = `/members/${formatFileName}`;
-            
-                    if (fs.existsSync(formatFilePath)) {
-                        const { mtimeMs } = fs.statSync(formatFilePath);
-                        if (Date.now() - mtimeMs < CACHE_DURATION_MS) {
-                            formats[size].url = fmtPublicUrl;
-                            continue;
-                        } else {
-                            fs.unlinkSync(formatFilePath);
-                        }
-                    }
-            
-                    const formatResponse = await axios({
-                        url: STRAPI_API_URL + formats[size].url,
-                        method: 'GET',
-                        responseType: 'stream'
-                    });
-                    
-                    const formatWriter = fs.createWriteStream(formatFilePath);
-                    formatResponse.data.pipe(formatWriter);
-                    
-                    await new Promise<void>((resolve, reject) => {
-                        formatWriter.on('finish', () => resolve());
-                        formatWriter.on('error', reject);
-                    });
-                    
-                    // Update URL
-                    formats[size].url = `/members/${formatFileName}`;
-                }
-            }
         }
     
     } catch (error) {

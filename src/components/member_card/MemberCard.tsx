@@ -1,5 +1,5 @@
 import React from "react";
-import { Member } from "@/service/memberStrapi";
+import { PublicMember } from "@/service/memberStrapi";
 import Image from "next/image";
 import Link from "next/link";
 import * as Avatar from "@radix-ui/react-avatar";
@@ -9,7 +9,7 @@ import classNames from "classnames";
 import { cva } from "class-variance-authority";
 
 export interface MemberCardProps {
-    member: Member;
+    member: PublicMember;
 }
 
 const getInitials = (name: string): string => {

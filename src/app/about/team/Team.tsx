@@ -3,11 +3,11 @@
 // Add these to the top of your file
 import React, { useState, useMemo } from 'react';
 import { MemberCard } from '@/components/member_card/MemberCard';
-import { Member, Department } from '@/service/memberStrapi';
+import { PublicMember, PublicDepartment } from '@/service/memberStrapi';
 
 export interface OurTeamProps {
-  members: Member[];
-  departments: Department[];
+  members: PublicMember[];
+  departments: PublicDepartment[];
 }
 
 export const OurTeam = ({ members }: OurTeamProps) => {
@@ -17,21 +17,16 @@ export const OurTeam = ({ members }: OurTeamProps) => {
   const allDepartments: string[] = useMemo(() => {
     const deps: Set<string> = new Set();
     members.forEach(member =>
-      member.departments?.forEach((dep: Department) => deps.add(dep.name))
+      member.departments.forEach(dep => deps.add(dep.name))
     );
     return Array.from(deps).sort();
   }, [members]);
 
   const filteredMembers = useMemo(() => {
-    return members.filter(member => {
-      const allowedStatuses = ['core', 'trainees', 'alumni', 'advisor', 'supporting', 'honorary'];
-      const isMemberActive = member.membership_status && allowedStatuses.includes(member.membership_status);
-      const memberDepartments = member.departments?.map(dep => dep.name) || [];
-      const matchesDepartment = selectedDepartment
-        ? memberDepartments.includes(selectedDepartment)
-        : true;
-      return isMemberActive && matchesDepartment;
-    }).sort((a, b) => {
+    // fetchMembers already limits the list to publicly visible statuses.
+    return members.filter(member =>
+      !selectedDepartment || member.departments.some(dep => dep.name === selectedDepartment)
+    ).sort((a, b) => {
       if (a.is_board && !b.is_board) return -1;
       if (!a.is_board && b.is_board) return 1;
 

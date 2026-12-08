@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Department } from '@/service/memberStrapi';
+import { PublicDepartment } from '@/service/memberStrapi';
 import { Accordion } from '@/components/accordion/Accordion';
 import ClubStructureDiagram from './diagram';
 
 
 export interface ClubStructureProps {
-  departments: Department[];
+  departments: PublicDepartment[];
 }
 
 const ClubStructure = ({ departments }: ClubStructureProps) => {
