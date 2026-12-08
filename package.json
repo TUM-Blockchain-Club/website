@@ -61,5 +61,16 @@
     "extends": [
       "plugin:storybook/recommended"
     ]
+  },
+  "overrides": {
+    "@storybook/builder-webpack5": {
+      "webpack-dev-middleware": "^7.4.6"
+    },
+    "@storybook/react-docgen-typescript-plugin": {
+      "flat-cache": "^4.0.1"
+    },
+    "fork-ts-checker-webpack-plugin": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
