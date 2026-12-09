@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { PublicDepartment } from '@/service/memberStrapi';
+import { PublicDepartment } from '@/service/memberData';
 import { Accordion } from '@/components/accordion/Accordion';
 import ClubStructureDiagram from './diagram';
 

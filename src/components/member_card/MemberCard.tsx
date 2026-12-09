@@ -1,5 +1,5 @@
 import React from "react";
-import { PublicMember } from "@/service/memberStrapi";
+import { PublicMember } from "@/service/memberData";
 import Image from "next/image";
 import Link from "next/link";
 import * as Avatar from "@radix-ui/react-avatar";

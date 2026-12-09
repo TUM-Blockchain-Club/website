@@ -3,7 +3,7 @@
 // Add these to the top of your file
 import React, { useState, useMemo } from 'react';
 import { MemberCard } from '@/components/member_card/MemberCard';
-import { PublicMember, PublicDepartment } from '@/service/memberStrapi';
+import { PublicMember, PublicDepartment } from '@/service/memberData';
 
 export interface OurTeamProps {
   members: PublicMember[];
@@ -36,11 +36,8 @@ export const OurTeam = ({ members }: OurTeamProps) => {
       const statusOrder: Record<string, number> = {
         advisor: 1,
         core: 2,
-        trainees: 2,
         honorary: 3,
-        supporting: 3,
         alumni: 4,
-        passive: 5
       };
 
       const statusA = a.membership_status ? (statusOrder[a.membership_status] ?? 99) : 99;
@@ -50,7 +47,7 @@ export const OurTeam = ({ members }: OurTeamProps) => {
           return statusA - statusB;
       }
 
-      // Within a group, members with a photo come first. Ties keep Strapi's name order.
+      // Within a group, members with a photo come first. Ties keep the database name order.
       return Number(!a.profile_picture) - Number(!b.profile_picture);
     });
   }, [selectedDepartment, members]);

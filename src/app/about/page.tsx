@@ -1,12 +1,12 @@
 import { Container } from "@/components/container";
-import { fetchMembers, fetchDepartments } from "@/service/memberStrapi";
+import { fetchMembers, fetchDepartments } from "@/service/memberData";
 import ClubStructure from "./club-structure/ClubStructure";
 import Timeline from "./timeline/Timeline";
 import OurTeam from "./team/Team";
 
 export default async function AboutPage() {
-  const members = await fetchMembers();
   const departments = await fetchDepartments();
+  const members = await fetchMembers(departments);
 
   return (
     <div>
