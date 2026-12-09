@@ -1,4 +1,5 @@
 import { Container } from "@/components/container";
+import Image from "next/image";
 import { fetchMembers, fetchDepartments } from "@/service/memberData";
 import ClubStructure from "./club-structure/ClubStructure";
 import Timeline from "./timeline/Timeline";
@@ -22,6 +23,18 @@ export default async function AboutPage() {
               community of academics, students and professionals supporting <br />
               each other on their missions to use blockchain for good.
             </p>
+          </div>
+          <div className="w-full mt-10 lg:mt-14">
+            <Image
+              src="/group_photo_stage.jpg"
+              alt="TUM Blockchain Club group photo"
+              width={796}
+              height={308}
+              quality={95}
+              className="w-full h-auto rounded-2xl"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              preload
+            />
           </div>
         </section>
       </Container>

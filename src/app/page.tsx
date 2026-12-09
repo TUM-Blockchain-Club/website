@@ -85,10 +85,10 @@ export default function Home() {
             </div>
             <div className="w-full lg:hidden">
               <Image
-                src="/group_photo_2026.jpg"
-                alt="Our group photo"
-                width={5013}
-                height={2914}
+                src="/group_photo_stage.jpg"
+                alt="TUM Blockchain Club group photo"
+                width={796}
+                height={308}
                 quality={95}
                 className="w-full h-auto rounded-2xl"
                 sizes="100vw"
@@ -103,10 +103,10 @@ export default function Home() {
           </div>
           <div className="w-full hidden lg:block mt-20">
             <Image
-              src="/group_photo_2026.jpg"
-              alt="Our group photo"
-              width={5013}
-              height={2914}
+              src="/group_photo_stage.jpg"
+              alt="TUM Blockchain Club group photo"
+              width={796}
+              height={308}
               quality={95}
               className="w-full h-auto rounded-2xl"
               sizes="(max-width: 1024px) 100vw, 1024px"
