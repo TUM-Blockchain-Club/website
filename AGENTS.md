@@ -4,7 +4,7 @@
 
 - `src/app/` contains Next.js App Router layouts and pages.
 - `src/components/` contains shared UI components such as the header, footer, buttons, accordions, and dialogs.
-- `src/service/` contains Strapi-facing service helpers.
+- `src/service/` contains server-side data service helpers (e.g. `memberData.ts`, which fetches `/about` data at build time from Supabase `public_members` and `cms_departments` using server-only `SUPABASE_URL` and `SUPABASE_ANON_KEY`, copies profile pictures into `public/members/`, and fails the production build rather than shipping an empty team page; `/about` is rebuilt on deploy).
 - `src/stories/` contains Storybook stories.
 - `public/` contains static assets served by Next.js.
 - `docs/` contains agent-facing notes about meaningful changes.
