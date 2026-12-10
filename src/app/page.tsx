@@ -87,8 +87,8 @@ export default function Home() {
               <Image
                 src="/group_photo_stage.jpg"
                 alt="TUM Blockchain Club group photo"
-                width={796}
-                height={308}
+                width={4329}
+                height={1676}
                 quality={95}
                 className="w-full h-auto rounded-2xl"
                 sizes="100vw"
@@ -105,8 +105,8 @@ export default function Home() {
             <Image
               src="/group_photo_stage.jpg"
               alt="TUM Blockchain Club group photo"
-              width={796}
-              height={308}
+              width={4329}
+              height={1676}
               quality={95}
               className="w-full h-auto rounded-2xl"
               sizes="(max-width: 1024px) 100vw, 1024px"
