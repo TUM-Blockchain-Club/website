@@ -187,7 +187,6 @@ export const CTA = {
   becomePartner: { label: "Become a partner", href: LINKS.partnerForm },
   meetTheTeam: { label: "Meet the team", href: "/about#team" },
   howToJoin: { label: "How to join", href: "/membership" },
-  emailPartnerships: { label: "Email our partnerships team", href: `mailto:${CONTACT.partnerships}` },
 } satisfies Record<string, CtaLink>;
 
 /* -------------------------------------------------------------------------- */
@@ -202,44 +201,44 @@ export interface SiteImage {
 }
 
 export const PHOTOS = {
-  tbc26Fireside: {
-    src: "/images/2026/tbc26-fireside.webp",
-    alt: "A TUM Blockchain Club speaker and Ledger in a fireside chat on the Nakamoto Stage at the TUM Blockchain Conference 2026",
-    width: 2400,
-    height: 1601,
+  teamBanner: {
+    src: "/images/shared/team-banner.webp",
+    alt: `${BRAND_NAME} team on stage at the TUM Blockchain Conference 2026`,
+    width: 2560,
+    height: 991,
   },
-  tbc26Hackathon: {
-    src: "/images/2026/tbc26-hackathon.webp",
+  conferenceTab: {
+    src: "/images/home/tab-conference.webp",
+    alt: "A full audience on the main floor and staircase at the TUM Blockchain Conference 2026",
+    width: 2400,
+    height: 1602,
+  },
+  hackathonTab: {
+    src: "/images/home/tab-hackathon.webp",
     alt: "A participant building on his laptop at the TUM Blockchain Hackathon 2026",
     width: 2400,
     height: 1799,
   },
   tradingChallenge: {
-    src: "/images/2026/trading-challenge-2027.webp",
+    src: "/images/shared/trading-challenge.webp",
     alt: "Illustration of a rising candlestick chart in the TBC Trading Challenge colors",
     width: 2000,
     height: 1250,
   },
-  tbc26Staircase: {
-    src: "/images/2026/tbc26-staircase.webp",
+  eventCardTbc26: {
+    src: "/images/events/card-tbc26.webp",
     alt: "Attendees sitting on the venue staircase at the TUM Blockchain Conference 2026",
     width: 1600,
     height: 1066,
   },
-  tbc26Venue: {
-    src: "/images/2026/tbc26-venue.webp",
-    alt: "House of Communication with its illuminated ceiling and the TUM Blockchain Conference 2026 banner",
-    width: 800,
-    height: 800,
-  },
-  tbc26HackathonStage: {
-    src: "/images/2026/tbc26-hackathon-stage.webp",
+  eventCardHackathon2026: {
+    src: "/images/events/card-hackathon-2026.webp",
     alt: "Participants celebrating on the hackathon stage at the TUM Blockchain Hackathon 2026",
     width: 1600,
     height: 1068,
   },
-  onboardingGroup: {
-    src: "/images/2026/onboarding-ws2627-group.webp",
+  membershipGroup: {
+    src: "/images/membership/group-photo.webp",
     alt: "TUM Blockchain Club members at the WiSe 2026/27 onboarding weekend",
     width: 2560,
     height: 1169,
@@ -294,13 +293,13 @@ export const VISION_TABS: VisionTab[] = [
     title: "TUM Blockchain Conference",
     text: "Our flagship conference. TBC26 (29 to 31 October 2026, House of Communication, Munich) combined a Conference Day, a Digital Assets Day curated by Bundesblock and a two-day hackathon, with 150+ speakers.",
     link: { label: "Visit TBC26", href: LINKS.conference },
-    image: PHOTOS.tbc26Fireside.src,
+    image: PHOTOS.conferenceTab.src,
   },
   {
     title: "Hackathon",
     text: "We host our own: the TUM Blockchain Hackathon 2026 brought builders to the conference floor for two days, with EUR 12,000+ in prizes and USD 16,000 in audit credits across four tracks. Our members also compete at hackathons across Europe.",
     link: { label: "See the winners", href: LINKS.hackathon },
-    image: PHOTOS.tbc26Hackathon.src,
+    image: PHOTOS.hackathonTab.src,
   },
   {
     title: "Trading Challenge 2027",
@@ -312,13 +311,13 @@ export const VISION_TABS: VisionTab[] = [
     title: "Industry Projects",
     text: "Every semester, student teams work on 3-month Web3 projects with partners such as Bosch, Deloitte, PwC, Munich Re and Börse Stuttgart.",
     link: { label: "For companies", href: LINKS.industry },
-    image: "/industry_kickoff.jpg",
+    image: "/images/home/tab-industry-projects.webp",
   },
   {
     title: "Blockchain Fundamentals",
     text: "Web3 Talents, our free peer-led program: 20 weeks, 10 topics from Bitcoin to DeFi, weekly expert lectures, open to everyone.",
     link: { label: "Web3 Talents", href: LINKS.web3Talents },
-    image: "/bootcamp.jpg",
+    image: "/images/home/tab-blockchain-fundamentals.webp",
   },
 ];
 
@@ -391,14 +390,14 @@ export const RECENT_EVENTS: ClubEvent[] = [
     when: "29 to 31 October 2026 · House of Communication, Munich",
     href: LINKS.conference,
     linkLabel: "Visit TBC26",
-    image: PHOTOS.tbc26Staircase,
+    image: PHOTOS.eventCardTbc26,
   },
   {
     title: "TUM Blockchain Hackathon 2026",
     when: "30 to 31 October 2026 · Winners and photos",
     href: LINKS.hackathon,
     linkLabel: "See the winners",
-    image: PHOTOS.tbc26HackathonStage,
+    image: PHOTOS.eventCardHackathon2026,
   },
   {
     title: "Fragmentation Hub at Devcon 8",

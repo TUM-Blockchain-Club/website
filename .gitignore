@@ -45,3 +45,6 @@ next-env.d.ts
 
 # member images
 public/members
+
+# raw photo originals (full size, with EXIF/GPS); the site uses the processed copies in public/images
+/public/originals/

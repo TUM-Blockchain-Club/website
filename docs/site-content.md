@@ -17,3 +17,13 @@ Shared UI added with this content model:
 - `NewsletterSignup` appears only in the footer (`id="newsletter"`), posts to `/api/newsletter` with the honeypot field as before, and uses unique field ids.
 - `CtaPair`: solid `cta` plus `outline` Button, same height, stacked on mobile.
 - The Vision tabs show the active image in color and inactive ones in grayscale.
+
+## Images
+
+Processed images live in `public/images/`, one folder per page and named after the slot they fill:
+
+- `home/tab-*.webp`: Vision tab images (conference, hackathon, industry projects, blockchain fundamentals).
+- `shared/`: images used in more than one place (`team-banner.webp` on the homepage and About, `trading-challenge.webp` in the tabs and on Events).
+- `events/card-*.webp`, `membership/group-photo.webp`, `wall/*.webp` (photo wall, named after the event), `partners/` (logos).
+
+Raw originals go in `public/originals/`, named after the image made from them. That folder is git-ignored because originals are large and carry EXIF/GPS data; only processed copies (metadata stripped, WebP quality 90) are committed.

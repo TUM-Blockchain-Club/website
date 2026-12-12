@@ -34,10 +34,10 @@ export default async function MembershipPage() {
               </p>
               <div className="w-full mt-8 mb-12 lg:mb-0">
                 <Image
-                  src={PHOTOS.onboardingGroup.src}
-                  alt={PHOTOS.onboardingGroup.alt}
-                  width={PHOTOS.onboardingGroup.width}
-                  height={PHOTOS.onboardingGroup.height}
+                  src={PHOTOS.membershipGroup.src}
+                  alt={PHOTOS.membershipGroup.alt}
+                  width={PHOTOS.membershipGroup.width}
+                  height={PHOTOS.membershipGroup.height}
                   quality={95}
                   className="w-full h-auto rounded-2xl"
                   sizes="(max-width: 1024px) 100vw, 1024px"

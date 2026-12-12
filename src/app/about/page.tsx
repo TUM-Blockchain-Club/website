@@ -4,7 +4,7 @@ import Image from "next/image";
 import { fetchMembers, fetchDepartments } from "@/service/memberData";
 import ClubStructure from "./club-structure/ClubStructure";
 import OurTeam from "./team/Team";
-import { BRAND_NAME } from "@/content/site";
+import { PHOTOS } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -33,10 +33,10 @@ export default async function AboutPage() {
           </div>
           <div className="w-full mt-10 lg:mt-14">
             <Image
-              src="/group_photo_stage.jpg"
-              alt={`${BRAND_NAME} group photo`}
-              width={4329}
-              height={1676}
+              src={PHOTOS.teamBanner.src}
+              alt={PHOTOS.teamBanner.alt}
+              width={PHOTOS.teamBanner.width}
+              height={PHOTOS.teamBanner.height}
               quality={95}
               className="w-full h-auto rounded-2xl"
               sizes="(max-width: 1024px) 100vw, 1024px"

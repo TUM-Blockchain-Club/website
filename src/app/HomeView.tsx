@@ -10,6 +10,7 @@ import {
   CTA,
   DEPARTMENTS,
   FEATURED_PARTNERS,
+  PHOTOS,
   PHOTO_WALL,
   TUM_RANKING,
 } from "@/content/site";
@@ -59,10 +60,10 @@ export function HomeView({ activeMembers }: HomeViewProps) {
             </div>
             <div className="w-full lg:hidden">
               <Image
-                src="/group_photo_stage.jpg"
-                alt={`${BRAND_NAME} group photo`}
-                width={4329}
-                height={1676}
+                src={PHOTOS.teamBanner.src}
+                alt={PHOTOS.teamBanner.alt}
+                width={PHOTOS.teamBanner.width}
+                height={PHOTOS.teamBanner.height}
                 quality={95}
                 className="w-full h-auto rounded-2xl"
                 sizes="100vw"
@@ -77,10 +78,10 @@ export function HomeView({ activeMembers }: HomeViewProps) {
           </div>
           <div className="w-full hidden lg:block mt-20">
             <Image
-              src="/group_photo_stage.jpg"
-              alt={`${BRAND_NAME} group photo`}
-              width={4329}
-              height={1676}
+              src={PHOTOS.teamBanner.src}
+              alt={PHOTOS.teamBanner.alt}
+              width={PHOTOS.teamBanner.width}
+              height={PHOTOS.teamBanner.height}
               quality={95}
               className="w-full h-auto rounded-2xl"
               sizes="(max-width: 1024px) 100vw, 1024px"
@@ -143,7 +144,7 @@ export function HomeView({ activeMembers }: HomeViewProps) {
               driven by a team of dedicated TUM students. Our members are distinguished by their excellence in the field,
               embodying the problem-solving spirit and innovative thinking that TUM is renowned for. {TUM_RANKING}
             </p>
-            <CtaPair primary={CTA.becomePartner} secondary={CTA.emailPartnerships} className="mt-10 lg:mt-3" />
+            <CtaPair primary={CTA.becomePartner} className="mt-10 lg:mt-3" />
           </div>
         </section>
       </Container>
