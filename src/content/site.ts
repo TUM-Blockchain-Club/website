@@ -98,14 +98,20 @@ export const DEPARTMENTS = [
 export type DepartmentName = (typeof DEPARTMENTS)[number];
 
 /**
- * Shown when a department has no description in the member data (cms_departments).
- * A description entered in the database takes precedence.
+ * Department descriptions maintained by the website. They take precedence over
+ * cms_departments.description, which is outdated or empty for these departments.
+ * Departments not listed here use the database text.
  */
 export const DEPARTMENT_DESCRIPTIONS: Partial<Record<DepartmentName, string>> = {
+  "External Affairs":
+    "The External Affairs department expands and maintains the club's network through outreach and partnership development. This includes engaging with university clubs, securing and maintaining partnerships with companies and Web3 startups, exploring new collaboration opportunities and fundraising for the TUM Blockchain Conference. The department also runs the TBC Trading Challenge, a worldwide mock trading competition. We are blockchain agnostic and look for long-term partnerships that fit the club's mission to advance the student blockchain ecosystem.",
+  "IT & Development":
+    "The IT & Development department builds and runs the club's platforms and infrastructure: the website, the membership platform and access management, and this term the platform for the TBC Trading Challenge. The department also runs technical workshops on Ethereum and the EVM. Join us if you want to build and run software that the whole club uses.",
   // Source: Research recruiting brief in Notion (March 2026). Confirm with the Research lead.
   Research:
     "The Research department connects students with academic and industry research. In part-time collaborations with universities, research institutes and companies, small teams of mostly master's students work on open research problems with the goal of publishing an academic paper. Current collaborations cover cryptography and distributed systems: with the Institute for Network Architectures and Services on a protocol that keeps blockchain transactions private until they are included in a block, and with zkSecurity on a zero-knowledge virtual machine for industrial control systems. New collaborations in quantitative and decentralized finance are being set up. Members are trained before they join a collaboration and are mentored by the external partners and by researchers in the club.",
 };
+
 
 /** Old department names and short names still found in the member data. */
 export const DEPARTMENT_ALIASES: Record<string, string> = {

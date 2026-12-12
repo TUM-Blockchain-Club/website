@@ -343,8 +343,9 @@ export const fetchDepartments = async (): Promise<PublicDepartment[]> => {
       .map(({ name, short_name, description }) => ({
         name: normalizeDepartment(name),
         short_name: short_name ? normalizeDepartment(short_name) : short_name,
+        // The website's own copy wins; otherwise the database text.
         description:
-          description?.trim() || DEPARTMENT_DESCRIPTIONS[normalizeDepartment(name) as DepartmentName] || null,
+          DEPARTMENT_DESCRIPTIONS[normalizeDepartment(name) as DepartmentName] || description?.trim() || null,
       }))
       .filter(({ name }) => isCurrentDepartment(name))
       .sort((a, b) => a.name.localeCompare(b.name));
