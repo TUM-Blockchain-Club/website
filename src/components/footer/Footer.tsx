@@ -44,36 +44,33 @@ export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
       ref={ref}
     >
       <Container className="flex min-h-[calc(480px-2em)] flex-col justify-between gap-10 py-4 lg:min-h-[calc(360px-2em)]">
-        <NewsletterSignup
-          variant="band"
-          source="website-footer"
-          id={NEWSLETTER_ANCHOR_ID}
-          className="scroll-mt-32 border-b border-white/20 pb-10"
-        />
-        <div className="flex flex-col gap-1">
-          <span className="font-heading text-xl font-bold text-white md:text-3xl lg:text-5xl">
-            {BRAND_NAME}{" "}
-            <span title="eingetragener Verein" className="cursor-help">
-              e.V.
+        <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
+          <div className="flex flex-col gap-1">
+            <span className="font-heading text-xl font-bold text-white md:text-3xl lg:text-5xl">
+              {BRAND_NAME}{" "}
+              <span title="eingetragener Verein" className="cursor-help">
+                e.V.
+              </span>
             </span>
-          </span>
-          <p className="font-body leading-tight text-white">
-            {ADDRESS.street} ({ADDRESS.careOf})
-            <br />
-            {ADDRESS.postcode} {ADDRESS.city}
-            <br />
-            {ADDRESS.country}
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {SOCIAL_LINKS.map((social) => (
-              <Social
-                key={social.platform}
-                icon={socialIcons[social.platform]}
-                href={social.href}
-                title={social.label}
-              />
-            ))}
+            <p className="font-body leading-tight text-white">
+              {ADDRESS.street} ({ADDRESS.careOf})
+              <br />
+              {ADDRESS.postcode} {ADDRESS.city}
+              <br />
+              {ADDRESS.country}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {SOCIAL_LINKS.map((social) => (
+                <Social
+                  key={social.platform}
+                  icon={socialIcons[social.platform]}
+                  href={social.href}
+                  title={social.label}
+                />
+              ))}
+            </div>
           </div>
+          <NewsletterSignup id={NEWSLETTER_ANCHOR_ID} className="w-full scroll-mt-32" />
         </div>
         <div className="flex flex-col gap-2">
           <div className="flex gap-6 font-body text-white">

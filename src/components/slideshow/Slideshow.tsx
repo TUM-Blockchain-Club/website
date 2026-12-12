@@ -134,8 +134,8 @@ export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, imag
       >      
           {image && (
           <div
-            className={classNames("absolute inset-0 transition-opacity duration-300 grayscale left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2", 
-                {"brightness-75": openIndex !== index}
+            className={classNames("absolute inset-0 transition-all duration-300 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2",
+                {"grayscale brightness-75": openIndex !== index}
             )}
             style={{
               backgroundImage: `url(${image})`,

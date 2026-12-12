@@ -1,0 +1,35 @@
+/* Photo wall: slow, continuous drift. Plain CSS keyframes, no animation library. */
+.photo-wall__row {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.photo-wall__track {
+  animation: photo-wall-drift var(--wall-duration, 120s) linear infinite;
+}
+
+.photo-wall__track[data-direction="reverse"] {
+  animation-direction: reverse;
+}
+
+.photo-wall:hover .photo-wall__track,
+.photo-wall:focus-within .photo-wall__track {
+  animation-play-state: paused;
+}
+
+@keyframes photo-wall-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-wall__track {
+    animation: none;
+  }
+  .photo-wall__row {
+    overflow-x: auto;
+  }
+}

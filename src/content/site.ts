@@ -8,11 +8,6 @@
 
 import type { StaticImageData } from "next/image";
 
-import atRestaurant1 from "@/images/family_photos/at_restaurant_1.png";
-import ethBerlin from "@/images/family_photos/eth_berlin.jpeg";
-import ethLondon from "@/images/family_photos/eth_london.jpeg";
-import parisBlockchainWeek from "@/images/family_photos/paris_blockchain_week.jpeg";
-
 /* -------------------------------------------------------------------------- */
 /* Brand                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -197,11 +192,17 @@ export const PHOTOS = {
     width: 1000,
     height: 1000,
   },
-  tbc26HackathonBuilders: {
-    src: "/images/2026/tbc26-hackathon-builders.webp",
-    alt: "Builders working side by side on laptops at the TUM Blockchain Hackathon 2026",
+  tbc26Hackathon: {
+    src: "/images/2026/tbc26-hackathon.webp",
+    alt: "A participant building on his laptop at the TUM Blockchain Hackathon 2026",
     width: 1000,
     height: 1000,
+  },
+  tradingChallenge: {
+    src: "/images/2026/trading-challenge-2027.webp",
+    alt: "Illustration of a rising candlestick chart in the TBC Trading Challenge colors",
+    width: 2000,
+    height: 1250,
   },
   tbc26Staircase: {
     src: "/images/2026/tbc26-staircase.webp",
@@ -221,53 +222,44 @@ export const PHOTOS = {
     width: 800,
     height: 800,
   },
-  newBatch: {
-    src: "/images/2026/new-batch-ws2627.webp",
-    alt: "New members of TUM Blockchain Club, winter semester 2026/27",
-    width: 800,
-    height: 533,
-  },
-  board: {
-    src: "/images/2026/board-2026-27.webp",
-    alt: "TUM Blockchain Club board 2026/27",
-    width: 800,
-    height: 533,
-  },
   onboardingGroup: {
     src: "/images/2026/onboarding-ws2627-group.webp",
     alt: "TUM Blockchain Club members at the WiSe 2026/27 onboarding weekend",
     width: 2048,
-    height: 819,
-  },
-  parisBlockchainWeek: {
-    src: parisBlockchainWeek,
-    alt: "Club members at Paris Blockchain Week",
-  },
-  ethBerlin: {
-    src: ethBerlin,
-    alt: "Club members at ETHBerlin",
-  },
-  ethLondon: {
-    src: ethLondon,
-    alt: "Club members at ETHLondon",
-  },
-  atRestaurant: {
-    src: atRestaurant1,
-    alt: "Club members having dinner together",
+    height: 935,
   },
 } satisfies Record<string, SiteImage>;
 
-/** "A Growing Family" collage, in display order (9 tiles). */
-export const FAMILY_GALLERY: SiteImage[] = [
-  PHOTOS.newBatch,
-  PHOTOS.board,
-  PHOTOS.tbc26Staircase,
-  PHOTOS.tbc26Venue,
-  PHOTOS.tbc26HackathonStage,
-  PHOTOS.parisBlockchainWeek,
-  PHOTOS.ethBerlin,
-  PHOTOS.ethLondon,
-  PHOTOS.atRestaurant,
+const wall = (file: string, alt: string, width: number): SiteImage => ({
+  src: `/images/wall/${file}.webp`,
+  alt,
+  width,
+  height: 600,
+});
+
+/** "A Growing Family" photo wall: trips, hackathons and club moments. Two rows, in display order. */
+export const PHOTO_WALL: SiteImage[][] = [
+  [
+    wall("ethglobal-prague", "Club members in the ETHGlobal Prague photo booth", 900),
+    wall("mumbai", "Club members in TUM Blockchain Club shirts walking through Mumbai during Devcon 8", 480),
+    wall("tbc24-team", "The TUM Blockchain Conference 2024 team on stage at the Deutsches Museum", 900),
+    wall("ethberlin", "Club members at ETHBerlin", 800),
+    wall("singapore", "Club members in Singapore during Token2049", 480),
+    wall("0xcastle", "Hackers and club members at the 0xCastle hacker house", 800),
+    wall("paris-blockchain-week", "Club members in front of the Eiffel Tower at Paris Blockchain Week", 775),
+    wall("tokyo-night", "A club member in a TUM Blockchain Club hoodie in Tokyo during ETHGlobal Tokyo", 480),
+    wall("team-dinner", "Club members having dinner together", 800),
+  ],
+  [
+    wall("onboarding-sose25", "Club members at the summer 2025 onboarding weekend in the Alps", 800),
+    wall("tokyo-shibuya", "Club members above Shibuya Crossing during ETHGlobal Tokyo", 480),
+    wall("ethglobal-istanbul", "Club hackers with their project at ETHGlobal Istanbul", 900),
+    wall("ethlondon", "Club members by the Thames at ETHLondon", 800),
+    wall("ethcc-hacking", "Club members hacking side by side at ETHGlobal Brussels", 480),
+    wall("blocksprint", "Participants and partners at the TUM Blockchain Club Blocksprint", 801),
+    wall("ethprague", "Club members in Prague for ETHPrague", 800),
+    wall("beer-garden", "Club members at a beer garden", 799),
+  ],
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -292,14 +284,13 @@ export const VISION_TABS: VisionTab[] = [
     title: "Hackathon",
     text: "We host our own: the TUM Blockchain Hackathon 2026 brought builders to the conference floor for two days, with EUR 12,000+ in prizes and USD 16,000 in audit credits across four tracks. Our members also compete at hackathons across Europe.",
     link: { label: "See the winners", href: LINKS.hackathon },
-    image: PHOTOS.tbc26HackathonBuilders.src,
+    image: PHOTOS.tbc26Hackathon.src,
   },
   {
     title: "Trading Challenge 2027",
     text: "A worldwide mock trading competition. Trade virtual capital from 1 to 21 March 2027 and compete on two leaderboards, highest return and best Sharpe ratio. Finalists present their strategies at the TUM Audimax on 3 April 2027.",
     link: { label: "Learn more", href: LINKS.tradingChallenge },
-    // trading.tum-blockchain.com has no og:image yet; waiting for an image from Kerem.
-    image: null,
+    image: PHOTOS.tradingChallenge.src,
   },
   {
     title: "Industry Projects",
@@ -339,59 +330,18 @@ const partner = (
   logo: { src: `/images/partners/${file}`, width, height, scale },
 });
 
-export const PARTNERS_CAPTION =
-  "Sponsors and partners of the TUM Blockchain Conference 2025 and 2026, the TUM Blockchain Hackathon and our Industry Projects.";
-
-/** Row 1: best-known names first. */
-export const PARTNERS_ROW_1: Partner[] = [
+/** Homepage logo grid: ten of our best-known partners, two rows of five. */
+export const FEATURED_PARTNERS: Partner[] = [
   partner("Bosch", "https://www.bosch.com", "bosch.svg", 258, 56),
   partner("Deloitte", "https://www.deloitte.com", "deloitte.svg", 254, 56),
-  partner("PwC", "https://www.pwc.com", "pwc.svg", 360, 180, 1.3),
-  partner("Munich Re", "https://www.munichre.com", "munich-re.svg", 151, 36),
-  partner("Roland Berger", "https://www.rolandberger.com", "roland-berger.svg", 131, 62),
-  partner("Börse Stuttgart", "https://www.boerse-stuttgart.de", "boerse-stuttgart.svg", 169, 44),
-  partner("Crypto Finance (Deutsche Börse Group)", "https://www.crypto-finance.com", "crypto-finance.png", 449, 112),
+  partner("PwC", "https://www.pwc.com", "pwc.svg", 360, 180),
+  partner("Munich Re", "https://www.munichre.com", "munich-re.svg", 151, 36, 1.25),
+  partner("Roland Berger", "https://www.rolandberger.com", "roland-berger.svg", 131, 62, 1.35),
+  partner("Börse Stuttgart", "https://www.boerse-stuttgart.de", "boerse-stuttgart.svg", 169, 44, 1.2),
   partner("Ledger", "https://www.ledger.com", "ledger.png", 335, 112),
-  partner("Bitvavo", "https://bitvavo.com", "bitvavo.svg", 318, 50),
-  partner("Ethereum Foundation ESP", "https://esp.ethereum.foundation", "ethereum-esp.png", 265, 112),
   partner("Base", "https://www.base.org", "base.png", 441, 112),
-  partner("Cardano", "https://cardano.org", "cardano.png", 554, 112),
-  partner("Parity", "https://www.parity.io", "parity.svg", 315, 80),
-  partner("Polkadot", "https://polkadot.com", "polkadot.png", 523, 112),
   partner("Solana", "https://solana.com", "solana.png", 399, 61),
-  partner("Gnosis", "https://www.gnosis.io", "gnosis.png", 502, 112),
-  partner("Giesecke+Devrient", "https://www.gi-de.com", "giesecke-devrient.png", 160, 112, 1.5),
-  partner("Staking Facilities", "https://stakingfacilities.com", "staking-facilities.svg", 155, 44),
-];
-
-export const PARTNERS_ROW_2: Partner[] = [
-  partner("BSV Association", "https://bsvassociation.org", "bsv-association.png", 1200, 81),
-  partner("Celsion Bank", "https://celsion-bank.com", "celsion-bank.svg", 276, 32),
-  partner("Talos", "https://www.talos.com", "talos.png", 800, 112),
-  partner("Fnality", "https://fnality.com", "fnality.svg", 504, 161),
-  partner("Tangany", "https://tangany.com", "tangany.png", 617, 112),
-  partner("Neodyme", "https://neodyme.io", "neodyme.svg", 851, 745, 1.5),
-  partner("softstack", "https://softstack.io", "softstack.svg", 383, 63),
-  partner("API3", "https://api3.org", "api3.png", 378, 112),
-  partner("Cake Wallet", "https://cakewallet.com", "cake-wallet.svg", 1200, 300),
-  partner("Adevar Labs", "https://adevarlabs.com", "adevar-labs.png", 394, 112),
-  partner("NYALA", "https://www.nyala.de", "nyala.svg", 537, 752, 1.5),
-  partner("tokenforge", "https://tokenforge.io", "tokenforge.svg", 2700, 524),
-  partner("Concedus", "https://concedus.com", "concedus.svg", 1201, 215),
-  partner("Crystal Intelligence", "https://crystalintelligence.com", "crystal-intelligence.png", 443, 112),
-  partner("IOTA", "https://www.iota.org", "iota.png", 430, 112),
-  partner("XRPL Commons", "https://www.xrpl-commons.org", "xrpl-commons.png", 504, 112),
-  partner("Arcium", "https://www.arcium.com", "arcium.png", 668, 112),
-  partner("fetch.ai", "https://fetch.ai", "fetch-ai.png", 290, 112),
-  partner("Zircuit", "https://zircuit.com", "zircuit.png", 428, 112),
-  partner("SpaceComputer", "https://www.spacecomputer.io", "spacecomputer.svg", 1746, 209),
-  partner("Filecoin", "https://filecoin.io", "filecoin.png", 377, 112),
-  partner("Hauck Aufhäuser", "https://www.hal-privatbank.com", "hauck-aufhaeuser.svg", 439, 192, 1.6),
-  partner("WM Datenservice", "https://www.wmdaten.de", "wm-datenservice.svg", 122, 29),
-  partner("StableLab", "https://www.stablelab.xyz", "stablelab.svg", 9223, 795),
-  partner("DG nexolution", "https://www.dg-nexolution.de", "dg-nexolution.svg", 213, 25),
-  partner("Superteam Germany", "https://de.superteam.fun", "superteam-germany.svg", 269, 56),
-  partner("TUM Venture Labs", "https://venturelabs.tum.de", "tum-venture-labs.png", 389, 77),
+  partner("Polkadot", "https://polkadot.com", "polkadot.png", 523, 112),
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -415,7 +365,7 @@ export const UPCOMING_EVENTS: ClubEvent[] = [
       "A worldwide mock trading competition with virtual capital and two leaderboards: highest return and best Sharpe ratio. Registration is not open yet.",
     href: LINKS.tradingChallenge,
     linkLabel: "Learn more",
-    image: null,
+    image: PHOTOS.tradingChallenge,
   },
 ];
 
