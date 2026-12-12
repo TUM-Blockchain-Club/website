@@ -186,11 +186,11 @@ export interface SiteImage {
 }
 
 export const PHOTOS = {
-  tbc26Panel: {
-    src: "/images/2026/tbc26-panel.webp",
-    alt: "Panelists discussing digital assets on stage at the TUM Blockchain Conference 2026",
-    width: 1000,
-    height: 1000,
+  tbc26TeamStage: {
+    src: "/images/2026/tbc26-team-stage.webp",
+    alt: "The TUM Blockchain Club team on stage at the TUM Blockchain Conference 2026",
+    width: 2400,
+    height: 1210,
   },
   tbc26Hackathon: {
     src: "/images/2026/tbc26-hackathon.webp",
@@ -207,8 +207,8 @@ export const PHOTOS = {
   tbc26Staircase: {
     src: "/images/2026/tbc26-staircase.webp",
     alt: "Attendees sitting on the venue staircase at the TUM Blockchain Conference 2026",
-    width: 800,
-    height: 800,
+    width: 1000,
+    height: 1000,
   },
   tbc26Venue: {
     src: "/images/2026/tbc26-venue.webp",
@@ -219,46 +219,47 @@ export const PHOTOS = {
   tbc26HackathonStage: {
     src: "/images/2026/tbc26-hackathon-stage.webp",
     alt: "Participants celebrating on the hackathon stage at the TUM Blockchain Hackathon 2026",
-    width: 800,
-    height: 800,
+    width: 1000,
+    height: 1000,
   },
   onboardingGroup: {
     src: "/images/2026/onboarding-ws2627-group.webp",
     alt: "TUM Blockchain Club members at the WiSe 2026/27 onboarding weekend",
-    width: 2048,
-    height: 935,
+    width: 2560,
+    height: 1169,
   },
 } satisfies Record<string, SiteImage>;
 
-const wall = (file: string, alt: string, width: number): SiteImage => ({
+const wall = (file: string, alt: string, width: number, height: number): SiteImage => ({
   src: `/images/wall/${file}.webp`,
   alt,
   width,
-  height: 600,
+  height,
 });
 
 /** "A Growing Family" photo wall: trips, hackathons and club moments. Two rows, in display order. */
 export const PHOTO_WALL: SiteImage[][] = [
   [
-    wall("ethglobal-prague", "Club members in the ETHGlobal Prague photo booth", 900),
-    wall("mumbai", "Club members in TUM Blockchain Club shirts walking through Mumbai during Devcon 8", 480),
-    wall("tbc24-team", "The TUM Blockchain Conference 2024 team on stage at the Deutsches Museum", 900),
-    wall("ethberlin", "Club members at ETHBerlin", 800),
-    wall("singapore", "Club members in Singapore during Token2049", 480),
-    wall("0xcastle", "Hackers and club members at the 0xCastle hacker house", 800),
-    wall("paris-blockchain-week", "Club members in front of the Eiffel Tower at Paris Blockchain Week", 775),
-    wall("tokyo-night", "A club member in a TUM Blockchain Club hoodie in Tokyo during ETHGlobal Tokyo", 480),
-    wall("team-dinner", "Club members having dinner together", 800),
+    wall("tbc26-team", "The TUM Blockchain Club team on stage at the TUM Blockchain Conference 2026", 2605, 1200),
+    wall("ethglobal-prague", "Club members in the ETHGlobal Prague photo booth", 1800, 1200),
+    wall("mumbai", "Club members in TUM Blockchain Club shirts walking through Mumbai during Devcon 8", 960, 1200),
+    wall("tbc24-team", "The TUM Blockchain Conference 2024 team on stage at the Deutsches Museum", 1800, 1200),
+    wall("ethberlin", "Club members at ETHBerlin", 1024, 768),
+    wall("singapore", "Club members in Singapore during Token2049", 960, 1200),
+    wall("0xcastle", "Hackers and club members at the 0xCastle hacker house", 1024, 768),
+    wall("paris-blockchain-week", "Club members in front of the Eiffel Tower at Paris Blockchain Week", 1008, 780),
+    wall("tokyo-night", "A club member in a TUM Blockchain Club hoodie in Tokyo during ETHGlobal Tokyo", 960, 1200),
+    wall("team-dinner", "Club members having dinner together", 1600, 1200),
   ],
   [
-    wall("onboarding-sose25", "Club members at the summer 2025 onboarding weekend in the Alps", 800),
-    wall("tokyo-shibuya", "Club members above Shibuya Crossing during ETHGlobal Tokyo", 480),
-    wall("ethglobal-istanbul", "Club hackers with their project at ETHGlobal Istanbul", 900),
-    wall("ethlondon", "Club members by the Thames at ETHLondon", 800),
-    wall("ethcc-hacking", "Club members hacking side by side at ETHGlobal Brussels", 480),
-    wall("blocksprint", "Participants and partners at the TUM Blockchain Club Blocksprint", 801),
-    wall("ethprague", "Club members in Prague for ETHPrague", 800),
-    wall("beer-garden", "Club members at a beer garden", 799),
+    wall("onboarding-sose25", "Club members at the summer 2025 onboarding weekend in the Alps", 1600, 1200),
+    wall("tokyo-shibuya", "Club members above Shibuya Crossing during ETHGlobal Tokyo", 960, 1200),
+    wall("ethglobal-istanbul", "Club hackers with their project at ETHGlobal Istanbul", 1086, 724),
+    wall("ethlondon", "Club members by the Thames at ETHLondon", 1600, 1200),
+    wall("ethcc-hacking", "Club members hacking side by side at ETHGlobal Brussels", 960, 1200),
+    wall("blocksprint", "Participants and partners at the TUM Blockchain Club Blocksprint", 1602, 1200),
+    wall("ethprague", "Club members in Prague for ETHPrague", 1600, 1200),
+    wall("beer-garden", "Club members at a beer garden", 1024, 769),
   ],
 ];
 
@@ -278,7 +279,7 @@ export const VISION_TABS: VisionTab[] = [
     title: "TUM Blockchain Conference",
     text: "Our flagship conference. TBC26 (29 to 31 October 2026, House of Communication, Munich) combined a Conference Day, a Digital Assets Day curated by Bundesblock and a two-day hackathon, with 150+ speakers.",
     link: { label: "Visit TBC26", href: LINKS.conference },
-    image: PHOTOS.tbc26Panel.src,
+    image: PHOTOS.tbc26TeamStage.src,
   },
   {
     title: "Hackathon",
