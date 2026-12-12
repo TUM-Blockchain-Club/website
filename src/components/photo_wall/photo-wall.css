@@ -11,11 +11,6 @@
   animation-direction: reverse;
 }
 
-.photo-wall:hover .photo-wall__track,
-.photo-wall:focus-within .photo-wall__track {
-  animation-play-state: paused;
-}
-
 @keyframes photo-wall-drift {
   from {
     transform: translateX(0);

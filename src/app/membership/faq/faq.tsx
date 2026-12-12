@@ -22,7 +22,7 @@ const departmentAnswers: Record<DepartmentName, string> = {
   Marketing:
     "The marketing team creates campaigns for events and takes care of branding and content creation, including for social media. The team is also responsible for creating merch and marketing materials.",
   Research:
-    "The Research department keeps the club, our events and our projects at the cutting edge of web3. It is organized into several research groups, each focusing on its own topic: they read and discuss the latest papers, explore the technology shaping the next decade of blockchain, and share what they learn with the rest of the club.",
+    "Research runs part-time research collaborations with universities, research institutes and companies. Small teams of mostly master's students work on open problems in cryptography, distributed systems and, soon, quantitative finance, with the goal of publishing an academic paper.",
   "Web3 Talents":
     "Web3 Talents runs our free Blockchain Fundamentals program for anyone who wants to learn about blockchain, and connects participants with people from the industry.",
 };

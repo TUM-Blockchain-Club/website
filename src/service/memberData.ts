@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
-import { DEPARTMENTS, DEPARTMENT_ALIASES } from "@/content/site";
+import { DEPARTMENTS, DEPARTMENT_ALIASES, DEPARTMENT_DESCRIPTIONS, DepartmentName } from "@/content/site";
 
 export type MemberGroup = "board" | "core" | "alumni" | "advisor" | "honorary";
 // Honorary status stays club-internal (board decision, 11 Dec 2026): honorary
@@ -343,7 +343,8 @@ export const fetchDepartments = async (): Promise<PublicDepartment[]> => {
       .map(({ name, short_name, description }) => ({
         name: normalizeDepartment(name),
         short_name: short_name ? normalizeDepartment(short_name) : short_name,
-        description,
+        description:
+          description?.trim() || DEPARTMENT_DESCRIPTIONS[normalizeDepartment(name) as DepartmentName] || null,
       }))
       .filter(({ name }) => isCurrentDepartment(name))
       .sort((a, b) => a.name.localeCompare(b.name));

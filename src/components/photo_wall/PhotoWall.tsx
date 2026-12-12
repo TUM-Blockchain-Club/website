@@ -10,8 +10,8 @@ export interface PhotoWallProps {
 }
 
 /**
- * Full-width photo wall. Rows drift slowly in opposite directions and pause on
- * hover; with reduced motion they stand still and can be scrolled sideways.
+ * Full-width photo wall. Rows drift slowly and continuously in opposite
+ * directions; with reduced motion they stand still and can be scrolled sideways.
  */
 export const PhotoWall = ({ rows, className }: PhotoWallProps) => (
   <div className={classNames("photo-wall flex w-full flex-col gap-3 md:gap-4", className)}>

@@ -97,6 +97,16 @@ export const DEPARTMENTS = [
 ] as const;
 export type DepartmentName = (typeof DEPARTMENTS)[number];
 
+/**
+ * Shown when a department has no description in the member data (cms_departments).
+ * A description entered in the database takes precedence.
+ */
+export const DEPARTMENT_DESCRIPTIONS: Partial<Record<DepartmentName, string>> = {
+  // Source: Research recruiting brief in Notion (March 2026). Confirm with the Research lead.
+  Research:
+    "The Research department connects students with academic and industry research. In part-time collaborations with universities, research institutes and companies, small teams of mostly master's students work on open research problems with the goal of publishing an academic paper. Current collaborations cover cryptography and distributed systems: with the Institute for Network Architectures and Services on a protocol that keeps blockchain transactions private until they are included in a block, and with zkSecurity on a zero-knowledge virtual machine for industrial control systems. New collaborations in quantitative and decentralized finance are being set up. Members are trained before they join a collaboration and are mentored by the external partners and by researchers in the club.",
+};
+
 /** Old department names and short names still found in the member data. */
 export const DEPARTMENT_ALIASES: Record<string, string> = {
   "External Relations": "External Affairs",
@@ -186,17 +196,17 @@ export interface SiteImage {
 }
 
 export const PHOTOS = {
-  tbc26TeamStage: {
-    src: "/images/2026/tbc26-team-stage.webp",
-    alt: "The TUM Blockchain Club team on stage at the TUM Blockchain Conference 2026",
+  tbc26Fireside: {
+    src: "/images/2026/tbc26-fireside.webp",
+    alt: "A TUM Blockchain Club speaker and Ledger in a fireside chat on the Nakamoto Stage at the TUM Blockchain Conference 2026",
     width: 2400,
-    height: 1210,
+    height: 1601,
   },
   tbc26Hackathon: {
     src: "/images/2026/tbc26-hackathon.webp",
     alt: "A participant building on his laptop at the TUM Blockchain Hackathon 2026",
-    width: 1000,
-    height: 1000,
+    width: 2400,
+    height: 1799,
   },
   tradingChallenge: {
     src: "/images/2026/trading-challenge-2027.webp",
@@ -207,8 +217,8 @@ export const PHOTOS = {
   tbc26Staircase: {
     src: "/images/2026/tbc26-staircase.webp",
     alt: "Attendees sitting on the venue staircase at the TUM Blockchain Conference 2026",
-    width: 1000,
-    height: 1000,
+    width: 1600,
+    height: 1066,
   },
   tbc26Venue: {
     src: "/images/2026/tbc26-venue.webp",
@@ -219,8 +229,8 @@ export const PHOTOS = {
   tbc26HackathonStage: {
     src: "/images/2026/tbc26-hackathon-stage.webp",
     alt: "Participants celebrating on the hackathon stage at the TUM Blockchain Hackathon 2026",
-    width: 1000,
-    height: 1000,
+    width: 1600,
+    height: 1068,
   },
   onboardingGroup: {
     src: "/images/2026/onboarding-ws2627-group.webp",
@@ -240,26 +250,25 @@ const wall = (file: string, alt: string, width: number, height: number): SiteIma
 /** "A Growing Family" photo wall: trips, hackathons and club moments. Two rows, in display order. */
 export const PHOTO_WALL: SiteImage[][] = [
   [
-    wall("tbc26-team", "The TUM Blockchain Club team on stage at the TUM Blockchain Conference 2026", 2605, 1200),
+    wall("solana-summit-india", "Club members at Solana Summit India", 1600, 1200),
+    wall("crypto-assets-frankfurt", "Club members at the Crypto Assets Conference in Frankfurt am Main", 960, 1200),
     wall("ethglobal-prague", "Club members in the ETHGlobal Prague photo booth", 1800, 1200),
-    wall("mumbai", "Club members in TUM Blockchain Club shirts walking through Mumbai during Devcon 8", 960, 1200),
-    wall("tbc24-team", "The TUM Blockchain Conference 2024 team on stage at the Deutsches Museum", 1800, 1200),
+    wall("singapore-skyline", "Club members with the Singapore skyline behind them", 1600, 1200),
     wall("ethberlin", "Club members at ETHBerlin", 1024, 768),
-    wall("singapore", "Club members in Singapore during Token2049", 960, 1200),
-    wall("0xcastle", "Hackers and club members at the 0xCastle hacker house", 1024, 768),
+    wall("club-hike", "Club members on a mountain hike during a club trip", 960, 1200),
+    wall("tbc24-team", "The TUM Blockchain Conference 2024 team on stage at the Deutsches Museum", 1800, 1200),
     wall("paris-blockchain-week", "Club members in front of the Eiffel Tower at Paris Blockchain Week", 1008, 780),
-    wall("tokyo-night", "A club member in a TUM Blockchain Club hoodie in Tokyo during ETHGlobal Tokyo", 960, 1200),
-    wall("team-dinner", "Club members having dinner together", 1600, 1200),
   ],
   [
+    wall("ethprague-smetana-hall", "Club members on stage in Smetana Hall at ETHPrague", 1600, 1200),
+    wall("cannes", "Club members on an evening out in Cannes", 960, 1200),
     wall("onboarding-sose25", "Club members at the summer 2025 onboarding weekend in the Alps", 1600, 1200),
-    wall("tokyo-shibuya", "Club members above Shibuya Crossing during ETHGlobal Tokyo", 960, 1200),
-    wall("ethglobal-istanbul", "Club hackers with their project at ETHGlobal Istanbul", 1086, 724),
-    wall("ethlondon", "Club members by the Thames at ETHLondon", 1600, 1200),
-    wall("ethcc-hacking", "Club members hacking side by side at ETHGlobal Brussels", 960, 1200),
+    wall("solana-community", "Club members at a Solana community event", 1600, 1200),
     wall("blocksprint", "Participants and partners at the TUM Blockchain Club Blocksprint", 1602, 1200),
+    wall("event-backdrop", "Club members in front of an event backdrop", 1600, 1200),
+    wall("ethlondon", "Club members by the Thames at ETHLondon", 1600, 1200),
+    wall("0xcastle", "Hackers and club members at the 0xCastle hacker house", 1024, 768),
     wall("ethprague", "Club members in Prague for ETHPrague", 1600, 1200),
-    wall("beer-garden", "Club members at a beer garden", 1024, 769),
   ],
 ];
 
@@ -279,7 +288,7 @@ export const VISION_TABS: VisionTab[] = [
     title: "TUM Blockchain Conference",
     text: "Our flagship conference. TBC26 (29 to 31 October 2026, House of Communication, Munich) combined a Conference Day, a Digital Assets Day curated by Bundesblock and a two-day hackathon, with 150+ speakers.",
     link: { label: "Visit TBC26", href: LINKS.conference },
-    image: PHOTOS.tbc26TeamStage.src,
+    image: PHOTOS.tbc26Fireside.src,
   },
   {
     title: "Hackathon",
