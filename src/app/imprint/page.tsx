@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/container";
+
+export const metadata: Metadata = {
+  title: "Imprint",
+  description:
+    "Imprint of TUM Blockchain Club e.V.: address, contact, representation, registry entry and donation details.",
+};
 
 export default function Imprint() {
     return (

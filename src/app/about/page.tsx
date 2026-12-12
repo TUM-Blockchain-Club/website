@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Image from "next/image";
 import { fetchMembers, fetchDepartments } from "@/service/memberData";
 import ClubStructure from "./club-structure/ClubStructure";
 import Timeline from "./timeline/Timeline";
 import OurTeam from "./team/Team";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Advancing the student blockchain ecosystem and creating a community of academics, students and professionals supporting each other on their missions to use blockchain for good.",
+};
 
 export default async function AboutPage() {
   const departments = await fetchDepartments();

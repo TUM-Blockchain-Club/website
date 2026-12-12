@@ -11,6 +11,7 @@ import {
   faMedium,
   faTelegram,
   faXTwitter,
+  faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import Link from "next/link";
 import classNames from "classnames";
@@ -46,7 +47,7 @@ export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
               <Social
                 icon={faXTwitter}
                 href="https://twitter.com/tbc_munich"
-                title="X (Retarded Twitter)"
+                title="X (Twitter)"
               />
               <Social
                 icon={faInstagram}
@@ -74,8 +75,13 @@ export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
                 title="GitHub"
               />
               <Social
+                icon={faYoutube}
+                href="https://www.youtube.com/@TUMBlockchainClub/videos"
+                title="YouTube"
+              />
+              <Social
                 icon={faMedium}
-                href={"https:/medium.com/@tumblockchainclub"}
+                href={"https://medium.com/@tumblockchainclub"}
                 title="Medium"
               />
             </div>

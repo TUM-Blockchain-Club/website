@@ -31,7 +31,7 @@ const sponsors: SponsorLogoProps[] = [
     },
     {
         image: "/stacking_facility_logo.svg",
-        name: "Stacking Facility",
+        name: "Staking Facilities",
         link: "https://stakingfacilities.com"
     },
     {

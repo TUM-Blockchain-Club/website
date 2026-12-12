@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Image from 'next/image';
 import  MembershipInfo from "./info/info";
 import FAQ from "./faq/faq";
 // import ContactPage from "./contact/contact_page";
 import { Button } from "@/components/button";
+
+export const metadata: Metadata = {
+  title: "Membership",
+  description:
+    "Become a member of TUM Blockchain Club. Our membership is open to all university students in Munich.",
+};
 
 export default async function MembershipPage() {
     return (

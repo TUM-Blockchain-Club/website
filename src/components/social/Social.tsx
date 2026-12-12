@@ -17,6 +17,7 @@ export const Social = forwardRef<HTMLAnchorElement, SocialProps>(
                 target="_blank"
                 rel="noopener noreferrer"
                 title={title}
+                aria-label={title}
                 className={classNames(
                     "inline-flex items-center justify-center w-10 h-10 rounded-full duration-150 transition-all",
                     "bg-white text-accent hover:bg-violet-100",
@@ -24,7 +25,7 @@ export const Social = forwardRef<HTMLAnchorElement, SocialProps>(
                     className
                 )}
             >
-                <FontAwesomeIcon icon={icon}/>
+                <FontAwesomeIcon icon={icon} aria-hidden="true"/>
             </Link>
         );
     }

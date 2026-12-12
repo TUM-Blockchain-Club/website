@@ -6,7 +6,7 @@ import "./globals.css";
 import { MenuLink } from "@/components/header/Header";
 import { Footer } from "@/components/footer";
 import { JoinDialog } from "@/components/join_dialog";
-import PlausibleProvider from "next-plausible";
+import Script from "next/script";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -19,7 +19,10 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  title: "TUM Blockchain Club",
+  title: {
+    default: "TUM Blockchain Club",
+    template: "%s | TUM Blockchain Club",
+  },
   description: "The largest student-led blockchain club in Germany.",
   keywords: ["TUM", "Blockchain"],
 };
@@ -66,10 +69,12 @@ const menuLinks : MenuLink[] = [
   },
   {
     name: "Join Us",
-    url: "https://tally.so/r/Qo2WEk",
+    url: "/membership",
     buttonType: "primary"
   }
 ]
+
+const analyticsSrc = process.env.NEXT_PUBLIC_ANALYTICS_SRC?.trim();
 
 const joinApplicationUrl = "https://tally.so/r/Qo2WEk";
 const applicationDeadline = new Date(2026, 10, 15, 23, 59, 59);
@@ -82,18 +87,20 @@ export default function RootLayout({
   return (
     <html lang="en" data-mode="dark" className={`${manrope.variable} ${inter.variable} antialiased bg-background overflow-x-hidden max-w-screen`}>
       <body>
-        <PlausibleProvider domain="tum-blockchain.com" trackOutboundLinks={true} customDomain={"https://plausible.rbg.tum-blockchain.com"} selfHosted={true}>
-          <Header menuLinks={menuLinks} logo="/tbc-wordmark.png"/>
-          <main className="text-foreground pb-24">
-            {children}
-          </main>
-          <Footer/>
-          
-          <JoinDialog 
-            joinUrl={joinApplicationUrl}
-            deadline={applicationDeadline}
-          />
-        </PlausibleProvider>
+        {/* Analytics is off unless NEXT_PUBLIC_ANALYTICS_SRC points at a script. */}
+        {analyticsSrc && (
+          <Script defer data-domain="tum-blockchain.com" src={analyticsSrc} strategy="afterInteractive" />
+        )}
+        <Header menuLinks={menuLinks} logo="/tbc-wordmark.png"/>
+        <main className="text-foreground pb-24">
+          {children}
+        </main>
+        <Footer/>
+
+        <JoinDialog
+          joinUrl={joinApplicationUrl}
+          deadline={applicationDeadline}
+        />
       </body>
     </html>
   );
