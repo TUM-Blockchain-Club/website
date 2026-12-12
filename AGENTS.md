@@ -20,6 +20,7 @@
 
 - Keep route-level changes in `src/app/` and shared UI changes in `src/components/`.
 - Header navigation is configured from `menuLinks` in `src/app/layout.tsx`.
+- Site facts, numbers, links and labels live in `src/content/site.ts` (see `docs/site-content.md`). Do not hard-code them in components.
 - Prefer existing components and patterns before introducing new abstractions.
 - Newsletter signups use `src/app/api/newsletter/route.ts`, encrypted confirmation tokens in `src/util/newsletterToken.ts`, and Mailgun environment variables: `MAILGUN_API_KEY`, `MAILGUN_LIST_ADDRESS`, `MAILGUN_DOMAIN`, `NEWSLETTER_CONFIRMATION_SECRET`, `NEWSLETTER_FROM`, and optional `MAILGUN_API_BASE`.
 

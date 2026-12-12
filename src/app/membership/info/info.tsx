@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
-import { Button } from "@/components/button";
+import { COMMUNITY_STATS } from "@/content/site";
+import { ApplicationStatus } from "../ApplicationStatus";
 import { CalendarHeart, Users, Trophy, Lightbulb, Code, BookText } from "lucide-react";
 import { Fragment, HTMLAttributes, ReactNode } from "react";
 
@@ -39,19 +40,15 @@ export const CardContent = ({ className = "", children, ...props }: CardContentP
   { title: "Kick‑off Weekend (mandatory)", date: "Fri 6 – Sun 8, Jun 2025", time: "in‑person" },
 ];*/}
 
-const stats = [
-    { value: "20+", label: "Hackathon Wins" },
-    { value: "15+", label: "Countries Traveled" },
-    { value: "50+", label: "Events Organized" },
-  ];
+const stats = COMMUNITY_STATS;
 
 const awaits = [
-  { icon: Trophy, label: "Hackathons", desc: "Winning teams, intense sprints \n and international hackathon trips" },
-  { icon: Users, label: "Events & Conferences", desc: "TUM Blockchain Conference \n with 1 000+ attendees & \n 100+ speakers" },
+  { icon: Trophy, label: "Hackathons", desc: "Winning teams, intense sprints, \n international hackathon trips and our \n own TUM Blockchain Hackathon" },
+  { icon: Users, label: "Events & Conferences", desc: "TUM Blockchain Conference \n with 1,000+ attendees and \n 150+ speakers" },
   { icon: Lightbulb, label: "Industry Projects", desc: "Real-world blockchain projects \n with partners like Bitvavo, \n Boerse Stuttgart Digital & StableLab" },
   { icon: BookText, label: "Research Group", desc: "Explore tech shaping the \n next decade of blockchain" },
   { icon: CalendarHeart, label: "Internal Lectures & Workshops", desc: "Internal lectures, deep dives \n and hands-on workshops" },
-  { icon: Code, label: "Web3 Dev Projects", desc: "NFT memberships, DAO delegations & more" },
+  { icon: Code, label: "Web3 Dev Projects", desc: "Trading Challenge platform, member NFT, \n DAO delegations and more" },
 ];
 
 const criteria = [
@@ -230,14 +227,7 @@ export default function MembershipInfo() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="flex flex-col items-center gap-3"
         >
-          <div className="flex flex-col items-center gap-3 sm:flex-row">
-            <Button type="button" disabled buttonType="cta" className="px-12 py-4 text-lg">
-              Apply Now
-            </Button>
-          </div>
-          <p className="text-center text-sm text-white/80 font-body">
-            Applications closed on Sunday, 15 November 2026, 23:59 CET.
-          </p>
+          <ApplicationStatus />
         </motion.div>
       </section>
     </div>

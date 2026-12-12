@@ -7,6 +7,7 @@ import { MenuLink } from "@/components/header/Header";
 import { Footer } from "@/components/footer";
 import { JoinDialog } from "@/components/join_dialog";
 import Script from "next/script";
+import { BRAND_NAME, CTA, LINKS, isRecruitingOpen, recruiting } from "@/content/site";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -20,8 +21,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "TUM Blockchain Club",
-    template: "%s | TUM Blockchain Club",
+    default: BRAND_NAME,
+    template: `%s | ${BRAND_NAME}`,
   },
   description: "The largest student-led blockchain club in Germany.",
   keywords: ["TUM", "Blockchain"],
@@ -45,39 +46,37 @@ const menuLinks : MenuLink[] = [
   },
   {
     name: "Industry",
-    url: "https://industry.tum-blockchain.com",
+    url: LINKS.industry,
     buttonType: "secondary",
     target: "_blank"
   },
   {
     name: "Web3 Talents",
-    url: "https://www.web3-talents.com/",
+    url: LINKS.web3Talents,
     buttonType: "secondary",
     target: "_blank"
   },
   {
     name: "Conference",
-    url: "https://conference.tum-blockchain.com",
+    url: LINKS.conferenceHome,
     buttonType: "secondary",
     target: "_blank"
   },
   {
     name: "Hackathon",
-    url: "https://hackathon.tum-blockchain.com/",
+    url: LINKS.hackathon,
     buttonType: "secondary",
     target: "_blank"
   },
   {
     name: "Join Us",
-    url: "/membership",
+    url: CTA.join.href,
     buttonType: "primary"
   }
 ]
 
 const analyticsSrc = process.env.NEXT_PUBLIC_ANALYTICS_SRC?.trim();
 
-const joinApplicationUrl = "https://tally.so/r/Qo2WEk";
-const applicationDeadline = new Date(2026, 10, 15, 23, 59, 59);
 
 export default function RootLayout({
   children,
@@ -97,10 +96,13 @@ export default function RootLayout({
         </main>
         <Footer/>
 
-        <JoinDialog
-          joinUrl={joinApplicationUrl}
-          deadline={applicationDeadline}
-        />
+        {/* The application pop-up only appears while recruiting is open. */}
+        {isRecruitingOpen() && (
+          <JoinDialog
+            joinUrl={recruiting.applyUrl ?? CTA.join.href}
+            deadline={recruiting.deadline ?? undefined}
+          />
+        )}
       </body>
     </html>
   );

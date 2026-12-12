@@ -4,15 +4,19 @@ import Image from 'next/image';
 import  MembershipInfo from "./info/info";
 import FAQ from "./faq/faq";
 // import ContactPage from "./contact/contact_page";
-import { Button } from "@/components/button";
+import { ApplicationStatus } from "./ApplicationStatus";
+import { BRAND_NAME, PHOTOS } from "@/content/site";
+import { fetchActiveMemberCount } from "@/service/memberData";
 
 export const metadata: Metadata = {
   title: "Membership",
   description:
-    "Become a member of TUM Blockchain Club. Our membership is open to all university students in Munich.",
+    `Become a member of ${BRAND_NAME}. Our membership is open to all university students in Munich.`,
 };
 
 export default async function MembershipPage() {
+    const activeMembers = await fetchActiveMemberCount();
+
     return (
       <div>
         {/* <TeamConstellation className="absolute left-1/2 pt-[0px] -translate-x-1/2 -translate-y-1/4 mix-blend-screen -z-0" /> */}
@@ -30,10 +34,10 @@ export default async function MembershipPage() {
               </p>
               <div className="w-full mt-8 mb-12 lg:mb-0">
                 <Image
-                  src="/group_photo_2026.jpg"
-                  alt="Our group photo"
-                  width={5013}
-                  height={2914}
+                  src={PHOTOS.onboardingGroup.src}
+                  alt={PHOTOS.onboardingGroup.alt}
+                  width={PHOTOS.onboardingGroup.width}
+                  height={PHOTOS.onboardingGroup.height}
                   quality={95}
                   className="w-full h-auto rounded-2xl"
                   sizes="(max-width: 1024px) 100vw, 1024px"
@@ -43,21 +47,7 @@ export default async function MembershipPage() {
             </div>
           </section>
         </Container>
-        <div className="flex flex-col items-center gap-3 px-4">
-          <div className="flex flex-col items-center gap-3 sm:flex-row">
-            <Button
-              type="button"
-              disabled
-              buttonType="cta"
-              className="px-8 py-4 text-xl justify-center mx-auto"
-            >
-              Apply Now
-            </Button>
-          </div>
-          <p className="text-center text-sm text-white/80 font-body">
-            Applications closed on Sunday, 15 November 2026, 23:59 CET.
-          </p>
-        </div>
+        <ApplicationStatus className="px-4" />
         <Container asChild className="py-0 mt-0 xl:mt-24">
           <section>
             <MembershipInfo />
@@ -65,7 +55,7 @@ export default async function MembershipPage() {
         </Container>
         <Container asChild className="py-0 mt-12 xl:mt-24">
           <section>
-            <FAQ />
+            <FAQ activeMembers={activeMembers} />
           </section>
         </Container>
         {/* <Container asChild className="py-0 mt-12 xl:mt-24">

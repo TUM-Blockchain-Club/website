@@ -13,8 +13,24 @@ import {
   faXTwitter,
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
+import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import Link from "next/link";
 import classNames from "classnames";
+import { ADDRESS, BRAND_NAME, LINKS, SOCIAL_LINKS, SocialPlatform } from "@/content/site";
+
+const socialIcons: Record<SocialPlatform, IconDefinition> = {
+  x: faXTwitter,
+  instagram: faInstagram,
+  linkedin: faLinkedin,
+  discord: faDiscord,
+  telegram: faTelegram,
+  github: faGithub,
+  youtube: faYoutube,
+  medium: faMedium,
+};
+
+/** id of the footer newsletter form, e.g. for "Get notified" buttons. */
+export const NEWSLETTER_ANCHOR_ID = "newsletter";
 
 export type FooterElement = React.ComponentRef<"footer">;
 export type FooterProps = React.ComponentPropsWithoutRef<"footer">;
@@ -28,65 +44,36 @@ export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
       ref={ref}
     >
       <Container className="flex min-h-[calc(480px-2em)] flex-col justify-between gap-10 py-4 lg:min-h-[calc(360px-2em)]">
-        <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
-          <div className="flex flex-col gap-1">
-            <span className="font-heading text-xl font-bold text-white md:text-3xl lg:text-5xl">
-              TUM Blockchain Club{" "}
-              <span title="eingetragener Verein" className="cursor-help">
-                e.V.
-              </span>
+        <NewsletterSignup
+          variant="band"
+          source="website-footer"
+          id={NEWSLETTER_ANCHOR_ID}
+          className="scroll-mt-32 border-b border-white/20 pb-10"
+        />
+        <div className="flex flex-col gap-1">
+          <span className="font-heading text-xl font-bold text-white md:text-3xl lg:text-5xl">
+            {BRAND_NAME}{" "}
+            <span title="eingetragener Verein" className="cursor-help">
+              e.V.
             </span>
-            <p className="font-body leading-tight text-white">
-              Arcisstraße 21 (c/o AStA)
-              <br />
-              80333 Munich
-              <br />
-              Germany
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
+          </span>
+          <p className="font-body leading-tight text-white">
+            {ADDRESS.street} ({ADDRESS.careOf})
+            <br />
+            {ADDRESS.postcode} {ADDRESS.city}
+            <br />
+            {ADDRESS.country}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {SOCIAL_LINKS.map((social) => (
               <Social
-                icon={faXTwitter}
-                href="https://twitter.com/tbc_munich"
-                title="X (Twitter)"
+                key={social.platform}
+                icon={socialIcons[social.platform]}
+                href={social.href}
+                title={social.label}
               />
-              <Social
-                icon={faInstagram}
-                href="https://www.instagram.com/tumblockchain/"
-                title="Instagram"
-              />
-              <Social
-                icon={faLinkedin}
-                href="https://www.linkedin.com/company/tum-blockchain-club/"
-                title="LinkedIn"
-              />
-              <Social
-                icon={faDiscord}
-                href="https://discord.gg/7V7KG8SESF"
-                title="Discord"
-              />
-              <Social
-                icon={faTelegram}
-                href="https://t.me/+6SMYu7pub0E1MGUy"
-                title="Telegram"
-              />
-              <Social
-                icon={faGithub}
-                href={"https://github.com/TUM-Blockchain-Club"}
-                title="GitHub"
-              />
-              <Social
-                icon={faYoutube}
-                href="https://www.youtube.com/@TUMBlockchainClub/videos"
-                title="YouTube"
-              />
-              <Social
-                icon={faMedium}
-                href={"https://medium.com/@tumblockchainclub"}
-                title="Medium"
-              />
-            </div>
+            ))}
           </div>
-          <NewsletterSignup className="w-full" />
         </div>
         <div className="flex flex-col gap-2">
           <div className="flex gap-6 font-body text-white">
@@ -94,18 +81,14 @@ export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
               <Link href="/imprint">Imprint</Link>
             </Button>
             <Button asChild buttonType="link">
-              <Link href="https://drive.google.com/file/d/1TcXdGF5jARyVKreqJ4ht3Q2ICGOEuyPt/view">
-                Privacy Policy
-              </Link>
+              <Link href={LINKS.privacyPolicy}>Privacy Policy</Link>
             </Button>
             <Button asChild buttonType="link">
-              <Link href="https://forms.tum-blockchain.com/contact">
-                Contact
-              </Link>
+              <Link href={LINKS.contactForm}>Contact</Link>
             </Button>
           </div>
           <div className="font-body text-sm text-white">
-            Copyright {new Date().getFullYear()} by TUM Blockchain Club
+            Copyright {new Date().getFullYear()} by {BRAND_NAME}
           </div>
         </div>
       </Container>

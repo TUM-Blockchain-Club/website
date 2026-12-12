@@ -2,36 +2,45 @@
 
 import React, { useRef, useState } from 'react';
 import { Accordion } from '@/components/accordion/Accordion';
+import { CONTACT, DEPARTMENTS, DepartmentName, MEMBERSHIP_FEE } from '@/content/site';
 
-/**
- * FAQ data – start with a single question/answer pair.
- * You can add more entries by pushing new objects with the same shape
- * (question, answer) into this array.
- */
-const faqs = [
+interface Faq {
+  question: string;
+  answer: string;
+}
+
+// Departments in the order of DEPARTMENTS (src/content/site.ts).
+const departmentAnswers: Record<DepartmentName, string> = {
+  "External Affairs":
+    "The team is tasked with expanding and nurturing the organization's network through targeted outreach and partnership development. This includes engaging with university clubs, securing and maintaining partnerships, exploring new collaboration opportunities and fundraising for conferences. The department also runs the TBC Trading Challenge.",
+  Industry:
+    "Industry is a mission-driven department that organizes web3 projects for student teams in cooperation with partners from the industry.",
+  "IT & Development":
+    "IT & Development builds and runs the club's platforms and infrastructure: the website, the membership platform and access management, and this term the platform for the TBC Trading Challenge. The department also runs technical workshops on Ethereum and the EVM.",
+  "Legal & Finance":
+    "The department oversees financial management, including budgeting and accounting, and handles legal aspects such as contracts and taxation.",
+  Marketing:
+    "The marketing team creates campaigns for events and takes care of branding and content creation, including for social media. The team is also responsible for creating merch and marketing materials.",
+  Research:
+    "The Research department keeps the club, our events and our projects at the cutting edge of web3. It is organized into several research groups, each focusing on its own topic: they read and discuss the latest papers, explore the technology shaping the next decade of blockchain, and share what they learn with the rest of the club.",
+  "Web3 Talents":
+    "Web3 Talents runs our free Blockchain Fundamentals program for anyone who wants to learn about blockchain, and connects participants with people from the industry.",
+};
+
+const buildFaqs = (activeMembers: number | null): Faq[] => [
   {
     question: 'What departments are there?',
-    answer: `Research: The Research department keeps the club, our events and our projects at the cutting edge of web3. It is organized into several research groups, each focusing on its own topic: they read and discuss the latest papers, explore the technology shaping the next decade of blockchain, and share what they learn with the rest of the club.
-
-            Community: The tasks include distributing informative as well as fun newsletters, organizing meetups, and hosting internal club events to keep our members connected and informed.
-
-            Legal & Finance: The department oversees financial management, including budgeting and accounting, and handle legal aspects such as contracts and taxation.
-
-            Industry: Industry is a mission-driven department that organizes web3 projects for student teams in cooperation with partners from the industry.
-
-            IT & Development: The department's vision is to work on internal web3 projects as on building MVPs and PoCs of web3 concepts. The goal of the team is to find and integrate web3 tech into the club's daily activities. Furthermore, the club's infrastructure and, of course, the website will be taken care of our magicians.
-
-            External Affairs: The team is tasked with expanding and nurturing the organization's network through targeted outreach and partnership development. This includes engaging with university clubs, securing and maintaining partnerships, exploring new collaboration opportunities, and fundraising for conferences.
-
-            Marketing: The marketing team creates marketing campaigns for events and takes care of branding and content creation, a.o. for social media. We also are responsible for creating merch and marketing materials.`
+    answer: DEPARTMENTS.map((name) => `${name}: ${departmentAnswers[name]}`).join("\n\n"),
   },
   {
     question: 'How many members do you have?',
-    answer: 'We have over 50 active members and additional support from our advisors and alumni.'
+    answer: activeMembers
+      ? `We have ${activeMembers} active members, plus advisors and alumni.`
+      : 'Our active members are supported by advisors and alumni.',
   },
   {
     question: 'Is there any membership fee?',
-    answer: 'Yes, our membership fee is 20€ per semester. Don\'t worry, you will be compensated through many other benefits through our activities 😉'
+    answer: `Yes, our membership fee is ${MEMBERSHIP_FEE}. Don't worry, you will be compensated through many other benefits through our activities 😉`,
   },
   {
     question: 'What kind of study do I have to do to join the club?',
@@ -51,7 +60,7 @@ const faqs = [
   },
   {
     question: 'How can I reach out to the TBC?',
-    answer: 'Email us at info@tum-blockchain.com and we will get back to you promptly.'
+    answer: `Email us at ${CONTACT.general} and we will get back to you promptly.`
   }
 
 ];
@@ -62,7 +71,13 @@ const faqs = [
  * open/close state via React state. Styling mirrors the original departments
  * accordion so you can drop-in replace it.
  */
-const FAQAccordion: React.FC = () => {
+export interface FAQAccordionProps {
+  /** Board plus members, from the member data. null when unavailable. */
+  activeMembers: number | null;
+}
+
+const FAQAccordion: React.FC<FAQAccordionProps> = ({ activeMembers }) => {
+  const faqs = buildFaqs(activeMembers);
   const [activeItem, setActiveItem] = useState<string | undefined>();
   const accordionRef = useRef<HTMLDivElement>(null);
 

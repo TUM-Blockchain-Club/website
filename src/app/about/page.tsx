@@ -3,8 +3,8 @@ import { Container } from "@/components/container";
 import Image from "next/image";
 import { fetchMembers, fetchDepartments } from "@/service/memberData";
 import ClubStructure from "./club-structure/ClubStructure";
-import Timeline from "./timeline/Timeline";
 import OurTeam from "./team/Team";
+import { BRAND_NAME } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -34,7 +34,7 @@ export default async function AboutPage() {
           <div className="w-full mt-10 lg:mt-14">
             <Image
               src="/group_photo_stage.jpg"
-              alt="TUM Blockchain Club group photo"
+              alt={`${BRAND_NAME} group photo`}
               width={4329}
               height={1676}
               quality={95}
@@ -56,7 +56,7 @@ export default async function AboutPage() {
         </section>
       </Container>
       <Container asChild className="py-12 mt-12 xl:mt-24">
-        <section>
+        <section id="team" className="scroll-mt-32">
           <OurTeam members={members} departments={departments} />
         </section>
       </Container>

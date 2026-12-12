@@ -179,8 +179,10 @@ export const SlideshowContent: React.FC<SlideshowContentProps> = ({ children, cl
   return (
     <div
       className={classNames("absolute w-full h-full transition-all duration-200", className, {
-        "opacity-0": openIndex !== index,
+        // Hidden slides must not keep focusable or clickable links.
+        "opacity-0 invisible": openIndex !== index,
       })}
+      aria-hidden={openIndex !== index || undefined}
       {...divProps}
     >
       <div className="max-w-full text-wrap">

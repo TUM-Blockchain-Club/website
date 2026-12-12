@@ -27,6 +27,21 @@
     }
   }
 
+  /* Secondary call to action: same size as .tbc-button-cta, outlined. */
+  .tbc-button-outline {
+    @apply bg-transparent text-foreground px-4 py-2 text-base font-bold border border-solid border-foreground;
+    @apply transition-colors duration-150 hover:bg-white/10;
+
+    &[data-disabled] {
+      @apply border-neutral-500 text-neutral-400;
+    }
+  }
+
+  .tbc-button-cta:focus-visible,
+  .tbc-button-outline:focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-white;
+  }
+
   .tbc-button-primary {
     @apply bg-transparent text-foreground px-3 py-1.5 text-sm font-bold border-solid border-foreground border hover:bg-white/20 hover:backdrop-blur-sm hover:shadow-sm;
 

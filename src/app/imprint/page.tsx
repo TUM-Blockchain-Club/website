@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
+import { ADDRESS, CONTACT, IMPRINT_REPRESENTATIVES, LEGAL_NAME } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Imprint",
   description:
-    "Imprint of TUM Blockchain Club e.V.: address, contact, representation, registry entry and donation details.",
+    `Imprint of ${LEGAL_NAME}: address, contact, representation, registry entry and donation details.`,
 };
 
 export default function Imprint() {
@@ -20,30 +21,26 @@ export default function Imprint() {
                         <div className="flex flex-col gap-1 lg:gap-2">
                             <h2 className="font-heading text-2xl font-bold">Information in accordance with § 5 DDG</h2>
                             <p className="font-body text-left lg:text-start text-md lg:text-lg">
-                                TUM Blockchain Club e.V.<br />
-                                Arcisstraße 21<br />
-                                80333 Munich<br />
-                                Germany
+                                {LEGAL_NAME}<br />
+                                {ADDRESS.street}<br />
+                                {ADDRESS.postcode} {ADDRESS.city}<br />
+                                {ADDRESS.country}
                             </p>
                         </div>
                         
                         <div className="flex flex-col gap-1 lg:gap-2">
                             <h2 className="font-heading text-2xl font-bold">Contact</h2>
                             <p className="font-body text-left lg:text-start text-md lg:text-lg">
-                                info@tum-blockchain.com
+                                {CONTACT.general}
                             </p>
                         </div>
                         
                         <div className="flex flex-col gap-1 lg:gap-2">
                             <h2 className="font-heading text-2xl font-bold">Represented by</h2>
                             <ul className="list-disc pl-6 font-body text-left lg:text-start text-md lg:text-lg">
-                                <li>Amelie Leininger (Marketing)</li>
-                                <li>Damian Mayr (Web3 Talents)</li>
-                                <li>Nikolas Hack (IT & Dev)</li>
-                                <li>Felix Rihacek (Industry)</li>
-                                <li>Kerem Eskici (Ext. Relations)</li>
-                                <li>Ivan von Greiff (Research)</li>
-                                <li>Rami Ezzeddine (Legal & Fin.)</li>
+                                {IMPRINT_REPRESENTATIVES.map((representative) => (
+                                    <li key={representative}>{representative}</li>
+                                ))}
                             </ul>
                         </div>
                         
@@ -59,7 +56,7 @@ export default function Imprint() {
                         <div className="flex flex-col gap-1 lg:gap-2">
                             <h2 className="font-heading text-2xl font-bold">Donations</h2>
                             <p className="font-body text-left lg:text-start text-md lg:text-lg">
-                                We have Non-profit status and can issue donation receipts. We promote the following charitable purposes:
+                                We have Non-profit status. We promote the following charitable purposes:
                             </p>
                             <ul className="list-disc pl-6 font-body text-left lg:text-start text-md lg:text-lg">
                                 <li>Promotion of science and research</li>
@@ -70,7 +67,7 @@ export default function Imprint() {
                         <div className="flex flex-col gap-1 lg:gap-2">
                             <h2 className="font-heading text-2xl font-bold">Bank Account Details</h2>
                             <p className="font-body text-left lg:text-start text-md lg:text-lg">
-                                Recipient: TUM Blockchain Club e.V.<br />
+                                Recipient: {LEGAL_NAME}<br />
                                 IBAN: DE34 7025 0150 0023 1659 47<br />
                                 SWIFT/BIC: BYLADEM1KMS<br />
                                 Bank: Kreissparkasse München Starnberg Ebersberg<br />

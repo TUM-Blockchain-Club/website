@@ -11,6 +11,7 @@ const buttonVariants = cva(
     variants: {
       buttonType: {
         cta: "tbc-button-cta",
+        outline: "tbc-button-outline",
         primary: "tbc-button-primary",
         secondary: "tbc-button-secondary",
         link: "tbc-button-link",

@@ -133,9 +133,9 @@ export default function ClubStructureDiagram({  className = 'w-full',
         <Card id="Legal & Finance" {...pos.legal} label="Legal & Finance" desc="Manage legal, financial & administrative matters" />
         <Card id="Web3 Talents" {...pos.web3} label="Web3 Talents" desc="Educate Web3 talents & connect them through community programs" />
         <Card id="IT & Development" {...pos.it} label="IT & Dev" desc="Host club infrastructure & support the club in development & technical issues" />
-        <Card id="External Relations" {...pos.external} label="External Affairs" desc="Find, select and collaborate with partners" />
+        <Card id="External Affairs" {...pos.external} label="External Affairs" desc="Find, select and collaborate with partners" />
         <Card id="Industry" {...pos.industry} label="Industry" desc="Organize web3 projects for student teams in cooperation with industry partners" />
-        <Card id="network" {...pos.network} label="Club Network" desc="Students, Alumnis, Members" />
+        <Card id="network" {...pos.network} label="Club Network" desc="Students, Alumni, Members" />
         <Card id="partners" {...pos.partners} label="Partners" desc="VC, Companies, Blockchain Clubs, Universities" />
 
         {/* Connectors */}

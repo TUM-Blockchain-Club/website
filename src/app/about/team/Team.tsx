@@ -4,6 +4,7 @@
 import React, { useState, useMemo } from 'react';
 import { MemberCard } from '@/components/member_card/MemberCard';
 import { PublicMember, PublicDepartment } from '@/service/memberData';
+import { DEPARTMENTS } from '@/content/site';
 
 export interface OurTeamProps {
   members: PublicMember[];
@@ -13,14 +14,9 @@ export interface OurTeamProps {
 export const OurTeam = ({ members }: OurTeamProps) => {
   const [selectedDepartment, setSelectedDepartment] = useState('');
 
-  // Extract all departments
-  const allDepartments: string[] = useMemo(() => {
-    const deps: Set<string> = new Set();
-    members.forEach(member =>
-      member.departments.forEach(dep => deps.add(dep.name))
-    );
-    return Array.from(deps).sort();
-  }, [members]);
+  // The filter chips are the current departments, not whatever names occur
+  // in the member data.
+  const allDepartments: readonly string[] = DEPARTMENTS;
 
   const filteredMembers = useMemo(() => {
     // President, then Vice President, then the rest of the board.
@@ -36,7 +32,6 @@ export const OurTeam = ({ members }: OurTeamProps) => {
       const statusOrder: Record<string, number> = {
         advisor: 1,
         core: 2,
-        honorary: 3,
         alumni: 4,
       };
 

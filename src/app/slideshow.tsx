@@ -2,49 +2,7 @@
 
 import { Slideshow } from "@/components/slideshow";
 import { useEffect, useState } from "react";
-
-const items = [
-  {
-    title: 'TUM Blockchain Conference',
-    image: '/conference.jpg',
-    content: (
-      <>
-        Our flagship annual <span className="font-bold">TUM Blockchain Conference</span> brings together experts, 
-        enthusiasts, and professionals to discuss the latest trends and developments in blockchain technology.
-      </>
-    )
-  },
-  {
-    title: 'Industry Project',
-    image: '/industry_kickoff.jpg',
-    content: (
-      <>
-        Every semester, we host an Industry Project event to connect students with industry professionals.
-        This event is a great opportunity for students to learn and apply their knowledge in blockchain
-        to real-world problems.
-      </>
-    )
-  },
-  {
-    title: 'Blockchain Bootcamp',
-    image: '/bootcamp.jpg',
-    content: (
-      <>
-        Our bootcamp introduces students to blockchain fundamentals and advanced topics like smart contracts and decentralized applications.
-      </>
-    )
-  },
-  {
-    title: 'Hackathon',
-    image: '/hackathon.webp',
-    content: (
-      <>
-        We also actively participate in hackathons to showcase our skills and to learn from other participants.
-        Such events are a great way to network and to learn about the latest trends and developments in the industry.
-      </>
-    )
-  }
-]
+import { VISION_TABS } from "@/content/site";
 
 export const SlideShow = () => {
   const [orientation, setOrientation] = useState<"vertical" | "horizontal">("horizontal");
@@ -67,15 +25,23 @@ export const SlideShow = () => {
 
   return (
     <Slideshow.Root orientation={orientation}>
-      {items.map((item, index) => (
-        <Slideshow.Item key={index} index={index} title={item.title} image={item.image}>
+      {VISION_TABS.map((item, index) => (
+        <Slideshow.Item key={item.title} index={index} title={item.title} image={item.image ?? undefined}>
           <Slideshow.Content>
             <div className='absolute w-full overflow-x-hidden h-full bottom-0 left-0 z-10 p-4 flex items-end' style={{ background: 'linear-gradient(0deg, rgba(10, 0, 22, 0.75) 30%, rgba(10, 0, 22, 0.00) 100%)' }}>
                 <div className='flex lg:min-w-96 w-[360px] flex-col gap-4 justify-end'>
                   <h3 className='font-heading font-bold lg:text-2xl'>{item.title}</h3>
                   <p className='text-md text-wrap'>
-                    {item.content}
+                    {item.text}
                   </p>
+                  <a
+                    href={item.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-fit min-h-11 inline-flex items-center font-bold underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {item.link.label}
+                  </a>
                 </div>
             </div>  
           </Slideshow.Content>
