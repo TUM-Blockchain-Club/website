@@ -34,6 +34,7 @@ export const CONTACT = {
   partnerships: "sponsors@tum-blockchain.com",
   hackathon: "hackathon@tum-blockchain.com",
   tradingChallenge: "trading@tum-blockchain.com",
+  recruiting: "recruiting@tum-blockchain.com",
 } as const;
 
 export const LINKS = {
@@ -121,33 +122,42 @@ export const DEPARTMENT_ALIASES: Record<string, string> = {
 
 export const MEMBERSHIP_FEE = "20 EUR per semester";
 
-export type RecruitingStatus = "open" | "closed";
+/* -------------------------------------------------------------------------- */
+/* Recruiting                                                                 */
+/* -------------------------------------------------------------------------- */
 
-export interface Recruiting {
-  status: RecruitingStatus;
-  /** The intake applications are currently for, or closed for. */
+/**
+ * Recruiting dates come from the membership platform (view
+ * `recruiting_public_cycle`, read by src/service/recruiting.ts). This object
+ * is only the fallback when the platform cannot be reached or has no cycle:
+ * the site then shows applications as closed with the next intake below.
+ */
+export interface RecruitingFallback {
+  /** The intake applications were last open for. */
   currentIntake: string;
   nextIntake: string;
-  expectedOpen: string;
   /** Month applications usually open for the next intake. */
   usuallyOpens: string;
-  /** Application form. Required when status is "open". */
-  applyUrl: string | null;
-  /** Shown in the join dialog countdown while open. */
-  deadline: Date | null;
 }
 
-export const recruiting: Recruiting = {
-  status: "closed",
+export const recruiting: RecruitingFallback = {
   currentIntake: "winter semester 2026/27",
   nextIntake: "Summer semester 2027",
-  expectedOpen: "April 2027",
   usuallyOpens: "April",
-  applyUrl: null,
-  deadline: null,
 };
 
-export const isRecruitingOpen = () => recruiting.status === "open" && Boolean(recruiting.applyUrl);
+/**
+ * Month applications usually open, per semester type. Used for the
+ * "next intake" line after a cycle from the platform has closed.
+ * Winter: needs confirmation (Board); the 2026/27 deadline was 15 November.
+ */
+export const RECRUITING_USUALLY_OPENS = {
+  summer: "April",
+  winter: "October",
+} as const;
+
+/** The application form on this site. */
+export const APPLY_PATH = "/membership/apply";
 
 export const TUM_RANKING =
   "TUM ranks 25th worldwide in the QS World University Rankings 2027 and is the highest-ranked university in the European Union.";
@@ -187,6 +197,8 @@ export const CTA = {
   becomePartner: { label: "Become a partner", href: LINKS.partnerForm },
   meetTheTeam: { label: "Meet the team", href: "/about#team" },
   howToJoin: { label: "How to join", href: "/membership" },
+  /** Replaces `join` while applications are open (see `joinCta`). */
+  apply: { label: "Apply now", href: APPLY_PATH },
 } satisfies Record<string, CtaLink>;
 
 /* -------------------------------------------------------------------------- */

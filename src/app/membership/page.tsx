@@ -7,6 +7,10 @@ import FAQ from "./faq/faq";
 import { ApplicationStatus } from "./ApplicationStatus";
 import { BRAND_NAME, PHOTOS } from "@/content/site";
 import { fetchActiveMemberCount } from "@/service/memberData";
+import { fetchRecruitingCycle, toPublicCycle } from "@/service/recruiting";
+
+// The recruiting cycle is cached for 60 seconds; re-render as often.
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Membership",
@@ -15,7 +19,11 @@ export const metadata: Metadata = {
 };
 
 export default async function MembershipPage() {
-    const activeMembers = await fetchActiveMemberCount();
+    const [activeMembers, recruitingCycle] = await Promise.all([
+      fetchActiveMemberCount(),
+      fetchRecruitingCycle(),
+    ]);
+    const cycle = toPublicCycle(recruitingCycle);
 
     return (
       <div>
@@ -47,15 +55,15 @@ export default async function MembershipPage() {
             </div>
           </section>
         </Container>
-        <ApplicationStatus className="px-4" />
+        <ApplicationStatus cycle={cycle} className="px-4" />
         <Container asChild className="py-0 mt-0 xl:mt-24">
           <section>
-            <MembershipInfo />
+            <MembershipInfo cycle={cycle} />
           </section>
         </Container>
         <Container asChild className="py-0 mt-12 xl:mt-24">
           <section>
-            <FAQ activeMembers={activeMembers} />
+            <FAQ activeMembers={activeMembers} cycle={cycle} />
           </section>
         </Container>
         {/* <Container asChild className="py-0 mt-12 xl:mt-24">

@@ -5,9 +5,9 @@ import { Header } from "@/components/header";
 import "./globals.css";
 import { MenuLink } from "@/components/header/Header";
 import { Footer } from "@/components/footer";
-import { JoinDialog } from "@/components/join_dialog";
+import { JoinDialogHost } from "@/components/join_dialog";
 import Script from "next/script";
-import { BRAND_NAME, CTA, LINKS, isRecruitingOpen, recruiting } from "@/content/site";
+import { BRAND_NAME, CTA, LINKS } from "@/content/site";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -96,13 +96,8 @@ export default function RootLayout({
         </main>
         <Footer/>
 
-        {/* The application pop-up only appears while recruiting is open. */}
-        {isRecruitingOpen() && (
-          <JoinDialog
-            joinUrl={recruiting.applyUrl ?? CTA.join.href}
-            deadline={recruiting.deadline ?? undefined}
-          />
-        )}
+        {/* The application pop-up appears only while the live recruiting cycle is open. */}
+        <JoinDialogHost />
       </body>
     </html>
   );

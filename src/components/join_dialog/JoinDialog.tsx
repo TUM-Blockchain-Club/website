@@ -6,6 +6,8 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { Button } from '@/components/button';
 import Image from 'next/image';
 import type { StaticImageData } from 'next/image';
+import { BRAND_NAME } from '@/content/site';
+import { formatDateTime, lowerFirst } from '@/util/recruitingCycle';
 
 // Import the CSS file
 import './JoinDialog.css';
@@ -33,8 +35,12 @@ interface Ornament {
 }
 
 export interface JoinDialogProps {
-  joinUrl?: string;
-  deadline?: Date | string; // Application deadline
+  /** The application form. */
+  applyUrl: string;
+  /** Application deadline: the countdown runs to it and the dialog closes then. */
+  deadline: Date | string;
+  /** Intake the applications are for, e.g. "Summer semester 2027". */
+  intakeName: string;
 }
 
 // Function to calculate time difference
@@ -56,8 +62,9 @@ const calculateTimeLeft = (deadline: Date) => {
 };
 
 export const JoinDialog = ({
-  joinUrl = 'https://tum-blockchain.com/join',
+  applyUrl,
   deadline,
+  intakeName,
 }: JoinDialogProps) => {
   // Using a simpler approach with only one state for dialog visibility
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -288,10 +295,11 @@ export const JoinDialog = ({
 
           {/* Content */}
           <Dialog.Title className="text-3xl font-heading font-bold text-center">
-            Apply for TUM Blockchain Club
+            Apply for {BRAND_NAME}
           </Dialog.Title>
           <Dialog.Description className="text-center">
-            Become a part of our community and join us on our journey to explore blockchain technology.
+            Applications for the {lowerFirst(intakeName)} are open. Become a part of our community and
+            join us on our journey to explore blockchain technology.
           </Dialog.Description>
           
           {/* Countdown timer */}
@@ -316,6 +324,9 @@ export const JoinDialog = ({
                   <p className="text-xs uppercase">Seconds</p>
                 </div>
               </div>
+              <p className="mt-3 text-sm text-white/80" data-testid="join-dialog-deadline">
+                {formatDateTime(deadlineDate.toISOString())}
+              </p>
             </div>
           )}
           
@@ -324,7 +335,7 @@ export const JoinDialog = ({
                 Dismiss for today
             </Button>
             <Button asChild buttonType="cta" className="min-w-fit whitespace-nowrap">
-              <Link ref={applyButtonRef} href={joinUrl} onClick={handleDismiss}>Join Us</Link>
+              <Link ref={applyButtonRef} href={applyUrl} onClick={handleDismiss}>Apply now</Link>
             </Button>
           </div>
         </Dialog.Content>

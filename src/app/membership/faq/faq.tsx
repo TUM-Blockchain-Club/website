@@ -3,6 +3,9 @@
 import React, { useRef, useState } from 'react';
 import { Accordion } from '@/components/accordion/Accordion';
 import { CONTACT, DEPARTMENTS, DepartmentName, MEMBERSHIP_FEE } from '@/content/site';
+import { useRecruitingPhase } from '@/components/recruiting/useRecruitingPhase';
+import type { PublicCycle, WebsitePhase } from '@/types/recruiting';
+import { closedSentence, formatDateTime, lowerFirst, openSentence } from '@/util/recruitingCycle';
 
 interface Faq {
   question: string;
@@ -27,7 +30,24 @@ const departmentAnswers: Record<DepartmentName, string> = {
     "Web3 Talents runs our free Blockchain Fundamentals program for anyone who wants to learn about blockchain, and connects participants with people from the industry.",
 };
 
-const buildFaqs = (activeMembers: number | null): Faq[] => [
+const NOTIFY = 'Sign up for our newsletter at the bottom of this page to hear when applications open.';
+
+// Timing follows the live recruiting cycle (dates set on the membership platform).
+const whenToApply = (cycle: PublicCycle | null, phase: WebsitePhase): string => {
+  if (cycle && phase === 'open') {
+    return `${openSentence(cycle)} Apply with the form on our website (Membership → Apply now).`;
+  }
+  if (cycle && phase === 'upcoming') {
+    return `Applications for the ${lowerFirst(cycle.name)} open on ${formatDateTime(cycle.opensAt)} and close on ${formatDateTime(cycle.closesAt)}. ${NOTIFY}`;
+  }
+  return `${closedSentence(cycle)} ${NOTIFY}`;
+};
+
+const buildFaqs = (activeMembers: number | null, cycle: PublicCycle | null, phase: WebsitePhase): Faq[] => [
+  {
+    question: 'When can I apply?',
+    answer: whenToApply(cycle, phase),
+  },
   {
     question: 'What departments are there?',
     answer: DEPARTMENTS.map((name) => `${name}: ${departmentAnswers[name]}`).join("\n\n"),
@@ -52,7 +72,7 @@ const buildFaqs = (activeMembers: number | null): Faq[] => [
   },
   {
     question: 'What does the application process look like?',
-    answer: 'The current process of recruiting is simple, with two steps. The first step of the recruiting is the written application phase, where each candidate has to fill out a set of questions in the application form. After an initial screening of written applications, the selected candidates move on for a face-to-face interview with TUM Blockchain Club members. After the final round of interviews, the candidates who make the cut are invited to join our community.'
+    answer: `The current process of recruiting is simple, with two steps. The first step is the written application: while applications are open, you fill out the application form on our website and upload your CV as a PDF. You get a confirmation email shortly after. After an initial screening of written applications, the selected candidates move on to an interview with TUM Blockchain Club members. After the final round of interviews, the candidates who make the cut are invited to join our community. If anything about your application needs to change, write to ${CONTACT.recruiting}.`
   },
   {
     question: 'I can\'t be there for the kickoff event, should I still apply?',
@@ -74,10 +94,13 @@ const buildFaqs = (activeMembers: number | null): Faq[] => [
 export interface FAQAccordionProps {
   /** Board plus members, from the member data. null when unavailable. */
   activeMembers: number | null;
+  /** Live recruiting cycle; null shows the closed fallback. */
+  cycle: PublicCycle | null;
 }
 
-const FAQAccordion: React.FC<FAQAccordionProps> = ({ activeMembers }) => {
-  const faqs = buildFaqs(activeMembers);
+const FAQAccordion: React.FC<FAQAccordionProps> = ({ activeMembers, cycle }) => {
+  const phase = useRecruitingPhase(cycle);
+  const faqs = buildFaqs(activeMembers, cycle, phase);
   const [activeItem, setActiveItem] = useState<string | undefined>();
   const accordionRef = useRef<HTMLDivElement>(null);
 

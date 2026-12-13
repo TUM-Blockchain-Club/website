@@ -15,14 +15,20 @@ import {
   TUM_RANKING,
 } from "@/content/site";
 import { SlideShow } from "./slideshow";
+import { useRecruitingPhase } from "@/components/recruiting/useRecruitingPhase";
+import type { PublicCycle } from "@/types/recruiting";
 import Image from "next/image";
 
 export interface HomeViewProps {
   /** Board plus members, from the member data. null when unavailable. */
   activeMembers: number | null;
+  /** Live recruiting cycle: while it is open the hero links straight to the form. */
+  cycle: PublicCycle | null;
 }
 
-export function HomeView({ activeMembers }: HomeViewProps) {
+export function HomeView({ activeMembers, cycle }: HomeViewProps) {
+  const recruitingOpen = useRecruitingPhase(cycle) === "open";
+
   return (
     <div>
       <ThreeJSGlobe className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 mix-blend-screen -z-10" />
@@ -36,7 +42,7 @@ export function HomeView({ activeMembers }: HomeViewProps) {
               {BRAND_NAME} is fostering innovation through education,
               <br className="hidden lg:block" />collaboration, and the transformative power of blockchain.
             </p>
-            <CtaPair primary={CTA.join} secondary={CTA.becomePartner} className="mt-10 lg:mt-3" />
+            <CtaPair primary={recruitingOpen ? CTA.apply : CTA.join} secondary={CTA.becomePartner} className="mt-10 lg:mt-3" />
           </div>
           <div className="flex flex-col gap-4">
             <h3 className="text-accent uppercase font-heading font-bold tracking-widest text-sm text-center lg:text-start">

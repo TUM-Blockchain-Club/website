@@ -2,6 +2,9 @@
 import { motion } from "framer-motion";
 import { COMMUNITY_STATS } from "@/content/site";
 import { ApplicationStatus } from "../ApplicationStatus";
+import { useRecruitingPhase } from "@/components/recruiting/useRecruitingPhase";
+import type { PublicCycle } from "@/types/recruiting";
+import { formatDateTime, lowerFirst } from "@/util/recruitingCycle";
 import { CalendarHeart, Users, Trophy, Lightbulb, Code, BookText } from "lucide-react";
 import { Fragment, HTMLAttributes, ReactNode } from "react";
 
@@ -32,14 +35,6 @@ export const CardContent = ({ className = "", children, ...props }: CardContentP
   </div>
 );
 
-{/*const dates = [
-  { title: "Application Start", date: "Wednesday, 16 April 2025", time: "—" },
-  { title: "Application End", date: "Wednesday, 14 May 2025", time: "23:59" },
-  { title: "Acceptance Notification", date: "Monday, 26 May 2025", time: "—" },
-  { title: "Mandatory Welcome Meeting", date: "Thursday, 29 May 2025", time: "19:00" },
-  { title: "Kick‑off Weekend (mandatory)", date: "Fri 6 – Sun 8, Jun 2025", time: "in‑person" },
-];*/}
-
 const stats = COMMUNITY_STATS;
 
 const awaits = [
@@ -58,7 +53,14 @@ const criteria = [
   "You join one of our departments for ≥ 2 semesters",
 ];
 
-export default function MembershipInfo() {
+export interface MembershipInfoProps {
+  /** Live recruiting cycle; null shows the closed fallback. */
+  cycle: PublicCycle | null;
+}
+
+export default function MembershipInfo({ cycle }: MembershipInfoProps) {
+  const phase = useRecruitingPhase(cycle);
+
   return (
     <div className="w-full text-white overflow-x-hidden font-sans">
       {/* Star overlay */}
@@ -111,44 +113,31 @@ export default function MembershipInfo() {
         </div>
       </section>
 
-      {/* Important dates Needs to be updated and modernized*/}
-      {/* <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">
-        <h2 className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow">
-          Most important dates
-        </h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {dates.map(({ title, date, time }, i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-            >
-              <Card className="bg-[#1d1b36]/70 backdrop-blur-md border h-[200px]">
-                <CardContent className="p-6 items-start space-y-4">
-                  <p className="absolute top-4 text-foreground font-medium tracking-wide text-sm font-heading">
-                    {title}
-                  </p>
-                  <p className="pt-8 text-xl font-semibold text-white font-body">
-                    {date.split(",").map((line, idx) => (
-                      <Fragment key={idx}>
-                        {line.trim()}
-                        {idx === 0 && <br />}
-                      </Fragment>
-                    ))}
-                  </p>
-                  {time !== "—" && (
-                    <p className="absolute top-25 text-sm text-white font-body">
-                      {time}
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-      </section> */}
+      {/* Key dates of the live recruiting cycle (before and while applications are open) */}
+      {cycle && phase !== "closed" && (
+        <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20" aria-labelledby="key-dates-heading">
+          <h2
+            id="key-dates-heading"
+            className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow"
+          >
+            Key dates for the {lowerFirst(cycle.name)}
+          </h2>
+          <dl className="grid gap-6 sm:grid-cols-2">
+            {[
+              { title: "Applications open", iso: cycle.opensAt },
+              { title: "Application deadline", iso: cycle.closesAt },
+            ].map(({ title, iso }) => (
+              <div
+                key={title}
+                className="flex flex-col gap-2 rounded-2xl border border-white/10 bg-[#1d1b36]/70 p-6 backdrop-blur-md"
+              >
+                <dt className="text-sm font-medium tracking-wide text-foreground font-heading">{title}</dt>
+                <dd className="text-xl font-semibold text-white font-body">{formatDateTime(iso)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* What awaits you */}
       <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">
@@ -227,7 +216,7 @@ export default function MembershipInfo() {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="flex flex-col items-center gap-3"
         >
-          <ApplicationStatus />
+          <ApplicationStatus cycle={cycle} />
         </motion.div>
       </section>
     </div>
