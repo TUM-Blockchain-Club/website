@@ -1,10 +1,6 @@
-import { type SchemaTypeDefinition } from 'sanity'
+import {department} from './department'
+import {departmentProject} from './departmentProject'
+import {richText} from './richText'
+import {teamMember} from './teamMember'
 
-import {blockContentType} from './blockContentType'
-import {categoryType} from './categoryType'
-import {postType} from './postType'
-import {authorType} from './authorType'
-
-export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [blockContentType, categoryType, postType, authorType],
-}
+export const schemaTypes = [department, departmentProject, teamMember, richText]

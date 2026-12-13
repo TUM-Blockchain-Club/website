@@ -1,0 +1,94 @@
+{
+  "_type": "department",
+  "name": "Sample Department",
+  "slug": {"_type": "slug", "current": "sample-department"},
+  "tagline": "Placeholder tagline: one line about what this department does for students.",
+  "whatWeDo": "SAMPLE CONTENT. Replace this text in Sanity. Describe the department in a few sentences for someone who has never heard of the club: what the team works on, who it works with and why it matters.\n\nA second short paragraph can explain how students get involved, for example by joining a project, attending a workshop or helping run an event.",
+  "projects": [
+    {
+      "_type": "departmentProject",
+      "_key": "sampleproject1",
+      "title": "Sample Project One",
+      "description": [
+        {
+          "_type": "block",
+          "_key": "p1b1",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p1b1s1",
+              "marks": [],
+              "text": "Placeholder description. Explain what the project is, who took part and what the team learned. This field supports longer text with several paragraphs."
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "p1b2",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p1b2s1",
+              "marks": [],
+              "text": "A second paragraph can describe the next steps or how visitors can follow along."
+            }
+          ]
+        }
+      ],
+      "result": "Placeholder result, for example: 120 participants from 15 universities",
+      "publicLink": "https://www.tum-blockchain.com/"
+    },
+    {
+      "_type": "departmentProject",
+      "_key": "sampleproject2",
+      "title": "Sample Project Two",
+      "description": [
+        {
+          "_type": "block",
+          "_key": "p2b1",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "p2b1s1",
+              "marks": [],
+              "text": "Placeholder description for a second project. This one has no public link, so the page shows no link for it."
+            }
+          ]
+        }
+      ],
+      "result": "Placeholder result, for example: a new partnership with an industry partner"
+    }
+  ],
+  "team": {
+    "head": {
+      "_type": "teamMember",
+      "fullName": "Sample Head",
+      "email": "sample-head@example.com"
+    },
+    "members": [
+      {
+        "_type": "teamMember",
+        "_key": "samplemember1",
+        "fullName": "Sample Member One",
+        "email": "sample-member-one@example.com"
+      },
+      {
+        "_type": "teamMember",
+        "_key": "samplemember2",
+        "fullName": "Sample Member Two",
+        "email": "sample-member-two@example.com"
+      }
+    ]
+  },
+  "contactEmail": "sample-department@example.com",
+  "partners": ["Sample Partner One", "Sample Partner Two"],
+  "tools": ["Sample Tool One", "Sample Tool Two"],
+  "whatsNext": "Placeholder: topics or plans the department is moving toward.",
+  "howToJoin": "Placeholder: who can join, what skills help and how much time members commit."
+}
