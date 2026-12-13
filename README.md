@@ -20,6 +20,15 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Environment
+
+Copy `.env.example` to `.env.local`. `SUPABASE_URL` and `SUPABASE_ANON_KEY` (server-only) connect
+the site to the membership platform: team data for `/about` and the live recruiting cycle,
+applications and withdrawals. Recruiting also needs `NEXT_PUBLIC_TURNSTILE_SITE_KEY`,
+`TURNSTILE_SECRET_KEY`, optionally `TURNSTILE_VERIFY_URL`, and `RECRUITING_FINGERPRINT_SALT`; see
+`docs/recruiting-integration.md` (also for local testing with the platform's stand-in and the
+end-to-end script `scripts/e2e/recruiting-apply.e2e.mjs`).
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

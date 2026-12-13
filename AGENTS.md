@@ -5,6 +5,8 @@
 - `src/app/` contains Next.js App Router layouts and pages.
 - `src/components/` contains shared UI components such as the header, footer, buttons, accordions, and dialogs.
 - `src/service/` contains server-side data service helpers (e.g. `memberData.ts`, which fetches `/about` data at build time from Supabase `public_members` and `cms_departments` using server-only `SUPABASE_URL` and `SUPABASE_ANON_KEY`, copies profile pictures into `public/members/`, and fails the production build rather than shipping an empty team page; `/about` is rebuilt on deploy).
+- `src/service/recruiting.ts` reads the live recruiting cycle (`recruiting_public_cycle`, 60 s cache) and calls the platform's website RPCs; the application form is `src/app/membership/apply` + `src/components/application_form/`, route handlers are `src/app/api/apply/**` and `src/app/api/recruiting/cycle`, withdrawal is `src/app/membership/withdraw` (see `docs/recruiting-integration.md`).
+- `scripts/e2e/` contains end-to-end scripts (Playwright) run against the platform's local stand-in.
 - `src/stories/` contains Storybook stories.
 - `public/` contains static assets served by Next.js.
 - `docs/` contains agent-facing notes about meaningful changes.
@@ -22,6 +24,7 @@
 - Header navigation is configured from `menuLinks` in `src/app/layout.tsx`.
 - Site facts, numbers, links and labels live in `src/content/site.ts` (see `docs/site-content.md`). Do not hard-code them in components.
 - Prefer existing components and patterns before introducing new abstractions.
+- Recruiting dates are never hard-coded: every recruiting element follows the platform's cycle through `useRecruitingPhase`. Recruiting env vars: `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`, optional `TURNSTILE_VERIFY_URL`, `RECRUITING_FINGERPRINT_SALT` (plus the existing `SUPABASE_URL`, `SUPABASE_ANON_KEY`). Never log submitted answers.
 - Newsletter signups use `src/app/api/newsletter/route.ts`, encrypted confirmation tokens in `src/util/newsletterToken.ts`, and Mailgun environment variables: `MAILGUN_API_KEY`, `MAILGUN_LIST_ADDRESS`, `MAILGUN_DOMAIN`, `NEWSLETTER_CONFIRMATION_SECRET`, `NEWSLETTER_FROM`, and optional `MAILGUN_API_BASE`.
 
 <!-- BEGIN:nextjs-agent-rules -->
