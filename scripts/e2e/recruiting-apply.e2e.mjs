@@ -247,6 +247,13 @@ const scenarios = {
     console.log("popup");
     setCycle("-1 day", "3 days 5 hours 7 minutes");
     const closesAt = Date.parse(psql(`select to_json(closes_at)#>>'{}' from recruiting_cycles where id = ${sqlString(CYCLE_ID)}`));
+    // The pop-up reads /api/recruiting/cycle, cached for up to 60 s: wait for the new date.
+    for (const started = Date.now(); ; ) {
+      const body = await fetch(`${BASE_URL}/api/recruiting/cycle`).then((res) => res.json());
+      if (Date.parse(body.cycle?.closesAt ?? "") === closesAt) break;
+      if (Date.now() - started > 90_000) throw new Error("new closes_at did not reach /api/recruiting/cycle");
+      await new Promise((resolve) => setTimeout(resolve, 5000));
+    }
     for (const [label, options] of [["desktop", DESKTOP], ["mobile", MOBILE]]) {
       const context = await browser.newContext(options);
       const page = await context.newPage();
