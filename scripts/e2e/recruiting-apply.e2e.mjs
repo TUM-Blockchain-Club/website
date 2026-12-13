@@ -389,6 +389,7 @@ const scenarios = {
     await page.getByRole("button", { name: "Withdraw my application" }).click();
     await page.locator('[data-withdraw-status="withdrawn"]').waitFor();
     check(outcome() === "withdrawn", "button POST withdraws");
+    check(!(await page.locator("main").innerText()).includes("Withdraw your application for"), "the confirmation question is gone after withdrawing");
     await shot(page, "withdraw-done");
     await page.reload();
     check((await page.locator("[data-withdraw-status]").getAttribute("data-withdraw-status")) === "withdrawn", "already withdrawn state");

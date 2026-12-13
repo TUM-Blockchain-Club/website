@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { RecruitingUnavailableError, previewWithdrawal, type WithdrawPreview } from "@/service/recruiting";
-import { lowerFirst } from "@/util/recruitingCycle";
 import { WithdrawForm } from "./WithdrawForm";
 import { WithdrawMessage } from "./WithdrawMessage";
 
@@ -48,18 +47,7 @@ export default async function WithdrawPage({
         {preview === "error" ? (
           <WithdrawMessage status="error" cycleName={null} />
         ) : preview.status === "active" ? (
-          <div className="flex flex-col items-center gap-6">
-            <div className="flex flex-col items-center gap-3 text-center">
-              <h2 className="font-heading text-2xl font-bold lg:text-3xl">
-                Withdraw your application for the {lowerFirst(preview.cycle_name ?? "current intake")}?
-              </h2>
-              <p className="max-w-xl font-body text-white/90">
-                {preview.first_name ? `Hi ${preview.first_name}, ` : ""}
-                if you withdraw, we stop reviewing your application. This cannot be undone online.
-              </p>
-            </div>
-            <WithdrawForm token={token} cycleName={preview.cycle_name ?? ""} />
-          </div>
+          <WithdrawForm token={token} cycleName={preview.cycle_name ?? ""} firstName={preview.first_name} />
         ) : (
           <WithdrawMessage status={preview.status} cycleName={preview.cycle_name} />
         )}
