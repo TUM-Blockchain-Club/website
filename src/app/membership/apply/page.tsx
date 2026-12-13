@@ -22,9 +22,6 @@ export default async function ApplyPage() {
     <Container asChild className="pt-[160px] lg:pt-[200px] text-foreground">
       <section className="flex flex-col gap-10" aria-labelledby="apply-heading">
         <div className="flex flex-col gap-3 text-center">
-          <p className="font-heading text-sm font-bold uppercase tracking-widest text-accent brightness-150">
-            Membership
-          </p>
           <h1 id="apply-heading" className="font-heading text-4xl font-bold leading-tight lg:text-[56px]">
             {definition?.title ?? `Apply to ${BRAND_NAME}`}
           </h1>

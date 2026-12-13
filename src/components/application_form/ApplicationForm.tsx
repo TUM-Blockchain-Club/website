@@ -389,7 +389,7 @@ const ApplicationSteps = ({
                         document.getElementById(fieldId(error.key))?.focus();
                       }}
                     >
-                      {field ? `${field.label}: ` : ""}
+                      {field ? `${field.label} – ` : ""}
                       {error.message}
                     </a>
                   </li>

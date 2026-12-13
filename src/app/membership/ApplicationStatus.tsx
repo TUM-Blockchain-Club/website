@@ -40,6 +40,7 @@ export const ApplicationStatus = ({ cycle, className, hideApplyButton = false }:
       <div
         className={classNames("flex flex-col items-center gap-3", className)}
         data-recruiting-phase="open"
+        data-closes-at={cycle.closesAt}
       >
         {!hideApplyButton && (
           <Button asChild buttonType="cta" className="min-h-11 px-8 text-xl">
@@ -58,6 +59,7 @@ export const ApplicationStatus = ({ cycle, className, hideApplyButton = false }:
     <div
       className={classNames("flex flex-col items-center gap-4", className)}
       data-recruiting-phase={cycle && phase === "upcoming" ? "upcoming" : "closed"}
+      data-opens-at={cycle?.opensAt}
     >
       <p className="max-w-xl text-center font-body text-white/90">
         {cycle && phase === "upcoming" ? upcomingSentence(cycle) : closedSentence(cycle)}
