@@ -1,0 +1,400 @@
+{
+  "version": 2,
+  "title": "Apply to be a TBC Member",
+  "steps": [
+    {
+      "key": "about_you",
+      "title": "About you"
+    },
+    {
+      "key": "studies",
+      "title": "Studies"
+    },
+    {
+      "key": "your_story",
+      "title": "Your story"
+    },
+    {
+      "key": "departments",
+      "title": "Departments and commitment"
+    },
+    {
+      "key": "cv_consent",
+      "title": "CV and consent"
+    }
+  ],
+  "fields": [
+    {
+      "key": "full_name",
+      "step": "about_you",
+      "label": "What is your full name?",
+      "help": null,
+      "type": "short_text",
+      "required": true,
+      "maxLength": 120,
+      "maps_to": "full_name"
+    },
+    {
+      "key": "email",
+      "step": "about_you",
+      "label": "What is your email?",
+      "help": "We send every update about your application to this address.",
+      "type": "email",
+      "required": true,
+      "maxLength": 254,
+      "maps_to": "email"
+    },
+    {
+      "key": "linkedin_url",
+      "step": "about_you",
+      "label": "What is your Linkedin?",
+      "help": null,
+      "type": "url",
+      "required": true,
+      "maxLength": 300,
+      "maps_to": "linkedin_url",
+      "placeholder": "https://www.linkedin.com/in/..."
+    },
+    {
+      "key": "github_url",
+      "step": "about_you",
+      "label": "What is your Github? (if you have one)",
+      "help": null,
+      "type": "url",
+      "required": false,
+      "maxLength": 300,
+      "maps_to": "github_url",
+      "placeholder": "https://github.com/..."
+    },
+    {
+      "key": "in_munich",
+      "step": "about_you",
+      "label": "Are you located in Munich for the upcoming semester?",
+      "help": null,
+      "type": "yes_no",
+      "required": true,
+      "maps_to": "in_munich"
+    },
+    {
+      "key": "motivation_remote",
+      "step": "about_you",
+      "label": "We are a club located in Munich, with our activities primarily in-person. Knowing that, what is your motivation for applying to the club?",
+      "help": null,
+      "type": "long_text",
+      "required": true,
+      "maxLength": 3000,
+      "maps_to": "motivation_remote",
+      "showIf": {
+        "field": "in_munich",
+        "equals": false
+      }
+    },
+    {
+      "key": "university",
+      "step": "studies",
+      "label": "Which university are you enrolled in?",
+      "help": null,
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "TUM",
+          "label": "Technical University of Munich (TUM)"
+        },
+        {
+          "value": "LMU",
+          "label": "Ludwig Maximilian University of Munich (LMU)"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ],
+      "maps_to": "university"
+    },
+    {
+      "key": "university_other",
+      "step": "studies",
+      "label": "University Name",
+      "help": null,
+      "type": "short_text",
+      "required": true,
+      "maxLength": 150,
+      "maps_to": "university_other",
+      "showIf": {
+        "field": "university",
+        "equals": "Other"
+      }
+    },
+    {
+      "key": "subject",
+      "step": "studies",
+      "label": "What subject do you study?",
+      "help": null,
+      "type": "short_text",
+      "required": true,
+      "maxLength": 150,
+      "maps_to": "subject",
+      "suggestions": [
+        "Informatics",
+        "Information Systems",
+        "Management",
+        "Management & Technology",
+        "Economics",
+        "Mathematics",
+        "Physics",
+        "Electrical Engineering",
+        "Mechanical Engineering",
+        "Data Science",
+        "Law",
+        "Business Administration"
+      ]
+    },
+    {
+      "key": "degree",
+      "step": "studies",
+      "label": "Which degree are you currently pursuing?",
+      "help": null,
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "Bachelor",
+          "label": "Bachelor's"
+        },
+        {
+          "value": "Master",
+          "label": "Master's"
+        },
+        {
+          "value": "PhD",
+          "label": "PhD"
+        },
+        {
+          "value": "Other",
+          "label": "Other"
+        }
+      ],
+      "maps_to": "degree"
+    },
+    {
+      "key": "degree_other",
+      "step": "studies",
+      "label": "Please Specify",
+      "help": null,
+      "type": "short_text",
+      "required": true,
+      "maxLength": 150,
+      "maps_to": "degree_other",
+      "showIf": {
+        "field": "degree",
+        "equals": "Other"
+      }
+    },
+    {
+      "key": "semester",
+      "step": "studies",
+      "label": "Which semester are you in currently?",
+      "help": "The semester of your current degree.",
+      "type": "select",
+      "required": true,
+      "options": [
+        {
+          "value": "1",
+          "label": "1st semester"
+        },
+        {
+          "value": "2",
+          "label": "2nd semester"
+        },
+        {
+          "value": "3",
+          "label": "3rd semester"
+        },
+        {
+          "value": "4",
+          "label": "4th semester"
+        },
+        {
+          "value": "5",
+          "label": "5th semester"
+        },
+        {
+          "value": "6",
+          "label": "6th semester"
+        },
+        {
+          "value": "7",
+          "label": "7th semester"
+        },
+        {
+          "value": "8",
+          "label": "8th semester"
+        },
+        {
+          "value": "9",
+          "label": "9th semester"
+        },
+        {
+          "value": "10",
+          "label": "10th semester"
+        },
+        {
+          "value": "11+",
+          "label": "11th semester or higher"
+        },
+        {
+          "value": "not_enrolled",
+          "label": "Not currently enrolled"
+        }
+      ],
+      "maps_to": "semester"
+    },
+    {
+      "key": "blockchain_connection",
+      "step": "your_story",
+      "label": "What’s your connection to blockchain?",
+      "help": null,
+      "type": "long_text",
+      "required": true,
+      "maxLength": 3000,
+      "maps_to": "answers"
+    },
+    {
+      "key": "proud_projects",
+      "step": "your_story",
+      "label": "What projects are you most proud of?",
+      "help": null,
+      "type": "long_text",
+      "required": true,
+      "maxLength": 3000,
+      "maps_to": "answers"
+    },
+    {
+      "key": "stand_out",
+      "step": "your_story",
+      "label": "What makes you stand out or unique?",
+      "help": null,
+      "type": "long_text",
+      "required": true,
+      "maxLength": 3000,
+      "maps_to": "answers"
+    },
+    {
+      "key": "hackathon_before",
+      "step": "your_story",
+      "label": "Have you ever taken part in a Hackathon or something similar before?",
+      "help": null,
+      "type": "yes_no",
+      "required": true,
+      "maps_to": "hackathon_before"
+    },
+    {
+      "key": "hackathon_experience",
+      "step": "your_story",
+      "label": "What was your experience like? What project did you make? (Feel free to link it as well so we can take a look!)",
+      "help": null,
+      "type": "long_text",
+      "required": true,
+      "maxLength": 3000,
+      "maps_to": "answers",
+      "showIf": {
+        "field": "hackathon_before",
+        "equals": true
+      }
+    },
+    {
+      "key": "own_initiative",
+      "step": "your_story",
+      "label": "Own Initiative!",
+      "help": null,
+      "type": "long_text",
+      "required": false,
+      "maxLength": 3000,
+      "maps_to": "answers"
+    },
+    {
+      "key": "department_ratings",
+      "step": "departments",
+      "label": "How interested are you in each department?",
+      "help": "0 = not interested, 5 = very interested.",
+      "type": "rating_group",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "options": [
+        {
+          "value": "Marketing",
+          "label": "Marketing"
+        },
+        {
+          "value": "Legal & Finance",
+          "label": "Legal & Finance"
+        },
+        {
+          "value": "Industry",
+          "label": "Industry"
+        },
+        {
+          "value": "IT & Development",
+          "label": "IT & Development"
+        },
+        {
+          "value": "Web3 Talents",
+          "label": "Web3 Talents"
+        },
+        {
+          "value": "External Affairs",
+          "label": "External Affairs"
+        },
+        {
+          "value": "Research",
+          "label": "Research"
+        }
+      ],
+      "maps_to": "department_ratings"
+    },
+    {
+      "key": "hours_per_week",
+      "step": "departments",
+      "label": "How many hours per week can you commit?",
+      "help": "A whole number between 1 and 40.",
+      "type": "number",
+      "required": true,
+      "min": 1,
+      "max": 40,
+      "maps_to": "hours_per_week"
+    },
+    {
+      "key": "onboarding_available",
+      "step": "departments",
+      "label": "Onboarding Availability",
+      "help": "The onboarding weekend takes place at the start of the semester. We share the exact dates with the acceptance.",
+      "type": "checkbox",
+      "required": false,
+      "checkboxLabel": "I am available for the onboarding weekend at the start of the semester",
+      "maps_to": "onboarding_available"
+    },
+    {
+      "key": "cv",
+      "step": "cv_consent",
+      "label": "Please Upload your CV here so we can get a better idea of your story",
+      "help": "PDF, at most 5 MB.",
+      "type": "file",
+      "required": true,
+      "accept": "application/pdf",
+      "maxBytes": 5242880,
+      "maps_to": "cv_path"
+    },
+    {
+      "key": "privacy_consent",
+      "step": "cv_consent",
+      "label": "Privacy Policy",
+      "help": null,
+      "type": "consent",
+      "required": true,
+      "checkboxLabel": "I understand that the information provided by me is subject to the Privacy Policy and that my answers and personal data is stored for the application process.",
+      "maps_to": "privacy_consent_at"
+    }
+  ]
+}

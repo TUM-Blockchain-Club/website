@@ -13,6 +13,7 @@ import type {
   RecruitingCyclePhase,
   RecruitingFormDefinition,
 } from "@/types/recruiting";
+import { isRecruitingMockEnabled, mockRecruitingCycle } from "./recruitingMock";
 
 /** Seconds the cycle is cached (pages that read it revalidate as often). */
 export const RECRUITING_REVALIDATE_SECONDS = 60;
@@ -74,6 +75,7 @@ const toCycle = (row: PublicCycleRow): RecruitingCycle | null => {
 };
 
 const readCycle = async (cache: "revalidate" | "no-store"): Promise<RecruitingCycle | null> => {
+  if (isRecruitingMockEnabled()) return mockRecruitingCycle();
   const config = getSupabaseConfig();
   if (!config) {
     console.warn("SUPABASE_URL and SUPABASE_ANON_KEY are not set; showing applications as closed.");

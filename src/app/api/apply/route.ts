@@ -11,6 +11,7 @@ import {
   fetchRecruitingCycle,
 } from "@/service/recruiting";
 import { verifyTurnstile } from "@/service/turnstile";
+import { isRecruitingMockEnabled, mockRecruitingCycle } from "@/service/recruitingMock";
 import type { ApplyErrorCode, ApplyResponse } from "@/types/recruiting";
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -60,6 +61,12 @@ export const POST = async (request: Request): Promise<NextResponse<ApplyResponse
     !UUID_PATTERN.test(idempotencyKey)
   ) {
     return fail("invalid_request", applyErrorMessage("invalid_request"));
+  }
+
+  // Preview mock: accept without Turnstile and without touching the database.
+  if (isRecruitingMockEnabled()) {
+    const reference = `PREVIEW-${idempotencyKey.slice(0, 5).toUpperCase()}`;
+    return NextResponse.json<ApplyResponse>({ ok: true, reference, cycleId: mockRecruitingCycle().id });
   }
 
   const turnstile = await verifyTurnstile(body.turnstile_token, {

@@ -8,6 +8,7 @@ import { STATUS_FOR_ERROR, applyErrorMessage } from "@/service/applyMessages";
 import { fetchRecruitingCycleUncached, getSupabaseConfig, supabaseHeaders } from "@/service/recruiting";
 import type { ApplyErrorCode, CvUploadUrlResponse } from "@/types/recruiting";
 import { phaseAt } from "@/util/recruitingCycle";
+import { MOCK_UPLOAD_URL, isRecruitingMockEnabled } from "@/service/recruitingMock";
 
 const BUCKET = "recruiting-cvs";
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -44,6 +45,11 @@ export const POST = async (request: Request): Promise<NextResponse> => {
   if (!cycle) return fail("unavailable", applyErrorMessage("unavailable"));
   if (phase === "closed") return fail("deadline_passed", applyErrorMessage("deadline_passed", { cycleName: cycle.name }));
   if (phase === "upcoming") return fail("not_open", applyErrorMessage("not_open", { cycleName: cycle.name }));
+
+  // Preview mock: no storage involved; the browser skips the upload.
+  if (isRecruitingMockEnabled()) {
+    return NextResponse.json<CvUploadUrlResponse>({ ok: true, path: `incoming/${randomUUID()}.pdf`, signedUrl: MOCK_UPLOAD_URL });
+  }
 
   const config = getSupabaseConfig();
   if (!config) return fail("unavailable", applyErrorMessage("unavailable"));
