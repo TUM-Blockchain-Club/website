@@ -7,16 +7,16 @@ import { NextResponse } from "next/server";
 import { STATUS_FOR_ERROR, applyErrorMessage } from "@/service/applyMessages";
 import { fetchRecruitingCycleUncached, getSupabaseConfig, supabaseHeaders } from "@/service/recruiting";
 import type { ApplyErrorCode, CvUploadUrlResponse } from "@/types/recruiting";
+import { cvExtension, CV_MAX_BYTES } from "@/util/recruitingCv";
 import { phaseAt } from "@/util/recruitingCycle";
 
 const BUCKET = "recruiting-cvs";
-const MAX_BYTES = 5 * 1024 * 1024;
 
 const fail = (error: ApplyErrorCode, message: string) =>
   NextResponse.json<CvUploadUrlResponse>({ ok: false, error, message }, { status: STATUS_FOR_ERROR[error] });
 
 /**
- * Creates a signed upload URL for `recruiting-cvs/incoming/<uuid>.pdf`. The
+ * Creates a signed upload URL for `recruiting-cvs/incoming/<uuid>.<pdf|docx>`. The
  * browser uploads the CV straight to Supabase Storage (a 5 MB file does not
  * fit through a Vercel function), then sends the path with the application.
  */
@@ -28,13 +28,14 @@ export const POST = async (request: Request): Promise<NextResponse> => {
     return fail("invalid_request", applyErrorMessage("invalid_request"));
   }
 
-  if (body.type !== "application/pdf") {
+  const extension = cvExtension(body?.type);
+  if (!extension) {
     return fail("invalid_field", applyErrorMessage("invalid_field", { field: "cv", reason: "format" }));
   }
   if (typeof body.size !== "number" || !Number.isInteger(body.size) || body.size <= 0) {
     return fail("invalid_request", applyErrorMessage("invalid_request"));
   }
-  if (body.size > MAX_BYTES) {
+  if (body.size > CV_MAX_BYTES) {
     return fail("invalid_field", applyErrorMessage("invalid_field", { field: "cv", reason: "too_large" }));
   }
 
@@ -48,7 +49,7 @@ export const POST = async (request: Request): Promise<NextResponse> => {
   const config = getSupabaseConfig();
   if (!config) return fail("unavailable", applyErrorMessage("unavailable"));
 
-  const path = `incoming/${randomUUID()}.pdf`;
+  const path = `incoming/${randomUUID()}.${extension}`;
   try {
     const res = await fetch(`${config.baseUrl}/storage/v1/object/upload/sign/${BUCKET}/${path}`, {
       method: "POST",

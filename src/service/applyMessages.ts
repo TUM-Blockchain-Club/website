@@ -50,8 +50,8 @@ export const applyErrorMessage = (
     case "invalid_field": {
       if (context.field === "cv") {
         return context.reason === "too_large"
-          ? "Your CV is larger than 5 MB. Please upload a smaller PDF."
-          : "Your CV must be a PDF file. Please choose it again.";
+          ? "Your CV is larger than 5 MB. Please upload a smaller file."
+          : "Your CV must be a PDF or DOCX file. Please choose it again.";
       }
       const label = context.definition?.fields.find((f) => f.key === context.field)?.label;
       const reason = REASONS[context.reason ?? ""] ?? "is invalid";
@@ -64,7 +64,7 @@ export const applyErrorMessage = (
     case "rate_limited":
       return "Too many attempts from your network. Please wait 10 minutes and try again.";
     case "turnstile_failed":
-      return "The spam check failed or expired. Please complete it again and resubmit.";
+      return "Verification failed or expired. Please wait a moment and submit again.";
     case "invalid_request":
       return "Your application could not be read. Please reload the page and try again.";
     case "unavailable":

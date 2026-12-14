@@ -1,3 +1,4 @@
+import { cvContentType, CV_MAX_BYTES } from "@/util/recruitingCv";
 /**
  * Client-side checks that mirror the platform's `recruiting_prepare_application`
  * (supabase/recruiting.sql) and `lib/recruiting/validate.ts` rule for rule. The
@@ -115,9 +116,8 @@ export const checkField = (field: RecruitingFormField, raw: unknown): FieldError
 
 export const checkCvFile = (field: RecruitingFormField, file: File | null): FieldErrorReason | null => {
   if (!file) return field.required ? "required" : null;
-  const isPdf = file.type === "application/pdf" || (file.type === "" && /\.pdf$/i.test(file.name));
-  if (!isPdf) return "format";
-  if (field.maxBytes !== undefined && file.size > field.maxBytes) return "too_large";
+  if (!cvContentType(file) || !file.size) return "format";
+  if (file.size > Math.min(CV_MAX_BYTES, field.maxBytes ?? CV_MAX_BYTES)) return "too_large";
   return null;
 };
 
@@ -135,7 +135,7 @@ export const errorMessage = (field: RecruitingFormField, reason: FieldErrorReaso
         case "yes_no":
           return "Choose yes or no.";
         case "file":
-          return "Upload your CV as a PDF.";
+          return "Upload your CV as a PDF or DOCX file.";
         case "rating_group": {
           const ratings = (raw ?? {}) as Ratings;
           const missing = (field.options ?? []).filter((o) => ratings[o.value] === undefined).map((o) => o.label);
@@ -149,7 +149,7 @@ export const errorMessage = (field: RecruitingFormField, reason: FieldErrorReaso
     case "format":
       if (field.type === "email") return "Enter a valid email address, like name@example.com.";
       if (field.type === "url") return "Enter a valid link, like https://www.linkedin.com/in/your-name.";
-      if (field.type === "file") return "Your CV must be a PDF file.";
+      if (field.type === "file") return "Your CV must be a PDF or DOCX file.";
       return "The format is not valid.";
     case "range":
     case "type":
@@ -160,7 +160,7 @@ export const errorMessage = (field: RecruitingFormField, reason: FieldErrorReaso
     case "consent":
       return "You need to accept the privacy policy to apply.";
     case "too_large":
-      return `Your CV is larger than ${formatBytes(field.maxBytes ?? 0)}. Please upload a smaller PDF.`;
+      return `Your CV is larger than ${formatBytes(field.maxBytes ?? CV_MAX_BYTES)}. Please upload a smaller file.`;
   }
 };
 

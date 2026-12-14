@@ -189,7 +189,7 @@ const ApplicationSteps = ({
   const handleSubmit = async () => {
     if (!validateAll()) return;
     if (TURNSTILE_SITE_KEY && !turnstileToken) {
-      showErrors([], "Please complete the spam check above the submit button.");
+      showErrors([], turnstileError ?? "Verification is running automatically. Please try again in a moment.");
       return;
     }
 

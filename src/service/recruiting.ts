@@ -69,7 +69,18 @@ const toCycle = (row: PublicCycleRow): RecruitingCycle | null => {
     closesAt: row.closes_at,
     phase: PHASES.includes(row.phase) ? row.phase : "closed",
     formVersion: row.form_version,
-    formDefinition: isValidDefinition(row.form_definition) ? row.form_definition : null,
+    // Published versions keep their original questions. The supported formats are a storage setting.
+    formDefinition: isValidDefinition(row.form_definition)
+      ? {
+          ...row.form_definition,
+          fields: row.form_definition.fields.map((field) => {
+            if (field.type !== "file") return field;
+            const note = field.help === "PDF, at most 5 MB." ? "" : field.help;
+            const formats = "PDF or DOCX, up to 5 MB. We convert DOCX files to PDF after submission.";
+            return { ...field, help: [note, formats].filter(Boolean).join(" ") };
+          }),
+        }
+      : null,
   };
 };
 

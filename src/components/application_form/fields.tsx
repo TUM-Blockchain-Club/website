@@ -1,6 +1,7 @@
 "use client";
 
 import classNames from "classnames";
+import { CV_ACCEPT } from "@/util/recruitingCv";
 import { LINKS } from "@/content/site";
 import type { RecruitingFormField } from "@/types/recruiting";
 import { charLength, type Ratings } from "./validation";
@@ -310,7 +311,7 @@ export const Field = ({ field, value, error, onChange, cvFile, onCvFile }: Field
             id={id}
             name={field.key}
             type="file"
-            accept={field.accept ? `${field.accept},.pdf` : ".pdf"}
+            accept={CV_ACCEPT}
             required={field.required}
             aria-invalid={invalid || undefined}
             aria-describedby={describedBy(field, error, `${id}-selected`)}

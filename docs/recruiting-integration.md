@@ -11,11 +11,19 @@ and calls three anon RPCs. Nothing on the website hard-codes recruiting dates.
 | --- | --- | --- |
 | Read the cycle | `src/service/recruiting.ts` → `fetchRecruitingCycle()` (60 s cache, tag `recruiting-cycle`) | view `recruiting_public_cycle`: the open cycle, else the next upcoming, else the last closed one, with `form_definition` |
 | Pop-up on every page | `JoinDialogHost` (root layout) fetches `GET /api/recruiting/cycle` (route revalidates every 60 s) | same view |
-| CV upload | `POST /api/apply/cv-upload-url` checks size/type and that the window is open (uncached read), signs `recruiting-cvs/incoming/<uuid>.pdf`; the browser PUTs the file **directly** to Supabase Storage with upload progress (Vercel caps function bodies at 4.5 MB) | storage policy: anon may create only `incoming/*.pdf`; bucket private, 5 MB, PDF |
+| CV upload | `POST /api/apply/cv-upload-url` checks size/type and that the window is open (uncached read), signs `recruiting-cvs/incoming/<uuid>.<pdf or docx>`; the browser PUTs the file **directly** to Supabase Storage with upload progress (Vercel caps function bodies at 4.5 MB) | storage policy: private 5 MiB bucket, PDF and DOCX only under `incoming/`. E12 checks the MIME type and the platform worker stores only a processed PDF |
 | Submit | `POST /api/apply` verifies Turnstile, computes the fingerprint, calls the RPC, maps errors to messages (`src/service/applyMessages.ts`) | `recruiting_submit_application(payload, cv_path, fingerprint, idempotency_key)` validates everything and queues the `application_received` email with the withdraw link |
 | Withdraw | `/membership/withdraw?token=…` shows `recruiting_withdraw_preview` on GET (safe for email link scanners); only the button's POST (server action in `src/app/membership/withdraw/actions.ts`) calls `recruiting_withdraw_application` | |
 
 Answers are never logged; route handlers log only error codes and HTTP statuses.
+
+Published form definitions retain the original PDF-only constraints for historical fidelity.
+The website uses `src/util/recruitingCv.ts` for current upload rules and keeps custom help text.
+Run `pnpm exec node --experimental-strip-types --test scripts/recruiting-cv.test.mjs` for format tests.
+
+Invisible Turnstile runs on the final application step. The footer and consent link point to
+`/privacy-policy`, based on the [Drive policy](https://drive.google.com/file/d/1TcXdGF5jARyVKreqJ4ht3Q2ICGOEuyPt/view)
+with additional recruiting and Turnstile disclosures. Confirm updates with Legal & Finance.
 
 ## How the dates drive the site
 

@@ -88,6 +88,6 @@ export const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(({ siteKey,
     };
   }, [siteKey]);
 
-  return <div ref={containerRef} className="min-h-[65px]" data-testid="turnstile" />;
+  return <div ref={containerRef} data-testid="turnstile" />;
 });
 Turnstile.displayName = "Turnstile";

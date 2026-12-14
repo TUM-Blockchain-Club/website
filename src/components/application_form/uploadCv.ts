@@ -1,3 +1,4 @@
+import { cvContentType } from "@/util/recruitingCv";
 import type { CvUploadUrlResponse } from "@/types/recruiting";
 
 export class UploadError extends Error {
@@ -10,14 +11,16 @@ export class UploadError extends Error {
 }
 
 /**
- * Gets a signed upload URL from /api/apply/cv-upload-url and uploads the PDF
+ * Gets a signed upload URL from /api/apply/cv-upload-url and uploads the CV
  * straight to Supabase Storage (XHR for progress). Returns the storage path.
  */
 export const uploadCv = async (file: File, onProgress: (fraction: number) => void): Promise<string> => {
+  const type = cvContentType(file);
+  if (!type) throw new UploadError("Please select a PDF or DOCX file.");
   const res = await fetch("/api/apply/cv-upload-url", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ size: file.size, type: "application/pdf" }),
+    body: JSON.stringify({ size: file.size, type }),
   });
   let data: CvUploadUrlResponse;
   try {
@@ -30,7 +33,7 @@ export const uploadCv = async (file: File, onProgress: (fraction: number) => voi
   await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", data.signedUrl);
-    xhr.setRequestHeader("Content-Type", "application/pdf");
+    xhr.setRequestHeader("Content-Type", type);
     xhr.setRequestHeader("x-upsert", "false");
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress(event.loaded / event.total);

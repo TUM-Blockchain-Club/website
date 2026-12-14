@@ -30,6 +30,7 @@ export const ADDRESS = {
 /* -------------------------------------------------------------------------- */
 
 export const CONTACT = {
+  privacy: "legalfinance@tum-blockchain.com",
   general: "info@tum-blockchain.com",
   partnerships: "sponsors@tum-blockchain.com",
   hackathon: "hackathon@tum-blockchain.com",
@@ -40,7 +41,10 @@ export const CONTACT = {
 export const LINKS = {
   partnerForm: "https://apply.tum-blockchain.com/partner",
   contactForm: "https://forms.tum-blockchain.com/contact",
-  privacyPolicy: "https://drive.google.com/file/d/1TcXdGF5jARyVKreqJ4ht3Q2ICGOEuyPt/view",
+  privacyPolicy: "/privacy-policy",
+  turnstilePrivacy: "https://www.cloudflare.com/turnstile-privacy-policy/",
+  tallyPrivacy: "https://tally.so/help/privacy-policy",
+  strapiPrivacy: "https://strapi.io/privacy",
   youtubeVideos: "https://www.youtube.com/@TUMBlockchainClub/videos",
   /** Always points at the current edition (redirects to conference26 today). */
   conferenceHome: "https://conference.tum-blockchain.com",
