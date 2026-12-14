@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
-import { DEPARTMENTS, DEPARTMENT_ALIASES, DEPARTMENT_DESCRIPTIONS, DepartmentName } from "@/content/site";
+import { DEPARTMENTS, DEPARTMENT_DESCRIPTIONS, DepartmentName } from "@/content/site";
 
 export type MemberGroup = "board" | "core" | "alumni" | "advisor" | "honorary";
 // Honorary status stays club-internal (board decision, 11 Dec 2026): honorary
@@ -88,9 +88,6 @@ const ALLOWED_IMAGE_EXTS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", "
 
 const isDevMode = () => process.env.NODE_ENV === "development";
 
-// Department names as the website shows them. The member data still holds
-// some older names (e.g. "External Relations").
-const normalizeDepartment = (value: string): string => DEPARTMENT_ALIASES[value] ?? value;
 const isCurrentDepartment = (name: string) => (DEPARTMENTS as readonly string[]).includes(name);
 
 // LinkedIn "feed" links point to whoever is logged in, not to the member.
@@ -285,7 +282,7 @@ const toPublicMember = (
     row.group === "board" ? "core" : (row.group as PublicMembershipStatus);
   const title = isBoardTitle(row.title) ? row.title : undefined;
 
-  const departmentName = normalizeDepartment(row.department?.trim() ?? "");
+  const departmentName = row.department?.trim() ?? "";
   const departments =
     departmentName && !isBoardTitle(departmentName)
       ? [
@@ -341,11 +338,11 @@ export const fetchDepartments = async (): Promise<PublicDepartment[]> => {
     const departments = rows
       .filter(({ name }) => !BOARD_TITLES.includes(name as BoardTitle))
       .map(({ name, short_name, description }) => ({
-        name: normalizeDepartment(name),
-        short_name: short_name ? normalizeDepartment(short_name) : short_name,
+        name,
+        short_name,
         // The website's own copy wins; otherwise the database text.
         description:
-          DEPARTMENT_DESCRIPTIONS[normalizeDepartment(name) as DepartmentName] || description?.trim() || null,
+          DEPARTMENT_DESCRIPTIONS[name as DepartmentName] || description?.trim() || null,
       }))
       .filter(({ name }) => isCurrentDepartment(name))
       .sort((a, b) => a.name.localeCompare(b.name));
