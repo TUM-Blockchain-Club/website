@@ -50,6 +50,24 @@
     }
   }
 
+  /* Secondary button with the violet/crimson ambient glow of trading.tum-blockchain.com. */
+  .tbc-button-glow {
+    @apply relative isolate bg-transparent text-foreground px-3 py-1.5 text-sm transition-all duration-150;
+
+    &::before {
+      content: "";
+      @apply absolute -inset-x-3 -inset-y-2 -z-10 pointer-events-none blur-md transition-opacity duration-150;
+      background:
+        radial-gradient(circle at 70% 45%, rgba(124, 58, 237, 0.55), transparent 65%),
+        radial-gradient(circle at 30% 55%, rgba(185, 28, 28, 0.5), transparent 65%);
+      opacity: 0.8;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+
   .tbc-button-secondary {
     @apply bg-transparent text-foreground px-3 py-1.5 text-sm transition-all duration-150
     hover:bg-white/20 hover:backdrop-blur-sm hover:shadow-sm;

@@ -65,7 +65,7 @@ const menuLinks : MenuLink[] = [
   {
     name: "Trading Challenge",
     url: LINKS.tradingChallenge,
-    buttonType: "secondary",
+    buttonType: "glow",
     target: "_blank"
   },
   {

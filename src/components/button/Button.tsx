@@ -18,6 +18,7 @@ const buttonVariants = cva(
         sheen: "tbc-button-sheen",
         sunray: "tbc-button-sunray",
         aurora: "tbc-button-aurora",
+        glow: "tbc-button-glow",
       },
     },
     defaultVariants: {
