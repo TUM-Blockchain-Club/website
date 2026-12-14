@@ -173,7 +173,7 @@ const fillForm = async (page, { email, cvFile, prefix = null }) => {
 
   // Step 4: ratings for every department
   await page.locator("#field-hours_per_week").waitFor();
-  const departments = ["Marketing", "Legal & Finance", "Industry", "IT & Development", "Web3 Talents", "External Affairs", "Research"];
+  const departments = ["Marketing", "Legal & Finance", "Industry", "IT & Development", "Web3 Talents", "External Relations", "Research"];
   for (const [index, department] of departments.entries()) {
     await radio(page, department, String(index % 6));
   }

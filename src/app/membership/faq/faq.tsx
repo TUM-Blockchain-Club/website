@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from 'react';
 import { Accordion } from '@/components/accordion/Accordion';
-import { CONTACT, DEPARTMENTS, DepartmentName, MEMBERSHIP_FEE } from '@/content/site';
+import { CONTACT, DEPARTMENTS, DepartmentName, EXTERNAL_RELATIONS, MEMBERSHIP_FEE } from '@/content/site';
 import { useRecruitingPhase } from '@/components/recruiting/useRecruitingPhase';
 import type { PublicCycle, WebsitePhase } from '@/types/recruiting';
 import { closedSentence, formatDateTime, lowerFirst, openSentence } from '@/util/recruitingCycle';
@@ -14,7 +14,7 @@ interface Faq {
 
 // Departments in the order of DEPARTMENTS (src/content/site.ts).
 const departmentAnswers: Record<DepartmentName, string> = {
-  "External Affairs":
+  [EXTERNAL_RELATIONS]:
     "The team is tasked with expanding and nurturing the organization's network through targeted outreach and partnership development. This includes engaging with university clubs, securing and maintaining partnerships, exploring new collaboration opportunities and fundraising for conferences. The department also runs the TBC Trading Challenge.",
   Industry:
     "Industry is a mission-driven department that organizes web3 projects for student teams in cooperation with partners from the industry.",
