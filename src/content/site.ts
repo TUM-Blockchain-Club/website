@@ -46,7 +46,7 @@ export const LINKS = {
   conference: "https://conference26.tum-blockchain.com",
   conference25: "https://conference25.tum-blockchain.com",
   hackathon: "https://hackathon.tum-blockchain.com",
-  tradingChallenge: "https://trading.tum-blockchain.com",
+  tradingChallenge: "https://trading.tum-blockchain.com/#format",
   industry: "https://industry.tum-blockchain.com",
   web3Talents: "https://www.web3-talents.com",
   devconFragmentationHub: "https://forum.devcon.org/t/devcon-8-india-fragmentation-hub/8951/1",

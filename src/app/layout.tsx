@@ -63,8 +63,8 @@ const menuLinks : MenuLink[] = [
     target: "_blank"
   },
   {
-    name: "Hackathon",
-    url: LINKS.hackathon,
+    name: "Trading Challenge",
+    url: LINKS.tradingChallenge,
     buttonType: "secondary",
     target: "_blank"
   },
