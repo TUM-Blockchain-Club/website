@@ -26,11 +26,6 @@ export const uploadCv = async (file: File, onProgress: (fraction: number) => voi
     throw new UploadError("We could not prepare your CV upload. Please try again.");
   }
   if (!data.ok) throw new UploadError(data.message, data.error);
-  // Preview mock (see src/service/recruitingMock.ts): nothing to upload.
-  if (data.signedUrl === "mock:upload") {
-    onProgress(1);
-    return data.path;
-  }
 
   await new Promise<void>((resolve, reject) => {
     const xhr = new XMLHttpRequest();

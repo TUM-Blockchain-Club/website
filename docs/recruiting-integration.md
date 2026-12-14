@@ -112,13 +112,3 @@ Two more need the site restarted: `turnstile-fail` (with
 `TURNSTILE_SECRET_KEY=2x0000000000000000000000000000000AA`) and `fallback` (with an unreachable
 `SUPABASE_URL`). The script moves the dates of `E2E_CYCLE_ID` (default `sose-2027`) and clears the
 submission throttle in the stand-in; never point it at real data. Keep screenshots out of git.
-
-## Preview mock
-
-Vercel preview deployments share the production database, which may have no open cycle. On
-previews (`VERCEL_ENV=preview`) the site therefore shows a mock open cycle ("Summer semester 2027",
-opened yesterday, closes in 14 days) with the platform's form version 2
-(`src/service/recruitingMock.ts`, `src/service/recruitingMockForm.json`). Submissions are accepted
-with a `PREVIEW-…` reference without Turnstile, upload or database writes. Set
-`RECRUITING_MOCK_CYCLE=false` on previews to use real data, or `=true` locally to try the mock. It is
-never active in production.
