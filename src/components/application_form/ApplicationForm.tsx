@@ -290,7 +290,7 @@ const ApplicationSteps = ({
         </div>
         {process.env.NEXT_PUBLIC_RECRUITING_PREVIEW === "true" ? (
           <p className="font-body text-white/90">
-            This preview saves your application in the shared database. Confirmation emails may be sent later by the live platform.
+            This preview saves your application in the shared database. Preview sends confirmations only to the designated test address.
           </p>
         ) : (
           <p className="font-body text-white/90">

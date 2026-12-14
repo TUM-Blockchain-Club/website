@@ -1,7 +1,8 @@
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-export const maxDuration = 20;
+export const maxDuration = 60;
 
+import { requestConfirmation } from "@/service/recruitingDispatch";
 import { NextResponse } from "next/server";
 import { STATUS_FOR_ERROR, applyErrorMessage } from "@/service/applyMessages";
 import { clientFingerprint, clientIp } from "@/service/clientFingerprint";
@@ -86,6 +87,7 @@ export const POST = async (request: Request): Promise<NextResponse<ApplyResponse
   }
 
   if (result.ok) {
+    requestConfirmation({ kind: "application_received", key: idempotencyKey, cycleId: result.cycle_id });
     return NextResponse.json<ApplyResponse>({ ok: true, reference: result.reference, cycleId: result.cycle_id });
   }
 

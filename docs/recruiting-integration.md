@@ -75,12 +75,20 @@ website's `turnstile_failed`, `invalid_request` and `unavailable`.
 | `TURNSTILE_SECRET_KEY` | server | Turnstile secret. Missing: `next dev` skips the check with a warning; production refuses applications. |
 | `TURNSTILE_VERIFY_URL` | server, optional | siteverify endpoint (default `https://challenges.cloudflare.com/turnstile/v0/siteverify`); tests may point it at a fake. |
 | `RECRUITING_FINGERPRINT_SALT` | server | secret salt: the fingerprint sent to the RPC is `sha256(client IP + salt)` (the RPC hashes it again and allows 5 attempts per 10 minutes). Falls back to `TURNSTILE_SECRET_KEY` with a warning. |
+| `RECRUITING_DISPATCH_SECRET` | server | Match the platform secret for this environment. Use distinct values for Production and the recruiting branch Preview. |
+
+After a successful submit or withdrawal, Next.js `after()` requests delivery of the
+existing confirmation through the platform's `POST /api/recruiting/confirmations`.
+Only the cycle and submission key or a SHA-256 hash of the withdrawal token leave
+the website in this request. Production cron retries pending messages. Preview
+tests use one designated real email recipient, the stable website branch alias for
+withdrawal links and Cloudflare's always-pass keys.
 
 Cloudflare test keys: site `1x00000000000000000000AA` / secret `1x0000000000000000000000000000000AA`
 always pass; `2x00000000000000000000AB` / `2x0000000000000000000000000000000AA` always fail.
 
 The withdraw link in the email uses the platform's `recruiting_settings.website_base_url`
-(`https://www.tum-blockchain.com`), so the page must stay at `/membership/withdraw`.
+(`https://tum-blockchain.com` in Production), so the page must stay at `/membership/withdraw`.
 
 ## Local testing with the platform's stand-in
 

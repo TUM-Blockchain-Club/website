@@ -25,7 +25,7 @@ export const WithdrawMessage = ({
         <>
           Your application for {intake(cycleName)} is withdrawn.{" "}
           {process.env.NEXT_PUBLIC_RECRUITING_PREVIEW === "true"
-            ? "This preview does not send email. The live platform may send a confirmation later."
+            ? "Preview sends confirmations only to the designated test address."
             : "You will get a short confirmation email."}{" "}
           Thank you for your interest in the club.
         </>
