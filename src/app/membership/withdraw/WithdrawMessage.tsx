@@ -21,7 +21,15 @@ export const WithdrawMessage = ({
   const content = {
     withdrawn: {
       title: "Your application has been withdrawn",
-      body: <>Your application for {intake(cycleName)} is withdrawn. You will get a short confirmation email. Thank you for your interest in the club.</>,
+      body: (
+        <>
+          Your application for {intake(cycleName)} is withdrawn.{" "}
+          {process.env.NEXT_PUBLIC_RECRUITING_PREVIEW === "true"
+            ? "This preview does not send email. The live platform may send a confirmation later."
+            : "You will get a short confirmation email."}{" "}
+          Thank you for your interest in the club.
+        </>
+      ),
     },
     decided: {
       title: "This application can no longer be withdrawn online",

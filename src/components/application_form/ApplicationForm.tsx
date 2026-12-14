@@ -288,16 +288,22 @@ const ApplicationSteps = ({
             {submit.reference}
           </p>
         </div>
-        <p className="font-body text-white/90">
-          A confirmation email with a link to withdraw your application is on its way
-          {submit.email ? (
-            <>
-              {" "}
-              to <strong className="font-semibold text-white">{submit.email}</strong>
-            </>
-          ) : null}
-          . It can take a minute to arrive.
-        </p>
+        {process.env.NEXT_PUBLIC_RECRUITING_PREVIEW === "true" ? (
+          <p className="font-body text-white/90">
+            This preview saves your application in the shared database. Confirmation emails may be sent later by the live platform.
+          </p>
+        ) : (
+          <p className="font-body text-white/90">
+            A confirmation email with a link to withdraw your application is on its way
+            {submit.email ? (
+              <>
+                {" "}
+                to <strong className="font-semibold text-white">{submit.email}</strong>
+              </>
+            ) : null}
+            . It can take a minute to arrive.
+          </p>
+        )}
         <Button asChild buttonType="outline" className="min-h-11 px-8">
           <Link href="/membership">Back to Membership</Link>
         </Button>

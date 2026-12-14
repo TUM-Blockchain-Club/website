@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  env: { NEXT_PUBLIC_RECRUITING_PREVIEW: String(process.env.VERCEL_ENV === "preview") },
   images: {
     qualities: [75, 90, 95],
   },
