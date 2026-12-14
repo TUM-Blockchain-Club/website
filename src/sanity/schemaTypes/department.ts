@@ -6,7 +6,7 @@ import {MEMBER_DEPARTMENTS} from '../../lib/members'
 // keyed by slug. A department that is not listed shows none of them. To give
 // a department more fields, add their names to its list.
 const ADDITIONAL_INFO_FIELDS: Record<string, string[]> = {
-  'research-and-development': ['partners', 'tools', 'whatsNext', 'howToJoin'],
+  'research-and-development': ['heroTitle', 'heroText', 'partners', 'tools', 'whatsNext', 'howToJoin'],
   'it-and-development': [
     'hackathons',
     'moreWeBuild',
@@ -49,6 +49,24 @@ export const department = defineType({
       type: 'string',
       description: 'One line, roughly 12 words, shown under the name.',
       validation: (rule) => rule.max(120).warning('Keep the tagline to one short line.'),
+    }),
+    defineField({
+      name: 'heroTitle',
+      title: 'Hero Title',
+      type: 'string',
+      description:
+        'Optional. One short sentence at the top of the page. Leave empty to use the first sentence of What We Do.',
+      validation: (rule) => rule.max(120).warning('Keep the hero title to one short sentence.'),
+      hidden: onlyForListedDepartments('heroTitle'),
+    }),
+    defineField({
+      name: 'heroText',
+      title: 'Hero Text',
+      type: 'text',
+      rows: 2,
+      description:
+        'Optional. One or two lines under the hero title. Leave empty to use the rest of the first What We Do paragraph.',
+      hidden: onlyForListedDepartments('heroText'),
     }),
     defineField({
       name: 'coverImage',

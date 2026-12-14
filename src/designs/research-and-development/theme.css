@@ -61,19 +61,4 @@
   --font-heading: var(--rd-font-heading);
   --font-body: var(--rd-font-body);
   --font-label: var(--rd-font-label);
-
-  --animate-riseIn: riseIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-flickerIn: flickerIn 1.2s ease-out both;
-
-  @keyframes riseIn {
-    0% { opacity: 0; transform: translateY(22px); }
-    100% { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes flickerIn {
-    0% { opacity: 0; }
-    30% { opacity: 0.4; }
-    45% { opacity: 0.1; }
-    60% { opacity: 0.8; }
-    100% { opacity: 1; }
-  }
 }

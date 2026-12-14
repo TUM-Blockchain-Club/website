@@ -1,5 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowLeft, Menu, X } from "lucide-react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { usePage, type SectionProps } from "../context";
 import { A, arr, cn, str, withBase } from "../ui";
@@ -7,7 +8,7 @@ import { getLenis } from "../smoothScroll";
 import { Shell } from "./kit";
 
 /** Minimal floating header: wordmark left, the section links centred, one solid CTA right */
-export default function SysNavbar({ brand, links, cta }: SectionProps) {
+export default function SysNavbar({ brand, back, links, cta }: SectionProps) {
   const { ctaHref, ui, basePath } = usePage();
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
@@ -47,9 +48,21 @@ export default function SysNavbar({ brand, links, cta }: SectionProps) {
   return (
     <header className={cn("sx-nav fixed inset-x-0 top-0 z-50", (stuck || open) && "is-stuck")}>
       <Shell className="grid h-16 grid-cols-[1fr_auto] items-center md:h-[76px] lg:grid-cols-[1fr_auto_1fr]">
-        <A to="/" onClick={toTop} className="font-display w-fit whitespace-nowrap text-[19px] font-bold tracking-[-0.03em] text-foreground">
-          {name}
-        </A>
+        <div className="flex min-w-0 flex-col items-start gap-0.5">
+          {/* Back to the list of all departments, outside this design */}
+          {back ? (
+            <Link
+              href="/"
+              className="group inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[.14em] text-foreground/50 transition-colors hover:text-primary"
+            >
+              <ArrowLeft className="size-3 transition-transform duration-300 group-hover:-translate-x-0.5" strokeWidth={2} aria-hidden />
+              {str(back)}
+            </Link>
+          ) : null}
+          <A to="/" onClick={toTop} className="font-display w-fit whitespace-nowrap text-[19px] font-bold leading-tight tracking-[-0.03em] text-foreground">
+            {name}
+          </A>
+        </div>
         <nav className="hidden items-center gap-7 lg:flex xl:gap-10" aria-label="Primary">
           {items.map((l, i) => (
             <A key={i} to={target(l.href)} aria-current={current(l.href)} className="sx-navlink whitespace-nowrap text-[14px] text-foreground/65 transition-colors hover:text-foreground">

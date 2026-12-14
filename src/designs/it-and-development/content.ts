@@ -34,6 +34,7 @@ export const REDIRECTS: Record<string, string> = {
 
 const COPY = {
   joinCta: "Join us",
+  back: "All departments",
   // Header links, each shown only when its section is on the page
   nav: [
     { section: "whatwedo", href: "/#what-we-do", label: "What we do" },
@@ -259,7 +260,7 @@ export function buildPages(d: Department): DesignPage[] {
       images: {},
       ctaHref,
       sections: {
-        navbar: { brand: name, cta, links: navOf(COPY.nav) },
+        navbar: { brand: name, back: COPY.back, cta, links: navOf(COPY.nav) },
         ...present,
         footer: { brand: name, tagline: d.tagline, links: navOf(COPY.footerNav) },
         stickybar: { button: cta },

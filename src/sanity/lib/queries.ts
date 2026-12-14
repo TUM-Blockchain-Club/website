@@ -15,6 +15,8 @@ export const DEPARTMENT_QUERY = defineQuery(`
     _id,
     name,
     tagline,
+    heroTitle,
+    heroText,
     coverImage,
     whatWeDo,
     projects[] { _key, title, description, result, publicLink, image },
@@ -40,6 +42,8 @@ export type Department = {
   _id: string
   name: string
   tagline?: string
+  heroTitle?: string
+  heroText?: string
   coverImage?: SanityImage
   whatWeDo?: string
   projects?: {

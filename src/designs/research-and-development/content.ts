@@ -4,13 +4,17 @@ import type { Department } from "@/sanity/lib/queries";
 import { cap, lines, markOf, out, splitList } from "../text";
 
 // Turns a department document from Sanity into the sections of the Research & Development
-// design. All content comes from Sanity; the design's own labels live in COPY in RdSite.tsx.
+// design. All content comes from Sanity; the design's own labels live in COPY in copy.ts.
 //
 // "What We Do" is one text field, so its parts are found by how the text is written:
 //   - the first paragraph introduces the department;
 //   - a paragraph that names sub-departments ("In <Name>, we work on…" or
 //     "…sub-department, <Name>, applies…") becomes one card per sub-department;
 //   - the other paragraphs are shown in the "How we work" panel.
+// The hero shows the Hero Title and Hero Text fields; when they are empty, the intro's first
+// sentence is the heading and the rest of the intro goes below it.
+// A tagline written as a quote, “Quote” (“Translation”) — Author, year. Text, is shown as
+// the quote section; any other tagline is shown there as it is.
 // In project descriptions, a bullet starting with "Next" or "Later" is shown as the
 // project's next step.
 
@@ -40,9 +44,10 @@ export type RdPage = {
   title: string;
   description: string;
   name: string;
-  tagline: string;
-  heroImage: string;
-  ticker: string[];
+  hero: { heading: string; text: string };
+  statement?: { quote: string; translation: string; author: string; text: string };
+  /** Topic chips in the "How we work" panel */
+  focusAreas: string[];
   intro: string;
   subDepartments: { name: string; description: string; topics: string[] }[];
   subNote: string;
@@ -54,10 +59,7 @@ export type RdPage = {
   whatsNext: string[];
   howToJoin: string;
   contact?: { email: string };
-  footerText: string;
 };
-
-const HERO_IMAGE = "/departments/research-and-development/hero.jpg";
 
 const sentences = (text: string) => text.split(/(?<=[.!?])\s+(?=[A-Z"“])/).map((s) => s.trim()).filter(Boolean);
 
@@ -94,7 +96,31 @@ function whatWeDo(raw: string | undefined) {
       });
     }
   }
-  return { intro: withMark(intro), firstSentence: withMark(sentences(intro)[0] ?? ""), subDepartments, subNote, howWeWork };
+  const [first = "", ...more] = sentences(intro);
+  return {
+    intro: withMark(intro),
+    firstSentence: withMark(first),
+    moreSentences: withMark(more.join(" ")),
+    subDepartments,
+    subNote,
+    howWeWork,
+  };
+}
+
+/** “Wir müssen wissen…” (“We must know…”) — David Hilbert, 1930. Bringing students… */
+function statement(raw: string | undefined): RdPage["statement"] {
+  if (!raw) return undefined;
+  const mark = markOf(raw);
+  const text = stegaClean(raw).trim();
+  const quote = text.match(/^([“"„].+?[”"“])\s*\((.+?)\)\s*[—–-]\s*(.+?\d{4})\.?\s*(.*)$/);
+  if (!quote) return { quote: out({ text, mark }), translation: "", author: "", text: "" };
+  const [, original, translation, author, rest] = quote;
+  return {
+    quote: out({ text: original, mark }),
+    translation: out({ text: translation, mark }),
+    author: out({ text: author.replace(/,\s*(\d{4})$/, " · $1"), mark }),
+    text: out({ text: rest, mark }),
+  };
 }
 
 const slugWords = (title: string) =>
@@ -142,7 +168,7 @@ export function buildPages(d: Department): RdPage[] {
   const whatsNext = d.whatsNext ? splitList({ text: stegaClean(d.whatsNext).trim(), mark: markOf(d.whatsNext) }).map(cap) : [];
   const team = (d.members ?? []).map(person);
   const contactEmail = d.contactEmail || d.members?.find((m) => m.isHead)?.email;
-  const ticker = [...about.subDepartments.flatMap((s) => s.topics), ...whatsNext];
+  const focusAreas = [...about.subDepartments.flatMap((s) => s.topics), ...whatsNext];
 
   return [
     {
@@ -150,9 +176,9 @@ export function buildPages(d: Department): RdPage[] {
       title: stegaClean(d.name),
       description: stegaClean(d.tagline ?? ""),
       name: d.name,
-      tagline: d.tagline ?? "",
-      heroImage: HERO_IMAGE,
-      ticker: ticker.length ? ticker : (d.tools ?? []),
+      hero: { heading: d.heroTitle || about.firstSentence, text: d.heroText || about.moreSentences },
+      statement: statement(d.tagline),
+      focusAreas,
       intro: about.intro,
       subDepartments: about.subDepartments,
       subNote: about.subNote,
@@ -164,7 +190,6 @@ export function buildPages(d: Department): RdPage[] {
       whatsNext,
       howToJoin: d.howToJoin ?? "",
       contact: contactEmail ? { email: stegaClean(contactEmail) } : undefined,
-      footerText: about.firstSentence,
     },
   ];
 }

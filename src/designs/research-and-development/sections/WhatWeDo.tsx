@@ -2,91 +2,75 @@ import { COPY, SUB_DEPARTMENT_ICONS, pad } from "../copy";
 import type { RdPage } from "../content";
 import { Highlight, Reveal, SectionHeading } from "./base";
 
-const TINTS = ["bg-primary-500 text-foreground-950", "bg-accent-500 text-foreground-950"];
-
 export function WhatWeDo({ page, index }: { page: RdPage; index: string }) {
   const c = COPY.whatWeDo;
+  const description = [page.intro, page.subNote && `${page.subNote}.`].filter(Boolean).join(" ");
   return (
-    <section id="what-we-do" className="relative w-full scroll-mt-20 border-t border-background-200 bg-background-50 py-20 md:py-28">
-      <div className="mx-auto w-full max-w-7xl px-4 md:px-8">
-        <div className={`grid grid-cols-1 gap-12 lg:gap-16 ${page.subDepartments.length ? "lg:grid-cols-[340px_1fr]" : ""}`}>
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading index={index} eyebrow={c.eyebrow} title={<Highlight parts={c.title} />} description={page.intro} />
+    <section id="what-we-do" className="w-full scroll-mt-20 bg-background-50 py-20 md:py-28">
+      <div className="mx-auto w-full max-w-5xl px-5 md:px-6">
+        <SectionHeading index={index} eyebrow={c.eyebrow} title={<Highlight parts={c.title} />} description={description} />
 
-            {page.subNote ? (
-              <Reveal delay={120}>
-                <div className="mt-8 flex items-center gap-3 border-l-2 border-primary-500/70 pl-4">
-                  <p className="font-label text-[10.5px] uppercase leading-relaxed tracking-[0.16em] text-foreground-500">
-                    {page.subNote}
-                  </p>
-                </div>
-              </Reveal>
-            ) : null}
-          </div>
-
-          {page.subDepartments.length ? (
-            <div className="flex flex-col gap-4 md:gap-5">
-              {page.subDepartments.map((dept, i) => (
-                <Reveal key={i} delay={i * 130} variant="right">
-                  <article className="group relative overflow-hidden rounded-lg border border-background-300/80 bg-background-100 p-6 transition-colors duration-500 hover:border-primary-500/60 md:p-8">
-                    <span
-                      className="pointer-events-none absolute -right-2 -top-6 select-none font-heading text-[6.5rem] font-semibold leading-none text-background-200/70 transition-colors duration-500 group-hover:text-background-300/70"
-                      aria-hidden="true"
-                    >
-                      {pad(i + 1)}
+        {page.subDepartments.length ? (
+          <div className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 md:gap-5">
+            {page.subDepartments.map((dept, i) => (
+              <Reveal key={i} delay={i * 100}>
+                <article className="group flex h-full flex-col rounded-2xl border border-foreground-50/10 bg-background-100 p-6 transition-colors duration-300 hover:border-foreground-50/25 md:p-8">
+                  <div className="flex items-start justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-500/12 text-primary-300">
+                      <i className={`${SUB_DEPARTMENT_ICONS[i % SUB_DEPARTMENT_ICONS.length]} text-xl`} />
                     </span>
+                    <span className="font-label text-xs font-semibold tracking-[0.14em] text-foreground-600">{pad(i + 1)}</span>
+                  </div>
 
-                    <div className="relative flex items-start gap-4">
-                      <span
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-[4px] transition-colors duration-500 ${TINTS[i % TINTS.length]}`}
-                      >
-                        <i className={`${SUB_DEPARTMENT_ICONS[i % SUB_DEPARTMENT_ICONS.length]} text-lg`} />
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-label text-[10px] uppercase tracking-[0.2em] text-foreground-500">{c.subDepartment}</p>
-                        <h3 className="mt-1.5 text-xl leading-snug text-foreground-50 md:text-[1.6rem]">{dept.name}</h3>
-                      </div>
-                    </div>
+                  <h3 className="mt-7 text-[1.25rem] leading-snug text-foreground-50 md:text-[1.4rem]">{dept.name}</h3>
 
-                    <p className="relative mt-5 max-w-xl text-[14px] leading-relaxed text-foreground-400">{dept.description}</p>
+                  <p className="mt-3 flex-1 text-[14px] leading-relaxed text-foreground-400">{dept.description}</p>
 
-                    {dept.topics.length ? (
-                      <ul className="relative mt-6 flex flex-wrap gap-2">
-                        {dept.topics.map((topic) => (
-                          <li
-                            key={topic}
-                            className="rounded-[3px] border border-background-400/60 px-2.5 py-1 font-label text-[10px] uppercase tracking-[0.12em] text-foreground-400 transition-colors duration-300 group-hover:border-background-500/70"
-                          >
-                            {topic}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : null}
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          ) : null}
-        </div>
+                  {dept.topics.length ? (
+                    <ul className="mt-6 flex flex-wrap gap-2">
+                      {dept.topics.map((topic) => (
+                        <li key={topic} className="rounded-full border border-foreground-50/12 px-3 py-1 text-[11.5px] text-foreground-400">
+                          {topic}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        ) : null}
 
         {page.howWeWork.length ? (
-          <Reveal delay={60} variant="scale">
-            <div className="mt-6 grid grid-cols-1 gap-8 rounded-lg border border-background-300/70 bg-background-100/60 p-6 md:mt-8 md:grid-cols-[260px_1fr] md:gap-14 md:p-10">
+          <Reveal delay={60}>
+            <div className="mt-5 grid grid-cols-1 gap-8 rounded-2xl border border-foreground-50/10 bg-background-100 p-6 md:grid-cols-[240px_1fr] md:gap-12 md:p-10">
               <div>
-                <p className="font-label text-[10px] uppercase tracking-[0.2em] text-primary-500">{c.howWeWorkKicker}</p>
-                <p className="mt-4 text-2xl leading-snug text-foreground-50">
+                <p className="font-label text-[11px] font-semibold uppercase tracking-[0.2em] text-primary-400">{c.howWeWorkKicker}</p>
+                <p className="mt-4 text-[1.4rem] leading-snug text-foreground-50">
                   {c.howWeWorkTitle[0]}
                   <br />
                   {c.howWeWorkTitle[1]}
                 </p>
               </div>
 
-              <div className="space-y-4">
-                {page.howWeWork.map((paragraph, i) => (
-                  <p key={i} className="max-w-2xl text-[14px] leading-relaxed text-foreground-400">
-                    {paragraph}
-                  </p>
-                ))}
+              <div>
+                <div className="space-y-4">
+                  {page.howWeWork.map((paragraph, i) => (
+                    <p key={i} className="max-w-2xl text-[14px] leading-relaxed text-foreground-400">
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+
+                {page.focusAreas.length ? (
+                  <div className="mt-8 flex flex-wrap gap-2">
+                    {page.focusAreas.map((area) => (
+                      <span key={area} className="rounded-full bg-foreground-50/[0.06] px-3 py-1.5 text-[11.5px] text-foreground-300">
+                        {area}
+                      </span>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             </div>
           </Reveal>

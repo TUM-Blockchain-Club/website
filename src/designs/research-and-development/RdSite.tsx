@@ -5,6 +5,7 @@ import type { RdPage } from "./content";
 import { Footer, Navbar, type NavLink } from "./sections/chrome";
 import { Hero } from "./sections/Hero";
 import { WhatWeDo } from "./sections/WhatWeDo";
+import { Statement } from "./sections/Statement";
 import { Projects } from "./sections/Projects";
 import { Team } from "./sections/Team";
 import { Partners } from "./sections/Partners";
@@ -14,17 +15,22 @@ import { Join } from "./sections/Join";
 
 // The Research & Development design, ported from the Readdy export: one long page with anchor
 // navigation. A section is left out when its field in Sanity is empty, and the remaining
-// sections are numbered in order.
+// sections are numbered in order. The quote after What We Do is not numbered.
 
 const FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap";
+  "https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap";
 const ICONS_HREF = "https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.5.0/remixicon.min.css";
 
-type Section = { id: string; show: boolean; render: (index: string) => ReactNode };
+type Section = { id: string; show: boolean; render: (index: string) => ReactNode; after?: ReactNode };
 
 export default function RdSite({ page }: { page: RdPage; brand: string; basePath: string }) {
   const all: Section[] = [
-    { id: "what-we-do", show: !!page.intro || page.subDepartments.length > 0, render: (i) => <WhatWeDo page={page} index={i} /> },
+    {
+      id: "what-we-do",
+      show: !!page.intro || page.subDepartments.length > 0,
+      render: (i) => <WhatWeDo page={page} index={i} />,
+      after: page.statement ? <Statement statement={page.statement} /> : null,
+    },
     { id: "projects", show: page.projects.length > 0, render: (i) => <Projects page={page} index={i} /> },
     { id: "team", show: page.team.length > 0, render: (i) => <Team page={page} index={i} /> },
     { id: "partners", show: page.partners.length > 0, render: (i) => <Partners page={page} index={i} /> },
@@ -45,14 +51,16 @@ export default function RdSite({ page }: { page: RdPage; brand: string; basePath
       <link rel="stylesheet" href={ICONS_HREF} precedence="default" />
       <Navbar name={page.name} links={links} joinHref={joinHref} />
       <main className="w-full">
-        <Hero page={page} />
+        <Hero page={page} joinHref={joinHref} />
         {sections.map((s, i) => (
-          <Fragment key={s.id}>{s.render(pad(i + 1))}</Fragment>
+          <Fragment key={s.id}>
+            {s.render(pad(i + 1))}
+            {s.after}
+          </Fragment>
         ))}
       </main>
       <Footer
         name={page.name}
-        text={page.footerText}
         email={page.contact?.email}
         columns={[
           { title: COPY.footer.department, links: links.slice(0, 3) },
