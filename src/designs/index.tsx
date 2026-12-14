@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { Department } from "@/sanity/lib/queries";
 import ItDevSite from "./it-and-development/ItDevSite";
-import { buildPages as itDevPages } from "./it-and-development/content";
+import { buildPages as itDevPages, REDIRECTS as itDevRedirects } from "./it-and-development/content";
 import RdSite from "./research-and-development/RdSite";
 import { buildPages as rdPages } from "./research-and-development/content";
 
@@ -15,13 +15,15 @@ type BasePage = { path: string; title: string; description: string };
 type Design<P extends BasePage> = {
   buildPages: (department: Department) => P[];
   Site: ComponentType<{ page: P; brand: string; basePath: string }>;
+  /** Old page paths that moved, e.g. { projects: "#projects" }: the target is relative to the main page */
+  redirects?: Record<string, string>;
 };
 
 // Each design's page type is its own; the registry only needs the shared fields.
 const design = <P extends BasePage>(d: Design<P>) => d as unknown as Design<BasePage>;
 
 const DESIGNS: Record<string, Design<BasePage>> = {
-  "it-and-development": design({ buildPages: itDevPages, Site: ItDevSite }),
+  "it-and-development": design({ buildPages: itDevPages, Site: ItDevSite, redirects: itDevRedirects }),
   "research-and-development": design({ buildPages: rdPages, Site: RdSite }),
 };
 
@@ -36,6 +38,12 @@ export function findDesignPage(slug: string, department: Department, path: strin
     page,
     element: <Site page={page} brand={department.name} basePath={`/departments/${slug}`} />,
   };
+}
+
+/** Where an old page path of the design moved to, or null */
+export function findDesignRedirect(slug: string, path: string) {
+  const target = DESIGNS[slug]?.redirects?.[path];
+  return target === undefined ? null : `/departments/${slug}${target}`;
 }
 
 export const hasDesign = (slug: string) => slug in DESIGNS;

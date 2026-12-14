@@ -62,16 +62,6 @@ export function Team({ page, index }: { page: RdPage; index: string }) {
                   <p className="truncate font-label text-[11px] text-foreground-100" title={member.name}>
                     {member.name}
                   </p>
-                  {member.email ? (
-                    <a
-                      href={`mailto:${member.email}`}
-                      title={member.email}
-                      className="mt-1 flex items-center gap-1.5 truncate font-label text-[9.5px] text-foreground-400 transition-colors duration-300 hover:text-primary-500"
-                    >
-                      <i className="ri-at-line text-[10px]" />
-                      <span className="truncate">{member.email}</span>
-                    </a>
-                  ) : null}
                 </div>
               </article>
             </Reveal>

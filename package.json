@@ -20,15 +20,13 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sanity": "^6.28.2",
-    "styled-components": "^6.7.0",
-    "three": "^0.179.1"
+    "styled-components": "^6.7.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/three": "^0.179.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",

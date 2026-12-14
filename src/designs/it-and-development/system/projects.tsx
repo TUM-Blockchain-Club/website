@@ -10,8 +10,8 @@ type Project = {
   title?: string;
   summary?: string;
   blocks?: Block[];
-  href?: string;
   note?: string;
+  href?: string;
 };
 type TrackItem = { title?: string; meta?: string; description?: string };
 
@@ -24,7 +24,7 @@ export default function SysProjects({ kicker, title, subtitle, items, trackTitle
   const list = arr(items) as Project[];
   const archive = arr(track) as TrackItem[];
   return (
-    <section id="projects" className="relative">
+    <section id="projects" className="relative scroll-mt-24">
       <Shell className="border-t border-white/[.08] pt-14 md:pt-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col gap-6 lg:col-span-4">

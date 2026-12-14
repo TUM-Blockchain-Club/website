@@ -8,12 +8,12 @@ export function SysFooter({ brand, tagline, links }: SectionProps) {
   const year = new Date().getFullYear();
   return (
     <footer className="flash-footer">
-      <Shell className="flex flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between">
-        <div className="flex flex-col gap-2">
-          <strong className="font-display ft-strong text-[17px] font-medium tracking-[-0.02em]">{str(brand)}</strong>
-          {tagline ? <p className="ft-muted max-w-xs text-[14px]">{str(tagline)}</p> : null}
+      <Shell className="flex flex-col gap-10 py-14 md:flex-row md:items-start md:justify-between md:gap-16 md:py-20">
+        <div className="flex flex-col gap-3">
+          <strong className="font-display ft-strong text-[clamp(1.6rem,3vw,2.4rem)] font-bold leading-[1.05] tracking-[-0.035em]">{str(brand)}</strong>
+          {tagline ? <p className="ft-muted max-w-xs text-[15px] leading-relaxed">{str(tagline)}</p> : null}
         </div>
-        <nav className="flex flex-wrap gap-x-10 gap-y-3" aria-label="Footer">
+        <nav className="flex flex-wrap gap-x-8 gap-y-3 md:justify-end" aria-label="Footer">
           {arr(links).slice(0, 10).map((l, i) => (
             <A key={i} to={safeHref(l.href)} className="ft-link whitespace-nowrap text-[14px] transition-colors">
               {str(l.label)}
@@ -26,7 +26,7 @@ export function SysFooter({ brand, tagline, links }: SectionProps) {
           ) : null}
         </nav>
       </Shell>
-      <Shell className="ft-line flex flex-col gap-2 border-t py-6 text-[13px] sm:flex-row sm:justify-between">
+      <Shell className="ft-line flex flex-col gap-2 border-t py-6 text-[13px] sm:flex-row sm:justify-between md:py-7">
         <span className="ft-muted">
           © {year} {str(brand)}
         </span>

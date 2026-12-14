@@ -32,7 +32,6 @@ export type RdPerson = {
   /** True for the default "Member" role, which the design only shows on hover */
   plainMember: boolean;
   initials: string;
-  email?: string;
   photo?: string;
 };
 
@@ -134,7 +133,6 @@ function person(m: Member): RdPerson {
     role: m.role,
     plainMember: m.role === "Member",
     initials: (initials.length > 1 ? initials[0] + initials[initials.length - 1] : initials[0] ?? "?").toUpperCase(),
-    email: m.email,
     photo: m.photo,
   };
 }

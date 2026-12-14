@@ -6,7 +6,7 @@ export type UIText = { skip_to_content?: string; menu?: string; [k: string]: str
 export type PageCtx = {
   brand: string;
   ui: UIText;
-  /** Page kind: home | projects | information | join */
+  /** Page kind; the design has only "home" */
   kind: string;
   /** Style pack name, see theme.ts */
   style: string;

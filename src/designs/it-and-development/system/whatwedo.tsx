@@ -15,7 +15,7 @@ export default function SysWhatWeDo({ kicker, title, intro, items, outro, note }
   const closing = strs(outro).slice(0, 3);
   const tail = str(note).trim();
   return (
-    <section id="what-we-do" className="scroll-mt-20 py-24 md:py-32">
+    <section id="what-we-do" className="scroll-mt-24 pb-24 pt-32 md:pb-32 md:pt-44">
       <Shell>
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <Kicker className="lg:col-span-4">{str(kicker) || "What we do"}</Kicker>

@@ -1,6 +1,5 @@
 import { stegaClean, type PortableTextBlock } from "next-sanity";
-import { urlFor } from "@/sanity/lib/image";
-import type { Department, SanityImage } from "@/sanity/lib/queries";
+import type { Department } from "@/sanity/lib/queries";
 import type { Img, Rec } from "./ui";
 import { cap, lines, markOf, out, splitLabel, splitList, type Line } from "../text";
 
@@ -14,7 +13,7 @@ import { cap, lines, markOf, out, splitLabel, splitList, type Line } from "../te
 // Entries that don't follow it are still shown, just without the split.
 
 export type DesignPage = {
-  kind: "home" | "projects" | "information" | "join";
+  kind: "home";
   /** Path inside the design; "" is the department's main page */
   path: string;
   title: string;
@@ -22,49 +21,52 @@ export type DesignPage = {
   types: string[];
   sections: Record<string, Rec>;
   images: Record<string, Img>;
+  /** Where every primary button points */
+  ctaHref: string;
+};
+
+/** The design is one long page. Its earlier subpages now point to their sections on it. */
+export const REDIRECTS: Record<string, string> = {
+  projects: "#projects",
+  information: "#hackathons",
+  join: "#join",
 };
 
 const COPY = {
-  eyebrow: "TUM BLOCKCHAIN CLUB",
   joinCta: "Join us",
-  projectsCta: "See our projects",
+  // Header links, each shown only when its section is on the page
   nav: [
-    { href: "/projects", label: "Featured projects" },
-    { href: "/information", label: "Other" },
-    { href: "/join", label: "How to join" },
+    { section: "whatwedo", href: "/#what-we-do", label: "What we do" },
+    { section: "projects", href: "/#projects", label: "Featured projects" },
+    { section: "team", href: "/#team", label: "Team" },
+    { section: "hackathons", href: "/#hackathons", label: "Hackathons" },
+    { section: "builds", href: "/#builds", label: "More" },
+  ],
+  footerNav: [
+    { section: "whatwedo", href: "/#what-we-do", label: "What we do" },
+    { section: "projects", href: "/#projects", label: "Featured projects" },
+    { section: "team", href: "/#team", label: "Team" },
+    { section: "join", href: "/#join", label: "How to join" },
   ],
   whatWeDo: { kicker: "What we do", title: "What We Do" },
-  featured: { kicker: "Selected work", title: "Featured projects", more: "View project", allLabel: "See the full project pages" },
-  contact: { title: "Contact Us" },
-  projectsPage: { kicker: "Featured projects", title: "What we build and run.", sectionKicker: "Selected work", sectionTitle: "The projects, in detail." },
-  information: { title: "Other" },
+  projects: { kicker: "What we build and run", title: "Featured projects", trackTitle: "Track record" },
   hackathons: { kicker: "Hackathons", title: "Built at hackathons." },
-  builds: { kicker: "Also ours", title: "More things we build and run." },
+  builds: {
+    kicker: "Also ours",
+    title: "More things we build and run.",
+    subtitle: "Beyond the featured projects and the hackathon builds: the sites, apps, learning platforms and automation that keep the club running every day.",
+    note: "These are maintained in-house, by the same department, alongside everything else here.",
+  },
   work: { kicker: "How we work", title: "How we work." },
   stack: { kicker: "Tech Stack", title: "What we build with.", toolsTitle: "Tools we use" },
-  join: {
-    title: "How to Join",
-    contactTitle: "Write to the department",
-    contactSubtitle: "Tell us what you build, what you want to learn, and how much time you have each week. We answer every mail.",
+  join: { kicker: "How to join", title: "How to join.", cta: "Write to the department" },
+  contact: {
+    title: "Contact Us",
+    subtitle: "Tell us what you build, what you want to learn, and how much time you have each week. We answer every mail.",
     note: "TUM Blockchain Club · Engineering",
     aside: "No forms, no ticketing queue. Mail goes to the engineers who would do the work.",
   },
 };
-
-/** Design images shipped with the site, used where Sanity has no image */
-const DESIGN_IMAGES = {
-  hero: { src: "/departments/it-and-development/manifesto.webp", alt: "" },
-  projects: [
-    { src: "/departments/it-and-development/structure.webp", alt: "" },
-    { src: "/departments/it-and-development/wall.webp", alt: "" },
-    { src: "/departments/it-and-development/topology.webp", alt: "" },
-  ],
-  manifesto: { src: "/departments/it-and-development/manifesto.webp", alt: "Machined metallic cube separating into modules" },
-  evidence: { src: "/departments/it-and-development/evidence.webp", alt: "Sphere of metallic cube modules glowing at the horizon" },
-};
-
-const imageUrl = (image: SanityImage | undefined, w: number, h: number) =>
-  image?.asset ? urlFor(image).width(w).height(h).fit("crop").url() : undefined;
 
 const NUMBERS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
 
@@ -94,15 +96,36 @@ function whatWeDo(raw: string | undefined) {
   };
 }
 
+// A project heading like "Built on a teaching track record" moves its entries out of the
+// project into the Track record list below all projects
+const TRACK_RECORD = /track record/i;
+
 function projectDetails(project: NonNullable<Department["projects"]>[number]) {
   const summary: Line[] = [];
-  const blocks: { label: string; items: string[] }[] = [];
+  const blocks: { label: Line; items: Line[] }[] = [];
   for (const line of lines(project.description)) {
-    if (line.kind === "heading") blocks.push({ label: out(line), items: [] });
-    else if (blocks.length) blocks[blocks.length - 1].items.push(out(line));
+    if (line.kind === "heading") blocks.push({ label: line, items: [] });
+    else if (blocks.length) blocks[blocks.length - 1].items.push(line);
     else summary.push(line);
   }
-  return { summary: summary.map(out).join(" "), firstParagraph: summary[0] ? out(summary[0]) : "", blocks };
+  const track = blocks.filter((b) => TRACK_RECORD.test(b.label.text)).flatMap((b) => b.items);
+  return {
+    summary: summary.map(out).join(" "),
+    blocks: blocks
+      .filter((b) => !TRACK_RECORD.test(b.label.text))
+      .map((b) => ({ label: out(b.label), items: b.items.map(out) })),
+    track,
+  };
+}
+
+/** "Getting Rusty (December 2024 to February 2025): ten sessions…" → title, meta and description */
+function trackItem(line: Line): Rec {
+  const split = splitLabel(line);
+  if (!split) return { title: out(line) };
+  const dated = split.title.text.match(/^(.*?)\s*\(([^()]+)\)$/);
+  return dated
+    ? { title: out({ text: dated[1], mark: line.mark }), meta: out({ text: dated[2], mark: line.mark }), description: out(split.body) }
+    : { title: out(split.title), description: out(split.body) };
 }
 
 function hackathons(value: PortableTextBlock[] | undefined) {
@@ -181,131 +204,66 @@ function stack(value: PortableTextBlock[] | undefined, tools: string[] | undefin
   return { kicker: COPY.stack.kicker, title: COPY.stack.title, groups, tools: tools ?? [], toolsTitle: COPY.stack.toolsTitle };
 }
 
-// ───── Pages ─────
+// ───── Page ─────
 
 export function buildPages(d: Department): DesignPage[] {
   const name = d.name;
-  const navbar = { brand: name, cta: COPY.joinCta, links: COPY.nav };
-  const footer = { brand: name, tagline: d.tagline, links: COPY.nav };
-  const stickybar = { button: COPY.joinCta };
   const projects = d.projects ?? [];
   const details = projects.map(projectDetails);
-  const projectImages = Object.fromEntries(
-    projects.map((p, i) => [
-      `project${i}`,
-      imageUrl(p.image, 1000, 690)
-        ? { src: imageUrl(p.image, 1000, 690), alt: p.image?.alt ?? "" }
-        : DESIGN_IMAGES.projects[i % DESIGN_IMAGES.projects.length],
-    ]),
-  );
+  const track = details.flatMap((p) => p.track).map(trackItem);
 
-  const people = (d.members ?? []).map((m) => ({ name: m.name, role: m.role, email: m.email, photo: m.photo }));
+  const people = (d.members ?? []).map((m) => ({ name: m.name, role: m.role, photo: m.photo }));
   const count = people.length;
 
-  const home: DesignPage = {
-    kind: "home",
-    path: "",
-    title: `${stegaClean(name)} — TUM Blockchain Club`,
-    description: stegaClean(d.tagline ?? ""),
-    types: ["navbar", "hero", "whatwedo", "featured", "team", "contact", "footer", "stickybar"],
-    images: { hero: DESIGN_IMAGES.hero, ...projectImages },
-    sections: {
-      navbar,
-      hero: {
-        eyebrow: COPY.eyebrow,
-        title: name,
-        subtitle: d.tagline,
-        primaryCta: COPY.joinCta,
-        secondaryCta: projects.length ? COPY.projectsCta : undefined,
-        secondaryHref: "/projects",
+  const sections: Record<string, Rec | null> = {
+    whatwedo: whatWeDo(d.whatWeDo),
+    projects: projects.length
+      ? {
+          ...COPY.projects,
+          items: projects.map((p, i) => ({
+            title: p.title,
+            meta: p.result,
+            summary: details[i].summary,
+            blocks: details[i].blocks,
+            href: p.publicLink ? stegaClean(p.publicLink) : undefined,
+          })),
+          track,
+        }
+      : null,
+    team: people.length
+      ? { title: `${NUMBERS[count] ?? count} ${count === 1 ? "engineer" : "engineers"}, one department.`, members: people }
+      : null,
+    hackathons: hackathons(d.hackathons),
+    builds: builds(d.moreWeBuild),
+    work: work(d.howWeWork),
+    stack: stack(d.techStack, d.tools),
+    join: d.howToJoin
+      ? { kicker: COPY.join.kicker, title: COPY.join.title, subtitle: d.howToJoin, cta: d.contactEmail ? COPY.join.cta : undefined }
+      : null,
+    contact: d.contactEmail ? { ...COPY.contact, email: d.contactEmail, brandLine: `TUM Blockchain Club · ${stegaClean(name)}` } : null,
+  };
+  const present = Object.fromEntries(Object.entries(sections).filter((entry): entry is [string, Rec] => !!entry[1]));
+  const navOf = (links: typeof COPY.nav) => links.filter((l) => present[l.section]).map(({ href, label }) => ({ href, label }));
+
+  // "Join us" leads to How to join, whose own button leads on to the contact panel
+  const ctaHref = present.join ? "#join" : present.contact ? "#contact" : "";
+  const cta = ctaHref ? COPY.joinCta : undefined;
+
+  return [
+    {
+      kind: "home",
+      path: "",
+      title: `${stegaClean(name)} — TUM Blockchain Club`,
+      description: stegaClean(d.tagline ?? ""),
+      types: ["navbar", ...Object.keys(present), "footer", ...(cta ? ["stickybar"] : [])],
+      images: {},
+      ctaHref,
+      sections: {
+        navbar: { brand: name, cta, links: navOf(COPY.nav) },
+        ...present,
+        footer: { brand: name, tagline: d.tagline, links: navOf(COPY.footerNav) },
+        stickybar: { button: cta },
       },
-      ...(whatWeDo(d.whatWeDo) ? { whatwedo: whatWeDo(d.whatWeDo)! } : {}),
-      ...(projects.length
-        ? {
-            featured: {
-              ...COPY.featured,
-              allHref: "/projects",
-              items: projects.map((p, i) => ({
-                title: p.title,
-                summary: details[i].firstParagraph,
-                image: `project${i}`,
-                href: `/projects#project-${i + 1}`,
-              })),
-            },
-          }
-        : {}),
-      ...(people.length
-        ? { team: { title: `${NUMBERS[count] ?? count} ${count === 1 ? "engineer" : "engineers"}, one department.`, members: people } }
-        : {}),
-      ...(d.contactEmail ? { contact: { title: COPY.contact.title, email: d.contactEmail, brandLine: `TUM Blockchain Club · ${stegaClean(name)}` } } : {}),
-      footer,
-      stickybar,
     },
-  };
-
-  const projectsPage: DesignPage = {
-    kind: "projects",
-    path: "projects",
-    title: `Featured projects — ${stegaClean(name)}`,
-    description: details[0] ? stegaClean(details[0].firstParagraph) : "",
-    types: ["navbar", "pageintro", "projects", "footer", "stickybar"],
-    images: { manifesto: DESIGN_IMAGES.manifesto },
-    sections: {
-      navbar,
-      pageintro: { kicker: COPY.projectsPage.kicker, title: COPY.projectsPage.title, image: "manifesto" },
-      projects: {
-        kicker: COPY.projectsPage.sectionKicker,
-        title: COPY.projectsPage.sectionTitle,
-        items: projects.map((p, i) => ({
-          title: p.title,
-          meta: p.result,
-          summary: details[i].summary,
-          blocks: details[i].blocks,
-          href: p.publicLink ? stegaClean(p.publicLink) : undefined,
-        })),
-      },
-      footer,
-      stickybar,
-    },
-  };
-
-  const hack = hackathons(d.hackathons);
-  const builtList = builds(d.moreWeBuild);
-  const workList = work(d.howWeWork);
-  const stackList = stack(d.techStack, d.tools);
-  const informationPage: DesignPage = {
-    kind: "information",
-    path: "information",
-    title: `Other — ${stegaClean(name)}`,
-    description: hack ? stegaClean(hack.subtitle) : "",
-    types: ["navbar", "pageintro", "hackathons", "builds", "work", "stack", "footer", "stickybar"],
-    images: { evidence: DESIGN_IMAGES.evidence },
-    sections: {
-      navbar,
-      pageintro: { title: COPY.information.title, align: "center", image: "evidence" },
-      ...(hack ? { hackathons: hack } : {}),
-      ...(builtList ? { builds: builtList } : {}),
-      ...(workList ? { work: workList } : {}),
-      ...(stackList ? { stack: stackList } : {}),
-      footer,
-      stickybar,
-    },
-  };
-
-  const joinPage: DesignPage = {
-    kind: "join",
-    path: "join",
-    title: `How to join — ${stegaClean(name)}`,
-    description: stegaClean(d.howToJoin ?? ""),
-    types: ["navbar", "pageintro", "contact", "footer"],
-    images: {},
-    sections: {
-      navbar,
-      pageintro: { title: COPY.join.title, subtitle: d.howToJoin },
-      contact: { title: COPY.join.contactTitle, subtitle: COPY.join.contactSubtitle, email: d.contactEmail, note: COPY.join.note, aside: COPY.join.aside },
-      footer,
-    },
-  };
-
-  return [home, projectsPage, informationPage, joinPage];
+  ];
 }

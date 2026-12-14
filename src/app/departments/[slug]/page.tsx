@@ -118,11 +118,6 @@ export default async function DepartmentPage({ params }: PageProps<"/departments
                 <div>
                   <p className="font-medium">{person.name}</p>
                   <p className="text-sm text-zinc-500">{person.role}</p>
-                  {person.email && (
-                    <a href={`mailto:${person.email}`} className="text-sm text-zinc-500 underline">
-                      {person.email}
-                    </a>
-                  )}
                 </div>
               </li>
             ))}

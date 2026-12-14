@@ -6,43 +6,38 @@ import { PageContext, type PageCtx, type SectionProps } from "./context";
 import type { DesignPage } from "./content";
 import { fontsHref, themeStyle } from "./theme";
 import { scrollToTop, scrollToTarget, useSmoothScroll } from "./smoothScroll";
-import MagneticHero from "./cube/MagneticHero";
 import SysNavbar from "./system/nav";
 import SysWhatWeDo from "./system/whatwedo";
-import SysFeatured from "./system/featured";
-import SysTeam from "./system/team";
-import SysContact from "./system/contact";
-import { SysFooter } from "./system/footer";
-import { SysPageIntro } from "./system/subpages";
 import SysProjects from "./system/projects";
+import SysTeam from "./system/team";
 import SysHackathons from "./system/hackathons";
 import SysBuilds from "./system/builds";
 import SysWork from "./system/work";
 import SysStack from "./system/stack";
+import SysJoin from "./system/join";
+import SysContact from "./system/contact";
+import { SysFooter } from "./system/footer";
 import StickyBar from "./system/stickybar";
 
-// The IT & Development design, ported from the Readdy export. A page is a list of section
-// types rendered in order; the content for each section is built from Sanity in content.ts.
+// The IT & Development design, ported from the Readdy export: one long page, rendered as a
+// list of section types in order. The content for each section is built from Sanity in content.ts.
 
 const RENDERERS: Record<string, ComponentType<SectionProps>> = {
   navbar: SysNavbar,
-  hero: MagneticHero,
   whatwedo: SysWhatWeDo,
-  featured: SysFeatured,
-  team: SysTeam,
-  contact: SysContact,
-  footer: SysFooter,
-  stickybar: StickyBar,
-  pageintro: SysPageIntro,
   projects: SysProjects,
+  team: SysTeam,
   hackathons: SysHackathons,
   builds: SysBuilds,
   work: SysWork,
   stack: SysStack,
+  join: SysJoin,
+  contact: SysContact,
+  footer: SysFooter,
+  stickybar: StickyBar,
 };
 
 const STYLE = "tech";
-const SWITZER_HREF = "https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap";
 
 /** Elements with data-reveal fade in when scrolled into view; everything shows at once without IntersectionObserver or with reduced motion. */
 function useReveal(deps: unknown) {
@@ -64,7 +59,7 @@ function useReveal(deps: unknown) {
       { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
     );
     els.forEach((el) => io.observe(el));
-    // Fallback when the observer does not fire (preview iframes, the pinned hero shifting layout, late mounts)
+    // Fallback when the observer does not fire (preview iframes, late mounts)
     const check = () => {
       const vh = window.innerHeight || 800;
       document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-in)").forEach((el) => {
@@ -108,21 +103,18 @@ export default function ItDevSite({ page, brand, basePath }: { page: DesignPage;
     kind: page.kind,
     style: STYLE,
     basePath,
-    // Every primary button goes to the contact panel on the "How to join" page;
-    // on that page itself it jumps straight to the email panel.
-    ctaHref: page.kind === "join" ? "#contact" : "/join",
+    ctaHref: page.ctaHref,
     images: page.images,
   };
 
   const [js, setJs] = useState(false);
   useEffect(() => setJs(true), []);
   useStylesheet(fontsHref(STYLE));
-  useStylesheet(SWITZER_HREF);
   useSmoothScroll();
   useReveal(page.path + js);
 
   // Jump to the top before the new page paints; with a #hash, scroll to that section instead.
-  // The target may only measure correctly after the pinned hero, fonts and images settle, so
+  // The target may only measure correctly after fonts and images settle, so
   // retry for a few frames, and stop as soon as the visitor scrolls themselves.
   const lastPath = useRef(page.path);
   useLayoutEffect(() => {
@@ -184,14 +176,13 @@ export default function ItDevSite({ page, brand, basePath }: { page: DesignPage;
       <div
         className={`flash-site flex w-full flex-col max-md:pb-20${js ? " flash-js" : ""}`}
         data-style={STYLE}
-        style={themeStyle("cyan", "dark", STYLE)}
+        style={themeStyle("violet", "dark", STYLE)}
       >
         <a href="#main" className="flash-skip">
           {ctx.ui.skip_to_content}
         </a>
         {head.map(render)}
-        {/* keyed per route: fresh mount (hero/ScrollTrigger clean up + re-init) and an opacity-only fade.
-            No transform here, so the pinned hero's containing block is never altered. */}
+        {/* keyed per route, with an opacity-only fade */}
         <main id="main" key={page.path} className="flash-route flex flex-col">
           {body.map(render)}
         </main>

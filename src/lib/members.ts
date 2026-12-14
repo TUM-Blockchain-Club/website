@@ -3,8 +3,9 @@ import { stegaClean } from "next-sanity";
 // Team members come from the membership platform's Supabase database, through its public
 // `public_members` view. That view only has visible members and only their public fields,
 // and anyone can read it with the anon key. Members are edited in the membership platform,
-// not in Sanity. Emails are shown once the view has an `email` column; until then members
-// are shown without one.
+// not in Sanity. Team sections don't show emails; the email is only read so a design can fall
+// back to the head's address (R&D has no department address). It is set once the view has
+// an `email` column.
 
 /** Department names as the membership platform stores them */
 export const MEMBER_DEPARTMENTS = [
@@ -25,6 +26,7 @@ export type Member = {
   role: string;
   isHead: boolean;
   photo?: string;
+  /** Not shown on team cards; see the note at the top */
   email?: string;
 };
 

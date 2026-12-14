@@ -6,7 +6,7 @@ import { A, Slot, cn, rv, type Img } from "../ui";
 
 /** 1280px content shell, shared by every section so copy edges line up site-wide */
 export function Shell({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-[1280px] px-5 md:px-10", className)}>{children}</div>;
+  return <div className={cn("mx-auto w-full max-w-[1140px] px-5 md:px-8", className)}>{children}</div>;
 }
 
 /** Rare small section marker, e.g. "Platform" */

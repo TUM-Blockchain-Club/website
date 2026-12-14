@@ -11,19 +11,20 @@ export type HeroVariant = "fullbleed" | "split" | "panel" | "framed" | "arch" | 
 /** 导航形态：bar 通栏 / center 品牌居中链接分列两侧 / float 悬浮胶囊 */
 export type NavVariant = "bar" | "center" | "float";
 
-const ACCENTS: Record<string, { light: string; dark: string; deep: string }> = {
+const ACCENTS: Record<string, { light: string; dark: string; deep: string; onDark?: string; onLight?: string }> = {
   navy: { light: "#1e3a8a", dark: "#93c5fd", deep: "#1e3a8a" },
   teal: { light: "#0f766e", dark: "#5eead4", deep: "#0f766e" },
   indigo: { light: "#4f46e5", dark: "#818cf8", deep: "#4f46e5" },
   emerald: { light: "#059669", dark: "#34d399", deep: "#059669" },
   rose: { light: "#e11d48", dark: "#fb7185", deep: "#e11d48" },
-  amber: { light: "#c2410c", dark: "#fbbf24", deep: "#c2410c" },
-  sky: { light: "#0369a1", dark: "#38bdf8", deep: "#0369a1" },
-  violet: { light: "#7c3aed", dark: "#a78bfa", deep: "#7c3aed" },
+  amber: { light: "#c2410c", dark: "#fbbf24", deep: "#c2410c", onDark: "#1a1204" },
+  sky: { light: "#0369a1", dark: "#38bdf8", deep: "#0369a1", onDark: "#04141c" },
+  // TUM Blockchain Club brand violet
+  violet: { light: "#7c3aed", dark: "#8b5cf6", deep: "#6d28d9", onDark: "#ffffff", onLight: "#ffffff" },
   slate: { light: "#334155", dark: "#cbd5e1", deep: "#334155" },
   gold: { light: "#a16207", dark: "#d4af37", deep: "#6b4a0b" },
   forest: { light: "#2d6a4f", dark: "#74c69d", deep: "#1b4332" },
-  cyan: { light: "#0e7490", dark: "#22d3ee", deep: "#155e75" },
+  cyan: { light: "#0e7490", dark: "#22d3ee", deep: "#155e75", onDark: "#04141c" },
   crimson: { light: "#b91c1c", dark: "#f87171", deep: "#7f1d1d" },
   coral: { light: "#d9480f", dark: "#ff8a65", deep: "#9c2f0a" },
 };
@@ -131,14 +132,14 @@ export const STYLE_PACKS: Record<StyleName, StylePack> = {
     dark: { bg: "17 17 17", fg: "245 243 238", card: "26 26 26", muted: "22 22 22", mutedFg: "158 155 148", border: "58 58 56" },
     shadow: "none", shadowLift: "0 14px 30px rgb(0 0 0 / .10)",
   },
-  // 科技：深色光晕 + 网格 + 等宽小标签 + 悬浮导航，SaaS/App/AI/开发者工具
+  // 科技：深色光晕 + 网格 + 悬浮导航，SaaS/App/AI/开发者工具
   tech: {
-    display: "Inter Tight", body: "Inter", mono: "JetBrains Mono", fonts: ["Inter+Tight:wght@400;500", "Inter:wght@400;500", "JetBrains+Mono:wght@400"],
-    radius: 4, radiusBtn: 3, hero: "fullbleed", heroAspect: "aspect-[16/9]", heroAlign: "center", nav: "float", headCenter: false, forceDark: true, heroTone: "deep", contactTone: "deep",
-    headTransform: "none", headTracking: "-0.035em", headWeight: 500, btnTransform: "none", btnTracking: "0",
-    light: { bg: "255 255 255", fg: "15 23 42", card: "255 255 255", muted: "241 245 249", mutedFg: "100 116 139", border: "226 232 240" },
-    dark: { bg: "5 7 14", fg: "232 236 245", card: "15 19 36", muted: "12 16 31", mutedFg: "138 148 173", border: "34 42 66" },
-    shadow: "0 1px 0 rgb(255 255 255 / .04) inset, 0 8px 24px rgb(0 0 0 / .35)", shadowLift: "0 18px 48px rgb(0 0 0 / .5)",
+    display: "Inter Tight", body: "Inter", mono: "Inter Tight", fonts: ["Inter+Tight:wght@500;600;700", "Inter:wght@400;500;600"],
+    radius: 16, radiusBtn: 999, hero: "fullbleed", heroAspect: "aspect-[16/9]", heroAlign: "center", nav: "bar", headCenter: false, forceDark: true, heroTone: "deep", contactTone: "deep",
+    headTransform: "none", headTracking: "-0.03em", headWeight: 700, btnTransform: "none", btnTracking: "0",
+    light: { bg: "255 255 255", fg: "10 10 11", card: "255 255 255", muted: "245 245 246", mutedFg: "90 90 98", border: "228 228 231" },
+    dark: { bg: "10 10 11", fg: "250 250 250", card: "18 18 20", muted: "24 24 27", mutedFg: "161 161 170", border: "39 39 42" },
+    shadow: "0 1px 0 rgb(255 255 255 / .05) inset", shadowLift: "0 26px 60px -26px rgb(0 0 0 / .85)",
   },
   // 自然：大地色 + 拱形图 + 叶形装饰 + 大圆角，瑜伽/疗愈/护肤/有机/园艺
   organic: {
@@ -193,7 +194,7 @@ export function themeStyle(accent: string, mode: string, style: string): Record<
   return {
     "--f-primary": triplet(a[m]),
     "--f-deep": triplet(a.deep),
-    "--f-primary-fg": m === "dark" ? "15 23 42" : "255 255 255",
+    "--f-primary-fg": m === "dark" ? a.onDark ?? "15 23 42" : a.onLight ?? "255 255 255",
     "--f-bg": n.bg, "--f-fg": n.fg, "--f-card": n.card, "--f-muted": n.muted, "--f-muted-fg": n.mutedFg, "--f-border": n.border,
     "--f-font-display": `"${pack.display}"`,
     "--f-font-body": `"${pack.body}"`,

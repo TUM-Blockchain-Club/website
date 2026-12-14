@@ -6,12 +6,12 @@ import { A, arr, cn, str, withBase } from "../ui";
 import { getLenis } from "../smoothScroll";
 import { Shell } from "./kit";
 
-/** Minimal floating header: wordmark left, three links centred, one outlined CTA right */
+/** Minimal floating header: wordmark left, the section links centred, one solid CTA right */
 export default function SysNavbar({ brand, links, cta }: SectionProps) {
   const { ctaHref, ui, basePath } = usePage();
   const [open, setOpen] = useState(false);
   const [stuck, setStuck] = useState(false);
-  const items = arr(links).slice(0, 4);
+  const items = arr(links).slice(0, 5);
   const name = str(brand);
   const pathname = usePathname();
   const current = (href: unknown) => (withBase(basePath, str(href)) === pathname ? "page" : undefined);
@@ -46,11 +46,11 @@ export default function SysNavbar({ brand, links, cta }: SectionProps) {
 
   return (
     <header className={cn("sx-nav fixed inset-x-0 top-0 z-50", (stuck || open) && "is-stuck")}>
-      <Shell className="grid h-16 grid-cols-[1fr_auto] items-center md:h-[76px] md:grid-cols-[1fr_auto_1fr]">
-        <A to="/" onClick={toTop} className="font-display w-fit whitespace-nowrap text-[17px] font-medium tracking-[-0.02em] text-foreground">
+      <Shell className="grid h-16 grid-cols-[1fr_auto] items-center md:h-[76px] lg:grid-cols-[1fr_auto_1fr]">
+        <A to="/" onClick={toTop} className="font-display w-fit whitespace-nowrap text-[19px] font-bold tracking-[-0.03em] text-foreground">
           {name}
         </A>
-        <nav className="hidden items-center gap-10 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex xl:gap-10" aria-label="Primary">
           {items.map((l, i) => (
             <A key={i} to={target(l.href)} aria-current={current(l.href)} className="sx-navlink whitespace-nowrap text-[14px] text-foreground/65 transition-colors hover:text-foreground">
               {str(l.label)}
@@ -59,13 +59,13 @@ export default function SysNavbar({ brand, links, cta }: SectionProps) {
         </nav>
         <div className="flex items-center justify-end gap-2">
           {cta ? (
-            <A to={ctaHref} className="sx-btn-outline hidden h-9 px-4 text-[13.5px] sm:inline-flex">
+            <A to={ctaHref} className="sx-btn-solid hidden h-9 px-5 text-[13.5px] sm:inline-flex">
               {str(cta)}
             </A>
           ) : null}
           <button
             type="button"
-            className="grid size-10 cursor-pointer place-items-center text-foreground/80 md:hidden"
+            className="grid size-10 cursor-pointer place-items-center text-foreground/80 lg:hidden"
             aria-expanded={open}
             aria-label={str(ui.menu) || "Menu"}
             onClick={() => setOpen(!open)}
@@ -75,7 +75,7 @@ export default function SysNavbar({ brand, links, cta }: SectionProps) {
         </div>
       </Shell>
       {open ? (
-        <div className="border-t border-white/[.06] md:hidden">
+        <div className="border-t border-white/[.06] lg:hidden">
           <Shell className="flex flex-col py-4">
             {items.map((l, i) => (
               <A key={i} to={target(l.href)} aria-current={current(l.href)} onClick={() => setOpen(false)} className="font-display border-b border-white/[.06] py-4 text-2xl tracking-tight text-foreground">
@@ -83,7 +83,7 @@ export default function SysNavbar({ brand, links, cta }: SectionProps) {
               </A>
             ))}
             {cta ? (
-              <A to={ctaHref} onClick={() => setOpen(false)} className="sx-btn-outline mt-6 h-11 w-full justify-center text-[15px]">
+              <A to={ctaHref} onClick={() => setOpen(false)} className="sx-btn-solid mt-6 h-11 w-full justify-center text-[15px]">
                 {str(cta)}
               </A>
             ) : null}

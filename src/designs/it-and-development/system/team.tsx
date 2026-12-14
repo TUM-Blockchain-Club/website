@@ -2,19 +2,19 @@ import { type SectionProps } from "../context";
 import { arr, rv, str } from "../ui";
 import { Kicker, MaskTitle, Shell } from "./kit";
 
-type Member = { name?: string; role?: string; email?: string; photo?: string };
+type Member = { name?: string; role?: string; photo?: string };
 
 const IMG_OK = /^(https:\/\/|\/(?!\/))/;
 
 /**
  * The department's people, as a portrait directory.
- * Names, roles and emails are optional: an empty field renders as a dash so the grid
+ * Names and roles are optional: an empty field renders as a dash so the grid
  * stays balanced while the list is still being filled in.
  */
 export default function SysTeam({ title, subtitle, members }: SectionProps) {
   const list = arr(members).slice(0, 24) as Member[];
   return (
-    <section id="team" className="relative border-t border-white/[.06] py-24 md:py-36">
+    <section id="team" className="relative scroll-mt-24 border-t border-white/[.06] py-24 md:py-36">
       <Shell>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="flex flex-col gap-6 lg:col-span-4">
@@ -31,7 +31,6 @@ export default function SysTeam({ title, subtitle, members }: SectionProps) {
             {list.map((m, i) => {
               const name = str(m.name).trim();
               const role = str(m.role).trim();
-              const email = str(m.email).trim();
               const photo = str(m.photo).trim();
               return (
                 <li key={i} {...rv(i)} className="flex min-w-0 flex-col gap-3">
@@ -53,13 +52,6 @@ export default function SysTeam({ title, subtitle, members }: SectionProps) {
                   <div className="flex min-w-0 flex-col gap-1">
                     <p className="truncate text-[14px] leading-snug text-foreground">{name || "\u2014"}</p>
                     <p className="truncate text-[12px] text-muted-foreground">{role || "\u2014"}</p>
-                    {email ? (
-                      <a href={`mailto:${email}`} className="font-mono text-[11px] text-muted-foreground transition-colors hover:text-primary">
-                        {email}
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[11px] text-muted-foreground/40">{"\u2014"}</span>
-                    )}
                   </div>
                 </li>
               );
