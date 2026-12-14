@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* The Readdy export is kept only as a reference; don't generate classes from it. */
+@source not "../../IT&DEV-design";
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -10,6 +13,21 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Department designs (src/designs/*): each design sets these --f-* variables on its own
+     wrapper element, so the classes below only have colors inside that design. */
+  --color-card: rgb(var(--f-card));
+  --color-muted: rgb(var(--f-muted));
+  --color-muted-foreground: rgb(var(--f-muted-fg));
+  --color-border: rgb(var(--f-border));
+  --color-primary: rgb(var(--f-primary));
+  --color-primary-foreground: rgb(var(--f-primary-fg));
+  --color-brand-deep: rgb(var(--f-deep));
+  --font-display: var(--f-font-display), ui-sans-serif, system-ui, sans-serif;
+  --radius-card: var(--f-radius);
+  --radius-btn: var(--f-radius-btn);
+  --shadow-card: var(--f-shadow);
+  --shadow-lift: var(--f-shadow-lift);
 }
 
 @media (prefers-color-scheme: dark) {

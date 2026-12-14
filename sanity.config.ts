@@ -7,7 +7,7 @@
 import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
-import {presentationTool} from 'sanity/presentation'
+import {defineDocuments, defineLocations, presentationTool} from 'sanity/presentation'
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import {apiVersion, dataset, projectId} from './src/sanity/env'
@@ -32,6 +32,27 @@ export default defineConfig({
         initial: 'http://localhost:3000', // Replace with your frontend URL
         previewMode: {
           enable: '/api/draft-mode/enable',
+        },
+      },
+      resolve: {
+        // Opens the department document next to its page in the preview.
+        mainDocuments: defineDocuments([
+          {
+            route: ['/departments/:slug', '/departments/:slug/:page'],
+            filter: `_type == "department" && slug.current == $slug`,
+          },
+        ]),
+        // Lists the pages a department appears on, in the document editor.
+        locations: {
+          department: defineLocations({
+            select: {name: 'name', slug: 'slug.current'},
+            resolve: (doc) => ({
+              locations: [
+                {title: doc?.name || 'Untitled', href: `/departments/${doc?.slug}`},
+                {title: 'All departments', href: '/'},
+              ],
+            }),
+          }),
         },
       },
     }),

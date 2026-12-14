@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Readdy design export, kept locally as a reference only
+/IT&DEV-design/

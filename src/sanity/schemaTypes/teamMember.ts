@@ -13,6 +13,12 @@ export const teamMember = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'role',
+      type: 'string',
+      description:
+        'Optional, for example "Advisor". Leave empty to show "Department Head" for the head and "Member" for members.',
+    }),
+    defineField({
       name: 'email',
       type: 'string',
       description: 'Shown on the public page.',
@@ -26,6 +32,6 @@ export const teamMember = defineType({
     }),
   ],
   preview: {
-    select: {title: 'fullName', subtitle: 'email', media: 'photo'},
+    select: {title: 'fullName', subtitle: 'role', media: 'photo'},
   },
 })

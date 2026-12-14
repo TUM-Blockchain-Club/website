@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Readdy design export, kept only as a reference.
+    "IT&DEV-design/**",
   ]),
 ]);
 
