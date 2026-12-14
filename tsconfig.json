@@ -30,5 +30,5 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "IT&DEV-design"]
+  "exclude": ["node_modules", "IT&DEV-design", "R&D-design"]
 }

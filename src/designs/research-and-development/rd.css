@@ -1,0 +1,254 @@
+/* Research & Development design: values for the theme tokens in theme.css, and the
+   design's own effects. Everything is scoped to .rd-site, so other pages are not affected. */
+
+.rd-site {
+  --rd-font-heading: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --rd-font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --rd-font-label: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+
+  --rd-background-50: 0.155 0.004 90;
+  --rd-background-100: 0.187 0.005 90;
+  --rd-background-200: 0.228 0.006 90;
+  --rd-background-300: 0.278 0.007 90;
+  --rd-background-400: 0.348 0.008 90;
+  --rd-background-500: 0.442 0.009 90;
+  --rd-background-600: 0.552 0.010 90;
+  --rd-background-700: 0.662 0.010 90;
+  --rd-background-800: 0.782 0.010 90;
+  --rd-background-900: 0.882 0.008 90;
+  --rd-background-950: 0.956 0.006 90;
+  --rd-foreground-50: 0.976 0.006 95;
+  --rd-foreground-100: 0.946 0.007 95;
+  --rd-foreground-200: 0.898 0.008 95;
+  --rd-foreground-300: 0.804 0.009 95;
+  --rd-foreground-400: 0.702 0.010 95;
+  --rd-foreground-500: 0.602 0.010 95;
+  --rd-foreground-600: 0.502 0.010 95;
+  --rd-foreground-700: 0.412 0.010 95;
+  --rd-foreground-800: 0.332 0.010 95;
+  --rd-foreground-900: 0.252 0.008 95;
+  --rd-foreground-950: 0.178 0.006 95;
+  --rd-primary-50: 0.972 0.032 122;
+  --rd-primary-100: 0.944 0.062 122;
+  --rd-primary-200: 0.902 0.100 122;
+  --rd-primary-300: 0.868 0.138 122;
+  --rd-primary-400: 0.852 0.168 122;
+  --rd-primary-500: 0.822 0.186 122;
+  --rd-primary-600: 0.722 0.170 122;
+  --rd-primary-700: 0.612 0.148 122;
+  --rd-primary-800: 0.502 0.120 122;
+  --rd-primary-900: 0.402 0.092 122;
+  --rd-primary-950: 0.282 0.062 122;
+  --rd-accent-50: 0.974 0.022 76;
+  --rd-accent-100: 0.944 0.050 76;
+  --rd-accent-200: 0.902 0.090 76;
+  --rd-accent-300: 0.856 0.126 76;
+  --rd-accent-400: 0.812 0.146 72;
+  --rd-accent-500: 0.772 0.156 70;
+  --rd-accent-600: 0.672 0.150 65;
+  --rd-accent-700: 0.562 0.130 60;
+  --rd-accent-800: 0.462 0.105 58;
+  --rd-accent-900: 0.372 0.080 56;
+  --rd-accent-950: 0.262 0.056 55;
+  --rd-secondary-50: 0.964 0.006 100;
+  --rd-secondary-100: 0.930 0.008 100;
+  --rd-secondary-200: 0.870 0.010 100;
+  --rd-secondary-300: 0.782 0.012 100;
+  --rd-secondary-400: 0.682 0.014 100;
+  --rd-secondary-500: 0.582 0.016 100;
+  --rd-secondary-600: 0.492 0.016 100;
+  --rd-secondary-700: 0.402 0.014 100;
+  --rd-secondary-800: 0.322 0.012 100;
+  --rd-secondary-900: 0.252 0.010 100;
+  --rd-secondary-950: 0.188 0.008 100;
+}
+
+html:has(.rd-site),
+html:has(.rd-site) body {
+  background-color: oklch(0.155 0.004 90);
+}
+
+html:has(.rd-site) {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  .rd-site {
+    font-family: var(--rd-font-body);
+    background-color: oklch(var(--rd-background-50));
+    color: oklch(var(--rd-foreground-200));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .rd-site :is(h1, h2, h3, h4) {
+    font-family: var(--rd-font-heading);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+}
+
+.rd-site ::selection {
+  background-color: oklch(var(--rd-primary-500));
+  color: oklch(var(--rd-foreground-950));
+}
+
+/* ── Lab grid backdrop ───────────────────────────────── */
+.lab-grid {
+  background-image:
+    linear-gradient(to right, oklch(var(--rd-background-300) / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(var(--rd-background-300) / 0.45) 1px, transparent 1px);
+  background-size: 76px 76px;
+}
+
+.grid-drift {
+  animation: gridDrift 34s linear infinite;
+}
+
+@keyframes gridDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 76px 76px;
+  }
+}
+
+.lab-dots {
+  background-image: radial-gradient(oklch(var(--rd-background-400) / 0.45) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ── Scanning line ───────────────────────────────────── */
+.scan-line {
+  animation: scanY 12s linear infinite;
+}
+
+@keyframes scanY {
+  0% {
+    transform: translateY(-12vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(112vh);
+    opacity: 0;
+  }
+}
+
+/* ── Tickers ─────────────────────────────────────────── */
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+
+.marquee-track-slow {
+  animation: marquee 62s linear infinite;
+}
+
+.marquee-mask:hover .marquee-track,
+.marquee-mask:hover .marquee-track-slow {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Caret / blinking cursor ─────────────────────────── */
+.caret::after {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 0.95em;
+  margin-left: 5px;
+  background-color: oklch(var(--rd-primary-500));
+  vertical-align: -0.1em;
+  animation: blink 1.15s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Soft ambient float ──────────────────────────────── */
+.float-soft {
+  animation: floatSoft 9s ease-in-out infinite;
+}
+
+@keyframes floatSoft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ── Scroll hint ─────────────────────────────────────── */
+.scroll-hint span {
+  animation: scrollHint 2.4s ease-in-out infinite;
+}
+
+@keyframes scrollHint {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+/* ── Draw-in rule ────────────────────────────────────── */
+.rule-draw {
+  transform-origin: left center;
+  animation: ruleDraw 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ruleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.rd-site) {
+    scroll-behavior: auto;
+  }
+
+  .grid-drift,
+  .scan-line,
+  .marquee-track,
+  .marquee-track-slow,
+  .float-soft,
+  .scroll-hint span,
+  .rule-draw,
+  .caret::after {
+    animation: none !important;
+  }
+}

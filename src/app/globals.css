@@ -1,7 +1,9 @@
 @import "tailwindcss";
+@import "../designs/research-and-development/theme.css";
 
-/* The Readdy export is kept only as a reference; don't generate classes from it. */
+/* The Readdy exports are kept only as a reference; don't generate classes from them. */
 @source not "../../IT&DEV-design";
+@source not "../../R&D-design";
 
 :root {
   --background: #ffffff;
