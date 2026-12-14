@@ -199,10 +199,7 @@ export function buildPages(d: Department): DesignPage[] {
     ]),
   );
 
-  const people = [
-    ...(d.team?.head?.fullName ? [{ ...d.team.head, role: d.team.head.role || "Department Head" }] : []),
-    ...(d.team?.members ?? []).filter((m) => m.fullName).map((m) => ({ ...m, role: m.role || "Member" })),
-  ].map((m) => ({ name: m.fullName, role: m.role, email: m.email, photo: imageUrl(m.photo, 480, 600) }));
+  const people = (d.members ?? []).map((m) => ({ name: m.name, role: m.role, email: m.email, photo: m.photo }));
   const count = people.length;
 
   const home: DesignPage = {

@@ -1,7 +1,7 @@
 import { stegaClean } from "next-sanity";
-import { urlFor } from "@/sanity/lib/image";
-import type { Department, TeamMember } from "@/sanity/lib/queries";
-import { cap, lines, markOf, out, splitList, type Piece } from "../text";
+import type { Member } from "@/lib/members";
+import type { Department } from "@/sanity/lib/queries";
+import { cap, lines, markOf, out, splitList } from "../text";
 
 // Turns a department document from Sanity into the sections of the Research & Development
 // design. All content comes from Sanity; the design's own labels live in COPY in RdSite.tsx.
@@ -54,7 +54,7 @@ export type RdPage = {
   tools: string[];
   whatsNext: string[];
   howToJoin: string;
-  contact?: { email: string; viaHead: boolean };
+  contact?: { email: string };
   footerText: string;
 };
 
@@ -126,37 +126,24 @@ function project(p: NonNullable<Department["projects"]>[number]): RdProject {
   };
 }
 
-function person(m: TeamMember, fallbackRole: string, key: string): RdPerson | null {
-  if (!m.fullName) return null;
-  const mark = markOf(m.fullName);
-  let name: Piece = { text: stegaClean(m.fullName).trim(), mark };
-  let role = m.role;
-  // A role written into the name, like "Ivan von Greiff (Advisor)", counts as the role
-  const inName = name.text.match(/^(.+?)\s*\(([^)]+)\)$/);
-  if (inName && !role) {
-    name = { text: inName[1], mark };
-    role = inName[2] + mark;
-  }
-  const initials = name.text.split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]);
+function person(m: Member): RdPerson {
+  const initials = m.name.split(/\s+/).filter((w) => /^\p{Lu}/u.test(w)).map((w) => w[0]);
   return {
-    key: m._key ?? key,
-    name: out(name),
-    role: role || fallbackRole,
-    plainMember: !role && fallbackRole === "Member",
+    key: m.id,
+    name: m.name,
+    role: m.role,
+    plainMember: m.role === "Member",
     initials: (initials.length > 1 ? initials[0] + initials[initials.length - 1] : initials[0] ?? "?").toUpperCase(),
-    email: m.email ? stegaClean(m.email) : undefined,
-    photo: m.photo?.asset ? urlFor(m.photo).width(600).height(600).fit("crop").url() : undefined,
+    email: m.email,
+    photo: m.photo,
   };
 }
 
 export function buildPages(d: Department): RdPage[] {
   const about = whatWeDo(d.whatWeDo);
   const whatsNext = d.whatsNext ? splitList({ text: stegaClean(d.whatsNext).trim(), mark: markOf(d.whatsNext) }).map(cap) : [];
-  const team = [
-    d.team?.head && person(d.team.head, "Department Head", "head"),
-    ...(d.team?.members ?? []).map((m, i) => person(m, "Member", `member-${i}`)),
-  ].filter((p): p is RdPerson => !!p);
-  const contactEmail = d.contactEmail || d.team?.head?.email;
+  const team = (d.members ?? []).map(person);
+  const contactEmail = d.contactEmail || d.members?.find((m) => m.isHead)?.email;
   const ticker = [...about.subDepartments.flatMap((s) => s.topics), ...whatsNext];
 
   return [
@@ -178,7 +165,7 @@ export function buildPages(d: Department): RdPage[] {
       tools: d.tools ?? [],
       whatsNext,
       howToJoin: d.howToJoin ?? "",
-      contact: contactEmail ? { email: stegaClean(contactEmail), viaHead: !d.contactEmail } : undefined,
+      contact: contactEmail ? { email: stegaClean(contactEmail) } : undefined,
       footerText: about.firstSentence,
     },
   ];

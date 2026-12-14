@@ -6,8 +6,9 @@ import { stegaClean, type PortableTextBlock } from "next-sanity";
 import { RichText } from "@/components/RichText";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
-import { DEPARTMENT_QUERY, type Department, type TeamMember } from "@/sanity/lib/queries";
+import { DEPARTMENT_QUERY, type Department } from "@/sanity/lib/queries";
 import { findDesignPage } from "@/designs";
+import { getDepartmentMembers } from "@/lib/members";
 
 export async function generateMetadata({ params }: PageProps<"/departments/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -25,14 +26,13 @@ export default async function DepartmentPage({ params }: PageProps<"/departments
   const department = data as Department | null;
 
   if (!department) notFound();
+  department.members = await getDepartmentMembers(department.membersDepartment);
 
   // Departments with their own design (see src/designs) render it; the rest use the default page below.
   const design = findDesignPage(slug, department, "");
   if (design) return design.element;
 
-  const people: TeamMember[] = [department.team?.head, ...(department.team?.members ?? [])].filter(
-    (person): person is TeamMember => !!person?.fullName,
-  );
+  const people = department.members;
 
   return (
     <main className="mx-auto w-full max-w-4xl px-4 py-12 sm:px-8 sm:py-16">
@@ -106,26 +106,20 @@ export default async function DepartmentPage({ params }: PageProps<"/departments
       {!!people.length && (
         <Section title="Team">
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {people.map((person, index) => (
-              <li key={person._key ?? "head"} className="flex items-center gap-4">
-                {person.photo?.asset ? (
-                  <img
-                    src={urlFor(person.photo).width(160).height(160).url()}
-                    alt=""
-                    className="size-14 rounded-full object-cover"
-                  />
+            {people.map((person) => (
+              <li key={person.id} className="flex items-center gap-4">
+                {person.photo ? (
+                  <img src={person.photo} alt="" className="size-14 rounded-full object-cover" />
                 ) : (
                   <div className="flex size-14 items-center justify-center rounded-full bg-zinc-200 text-lg font-semibold dark:bg-zinc-800">
-                    {stegaClean(person.fullName)?.charAt(0)}
+                    {person.name.charAt(0)}
                   </div>
                 )}
                 <div>
-                  <p className="font-medium">{person.fullName}</p>
-                  {(person.role || (index === 0 && department.team?.head)) && (
-                    <p className="text-sm text-zinc-500">{person.role || "Department Head"}</p>
-                  )}
+                  <p className="font-medium">{person.name}</p>
+                  <p className="text-sm text-zinc-500">{person.role}</p>
                   {person.email && (
-                    <a href={`mailto:${stegaClean(person.email)}`} className="text-sm text-zinc-500 underline">
+                    <a href={`mailto:${person.email}`} className="text-sm text-zinc-500 underline">
                       {person.email}
                     </a>
                   )}

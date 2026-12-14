@@ -1,7 +1,10 @@
 {
   "_type": "department",
   "name": "Sample Department",
-  "slug": {"_type": "slug", "current": "sample-department"},
+  "slug": {
+    "_type": "slug",
+    "current": "sample-department"
+  },
   "tagline": "Placeholder tagline: one line about what this department does for students.",
   "whatWeDo": "SAMPLE CONTENT. Replace this text in Sanity. Describe the department in a few sentences for someone who has never heard of the club: what the team works on, who it works with and why it matters.\n\nA second short paragraph can explain how students get involved, for example by joining a project, attending a workshop or helping run an event.",
   "projects": [
@@ -65,30 +68,16 @@
       "result": "Placeholder result, for example: a new partnership with an industry partner"
     }
   ],
-  "team": {
-    "head": {
-      "_type": "teamMember",
-      "fullName": "Sample Head",
-      "email": "sample-head@example.com"
-    },
-    "members": [
-      {
-        "_type": "teamMember",
-        "_key": "samplemember1",
-        "fullName": "Sample Member One",
-        "email": "sample-member-one@example.com"
-      },
-      {
-        "_type": "teamMember",
-        "_key": "samplemember2",
-        "fullName": "Sample Member Two",
-        "email": "sample-member-two@example.com"
-      }
-    ]
-  },
+  "membersDepartment": "Research",
   "contactEmail": "sample-department@example.com",
-  "partners": ["Sample Partner One", "Sample Partner Two"],
-  "tools": ["Sample Tool One", "Sample Tool Two"],
+  "partners": [
+    "Sample Partner One",
+    "Sample Partner Two"
+  ],
+  "tools": [
+    "Sample Tool One",
+    "Sample Tool Two"
+  ],
   "whatsNext": "Placeholder: topics or plans the department is moving toward.",
   "howToJoin": "Placeholder: who can join, what skills help and how much time members commit."
 }

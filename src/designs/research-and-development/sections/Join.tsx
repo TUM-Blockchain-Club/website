@@ -69,7 +69,7 @@ export function Join({ page, index }: { page: RdPage; index: string }) {
                   className="group mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-[4px] bg-primary-500 px-5 py-3 font-label text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground-950 transition-colors duration-300 hover:bg-primary-400"
                 >
                   <i className="ri-mail-send-line text-base" />
-                  {c.button(page.contact.viaHead)}
+                  {c.button}
                   <i className="ri-arrow-right-up-line text-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </a>
               </div>

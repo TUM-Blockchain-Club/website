@@ -1,4 +1,3 @@
-import { stegaClean } from "next-sanity";
 import { COPY, pad } from "../copy";
 import type { RdPage } from "../content";
 import { Highlight, Reveal, SectionHeading } from "./base";
@@ -21,10 +20,10 @@ export function Team({ page, index }: { page: RdPage; index: string }) {
               <article className="group relative h-full bg-background-50">
                 <div className="relative aspect-square w-full overflow-hidden bg-background-100">
                   {member.photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- Sanity CDN image, already sized by the URL
+                    // eslint-disable-next-line @next/next/no-img-element -- photo from the membership platform's storage
                     <img
                       src={member.photo}
-                      alt={c.photoAlt(stegaClean(member.name))}
+                      alt={c.photoAlt(member.name)}
                       loading="lazy"
                       className="h-full w-full object-cover object-top opacity-90 grayscale transition-all duration-700 group-hover:scale-[1.05] group-hover:opacity-100 group-hover:grayscale-0"
                     />
@@ -60,7 +59,7 @@ export function Team({ page, index }: { page: RdPage; index: string }) {
                 </div>
 
                 <div className="border-t border-background-300/70 px-2.5 py-3">
-                  <p className="truncate font-label text-[11px] text-foreground-100" title={stegaClean(member.name)}>
+                  <p className="truncate font-label text-[11px] text-foreground-100" title={member.name}>
                     {member.name}
                   </p>
                   {member.email ? (

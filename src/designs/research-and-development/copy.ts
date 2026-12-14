@@ -76,7 +76,8 @@ export const COPY = {
     kicker: "/ questions",
     cardTitle: "Have a question? Ask directly.",
     cardText: "About our research, a possible collaboration, a talk, or the department in general — write to us and you get a real answer from a person.",
-    button: (viaHead: boolean) => (viaHead ? "Contact the Head of R&D" : "Email the department"),
+    // The contact address in Sanity is the Head of R&D's; change this if it becomes a shared address
+    button: "Contact the Head of R&D",
   },
   footer: { department: "Department", collaborate: "Collaborate" },
 };

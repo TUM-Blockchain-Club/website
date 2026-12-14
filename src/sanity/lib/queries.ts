@@ -1,4 +1,5 @@
 import { defineQuery, type PortableTextBlock } from 'next-sanity'
+import type { Member } from '@/lib/members'
 
 export const DEPARTMENTS_QUERY = defineQuery(`
   *[_type == "department" && defined(slug.current)] | order(name asc) {
@@ -17,7 +18,7 @@ export const DEPARTMENT_QUERY = defineQuery(`
     coverImage,
     whatWeDo,
     projects[] { _key, title, description, result, publicLink, image },
-    team { head, members[] { _key, fullName, role, email, photo } },
+    membersDepartment,
     contactEmail,
     partners,
     hackathons,
@@ -32,8 +33,6 @@ export const DEPARTMENT_QUERY = defineQuery(`
 
 // Shapes of the query results above. Keep them in sync with the queries.
 export type SanityImage = { asset?: { _ref: string }; alt?: string }
-
-export type TeamMember = { _key?: string; fullName?: string; role?: string; email?: string; photo?: SanityImage }
 
 export type DepartmentListItem = { _id: string; name: string; tagline?: string; slug: string }
 
@@ -51,7 +50,9 @@ export type Department = {
     publicLink?: string
     image?: SanityImage
   }[]
-  team?: { head?: TeamMember; members?: TeamMember[] }
+  membersDepartment?: string
+  /** Added from Supabase by the department routes (see getDepartmentMembers), not part of the query */
+  members?: Member[]
   contactEmail?: string
   partners?: string[]
   hackathons?: PortableTextBlock[]

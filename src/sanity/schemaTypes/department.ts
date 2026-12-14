@@ -1,5 +1,6 @@
 import {type ConditionalPropertyCallback, defineArrayMember, defineField, defineType} from 'sanity'
 import {UsersIcon} from '@sanity/icons/Users'
+import {MEMBER_DEPARTMENTS} from '../../lib/members'
 
 // Which Additional Information fields each department shows in the Studio,
 // keyed by slug. A department that is not listed shows none of them. To give
@@ -80,20 +81,12 @@ export const department = defineType({
       validation: (rule) => [rule.max(3), rule.min(2).warning('Add at least two projects.')],
     }),
     defineField({
-      name: 'team',
-      type: 'object',
-      fields: [
-        defineField({
-          name: 'head',
-          title: 'Department Head',
-          type: 'teamMember',
-        }),
-        defineField({
-          name: 'members',
-          type: 'array',
-          of: [defineArrayMember({type: 'teamMember'})],
-        }),
-      ],
+      name: 'membersDepartment',
+      title: 'Team',
+      type: 'string',
+      description:
+        'The team is loaded from the membership platform: everyone in this department there, with its board member as Department Head. Edit names, photos and links in the membership platform.',
+      options: {list: [...MEMBER_DEPARTMENTS]},
     }),
     defineField({
       name: 'contactEmail',
