@@ -23,7 +23,13 @@ Run `pnpm exec node --experimental-strip-types --test scripts/recruiting-cv.test
 
 Invisible Turnstile runs on the final application step. The footer and consent link point to
 `/privacy-policy`, based on the [Drive policy](https://drive.google.com/file/d/1TcXdGF5jARyVKreqJ4ht3Q2ICGOEuyPt/view)
-with additional recruiting and Turnstile disclosures. Confirm updates with Legal & Finance.
+with additional recruiting and Turnstile disclosures. The page states legal bases, transfers outside
+the EU, rights (including the Art. 21 objection and BayLDA), the absence of automated decisions, and
+the required application fields. Keep that list in sync with the platform's `form-v2.json` (or the
+published form) when required fields change. Applications have no fixed retention period and are
+deleted on request; withdrawal does not delete. The Strapi section was removed because Strapi is
+retired. Bump `LEGAL.privacyPolicyUpdated` in `src/content/site.ts` with every text change, and confirm
+updates with Legal & Finance.
 
 ## How the dates drive the site
 

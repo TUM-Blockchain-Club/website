@@ -38,13 +38,19 @@ export const CONTACT = {
   recruiting: "recruiting@tum-blockchain.com",
 } as const;
 
+/** Legal page facts. Change the date whenever the privacy policy text changes. */
+export const LEGAL = {
+  privacyPolicyUpdated: "December 2026",
+} as const;
+
 export const LINKS = {
   partnerForm: "https://apply.tum-blockchain.com/partner",
   contactForm: "https://forms.tum-blockchain.com/contact",
   privacyPolicy: "/privacy-policy",
   turnstilePrivacy: "https://www.cloudflare.com/turnstile-privacy-policy/",
   tallyPrivacy: "https://tally.so/help/privacy-policy",
-  strapiPrivacy: "https://strapi.io/privacy",
+  /** Bavarian State Office for Data Protection Supervision, the club's supervisory authority. */
+  supervisoryAuthority: "https://www.lda.bayern.de/",
   youtubeVideos: "https://www.youtube.com/@TUMBlockchainClub/videos",
   /** Always points at the current edition (redirects to conference26 today). */
   conferenceHome: "https://conference.tum-blockchain.com",

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Container } from "@/components/container";
-import { ADDRESS, CONTACT, LEGAL_NAME, LINKS } from "@/content/site";
+import { ADDRESS, CONTACT, LEGAL, LEGAL_NAME, LINKS } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -15,6 +15,15 @@ function Section({ title, children, id }: { title: string; children: ReactNode; 
       <h2 className="font-heading text-2xl font-bold">{title}</h2>
       {children}
     </section>
+  );
+}
+
+function Subsection({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <>
+      <h3 className="font-heading text-xl font-bold">{title}</h3>
+      {children}
+    </>
   );
 }
 
@@ -37,19 +46,21 @@ export default function PrivacyPolicy() {
             <h1 className="text-4xl text-left lg:text-start lg:text-[64px] font-heading font-bold leading-tight">
               Privacy Policy
             </h1>
+            <p>Last updated: {LEGAL.privacyPolicyUpdated}</p>
             <p>
               This Privacy Policy explains how {LEGAL_NAME} collects, uses, and protects personal data submitted
-              through our website (<Link href="/">www.tum-blockchain.com</Link>) and related online forms.
+              through our website (<Link href="/">www.tum-blockchain.com</Link>) and related online forms. The
+              controller responsible for this processing is:
             </p>
             {contact}
             <p>
-              By interacting with us through our website or forms, you consent to the collection and use of
-              your personal data in accordance with this policy. If you do not agree, please refrain from
-              submitting your personal data.
+              For each kind of processing, this policy states which data we use, why, on which legal basis under
+              the General Data Protection Regulation (GDPR), who receives it and how long we keep it.
             </p>
             <p>
-              We may update this policy from time to time. Updates become effective 180 days after they are
-              published on our website. We encourage you to review this page periodically.
+              We may update this policy from time to time. We publish every change on this page and update the
+              date above. The version published when you submit your data applies to it. If a change affects how
+              we use data we already hold, we will inform you before the change applies.
             </p>
           </header>
 
@@ -74,37 +85,73 @@ export default function PrivacyPolicy() {
           </Section>
 
           <Section title="Data Sharing and Processors">
-            <p>We do not share your personal data with third parties except in the following cases.</p>
+            <p>
+              We do not share your personal data with third parties except in the following cases. Our service
+              providers process personal data only on our behalf and on our instructions, under data processing
+              agreements (Article 28 GDPR).
+            </p>
             <ul>
               <li>
-                We use <a href={LINKS.tallyPrivacy}>Tally</a> as our form provider. Personal data submitted via
-                Tally is accessible only to authorized members of the Club and used solely for the purpose indicated on the form.
+                We use <a href={LINKS.tallyPrivacy}>Tally</a> as the form provider for our contact and partnership
+                forms. Personal data submitted via Tally is accessible only to authorized members of the Club and
+                used solely for the purpose indicated on the form.
               </li>
-              <li>We use the providers described under <a href="#membership">Membership applications</a> for recruiting.</li>
+              <li>
+                For membership applications we use Vercel, Supabase, Google Workspace and Cloudflare, as described
+                under <a href="#membership">Membership applications</a>.
+              </li>
               <li>If required by law, legal process, or to protect the Club’s legitimate interests.</li>
             </ul>
           </Section>
 
+          <Section title="Transfers Outside the EU">
+            <p>
+              Some of our service providers are based in the United States (Vercel, Supabase, Google and
+              Cloudflare), so personal data may be accessed from or transferred to countries outside the European
+              Union and the European Economic Area. Where this happens, the transfer is based on an adequacy
+              decision of the European Commission (Article 45 GDPR), for the United States the EU-U.S. Data Privacy
+              Framework where the recipient is certified under it, or otherwise on the EU Standard Contractual
+              Clauses (Article 46(2)(c) GDPR). You can request a copy of these safeguards from {email}.
+            </p>
+          </Section>
+
           <Section title="Data Retention">
             <p>
-              Personal data is retained only as long as necessary to fulfill the purpose for which it was
-              collected, and no longer than 2 years. Some data may be retained for longer if legally required
-              (e.g., documentation, accountability).
+              We keep personal data for the period stated in the section for each form below. You can ask us to
+              delete your data at any time, as described under <a href="#rights">Your Rights</a>.
             </p>
             <p>Non-personal, aggregated, or anonymized data may be retained indefinitely.</p>
           </Section>
 
-          <Section title="Your Rights">
-            <p>Applicable data protection laws, especially the GDPR, may give you the following rights.</p>
+          <Section title="Your Rights" id="rights">
+            <p>Under the GDPR you have the following rights regarding your personal data.</p>
             <ul>
-              <li>Access your personal data</li>
-              <li>Request correction or deletion</li>
-              <li>Restrict or object to processing</li>
-              <li>Request data portability</li>
-              <li>Withdraw your consent at any time</li>
-              <li>Lodge a complaint with a supervisory authority</li>
+              <li>Access your personal data (Article 15 GDPR)</li>
+              <li>Request correction of inaccurate data (Article 16 GDPR)</li>
+              <li>Request deletion of your data (Article 17 GDPR)</li>
+              <li>Request restriction of processing (Article 18 GDPR)</li>
+              <li>Request data portability (Article 20 GDPR)</li>
+              <li>Withdraw any consent you have given at any time, with effect for the future (Article 7(3) GDPR)</li>
             </ul>
-            <p>To exercise your rights, contact {email}.</p>
+            <p>
+              <strong>Right to object (Article 21 GDPR):</strong> where we process your data based on our
+              legitimate interests (Article 6(1)(f) GDPR), you can object at any time on grounds relating to your
+              particular situation. We will then stop processing your data unless we can demonstrate compelling
+              legitimate grounds that override your interests, rights and freedoms, or the processing serves to
+              establish, exercise or defend legal claims.
+            </p>
+            <p>
+              To exercise your rights, contact {email}. You also have the right to lodge a complaint with a data
+              protection supervisory authority, in particular the one responsible for us, the{" "}
+              <a href={LINKS.supervisoryAuthority}>Bavarian State Office for Data Protection Supervision (BayLDA)</a>.
+            </p>
+          </Section>
+
+          <Section title="Automated Decision-Making">
+            <p>
+              We do not make decisions based solely on automated processing, including profiling, that produce
+              legal effects concerning you or similarly significantly affect you (Article 22 GDPR).
+            </p>
           </Section>
 
           <Section title="Cookies and Tracking">
@@ -121,29 +168,113 @@ export default function PrivacyPolicy() {
           <Section title="Contact">{contact}</Section>
 
           <Section title="Membership applications" id="membership">
-            <p>
-              We use your name, contact details, education, application answers, CV and consent record to review
-              your application and contact you. Authorized Club members use the recruiting platform to record
-              reviews, interview notes, decisions and the status of correspondence.
-            </p>
-            <p>
-              Vercel hosts our application form and recruiting platform. We store applications and private CVs
-              in Supabase. After submission, we process uploads in an isolated Vercel Sandbox, convert DOCX
-              files to PDF and compress PDFs. We remove the temporary upload after processing. Reviewers access
-              the resulting PDF through short-lived links.
-            </p>
-            <p>
-              We use Google Workspace to send recruiting emails and receive replies through our recruiting group.
-              The platform uses email headers to track replies and stop automated reminders.
-            </p>
-            <h3 className="font-heading text-xl font-bold">Cloudflare Turnstile</h3>
-            <p>
-              We use Cloudflare Turnstile on the final step of the membership application to prevent automated
-              submissions. The check runs in the background. Cloudflare processes technical information such as
-              your IP address and browser signals. Our server checks the verification token with Cloudflare.
-              See the <a href={LINKS.turnstilePrivacy}>Cloudflare Turnstile Privacy Addendum</a>.
-            </p>
-            <p>To limit repeated submissions, we use a salted hash of your IP address as a rate limit identifier.</p>
+            <Subsection title="What we collect">
+              <p>
+                Our application form asks for your name and email address, your LinkedIn and GitHub profiles,
+                whether you will be in Munich during the semester, your university, subject, degree and semester,
+                your answers to our questions about your motivation and experience, your interest in each of our
+                departments, the hours per week you can commit, your availability for the onboarding weekend, your
+                CV, and a record of when you confirmed that you have read this policy.
+              </p>
+              <p>
+                During the process, authorized Club members add reviews, scores, interview notes, decisions and the
+                status of our correspondence with you. Reviewers may also look at the public information on the
+                LinkedIn and GitHub profiles you link to.
+              </p>
+            </Subsection>
+
+            <Subsection title="Required and optional information">
+              <p>
+                The form marks which fields are required. You cannot submit an application without them, because
+                we decide on your admission to the Club based on this information. In the current form, these are
+                required:
+              </p>
+              <ul>
+                <li>Full name and email address</li>
+                <li>LinkedIn profile</li>
+                <li>Whether you are located in Munich for the upcoming semester, and your motivation if not</li>
+                <li>University, subject, degree and current semester</li>
+                <li>Your connection to blockchain, the projects you are most proud of, and what makes you stand out</li>
+                <li>Whether you have taken part in a hackathon before, and your experience if so</li>
+                <li>Your interest in each department and the hours per week you can commit</li>
+                <li>Your CV (PDF or DOCX)</li>
+                <li>Confirmation that you have read this privacy policy</li>
+              </ul>
+              <p>
+                Your GitHub profile, the &ldquo;Own Initiative!&rdquo; answer and your onboarding availability are
+                optional. If you provide them, we consider them in our decision.
+              </p>
+            </Subsection>
+
+            <Subsection title="How we use it">
+              <p>
+                We use this information to review your application, invite you to an interview, decide on your
+                admission to the Club and contact you about your application. Board Members review every
+                application and make the decision. The recruiting platform may highlight answers that do not match
+                our admission criteria, for example if you will not be in Munich, but it does not decide on its own.
+              </p>
+              <p>
+                We send you emails about your application, including a confirmation with a link to withdraw your
+                application, interview invitations and our decision. If you do not reply to an interview invitation
+                or acceptance, we send up to two reminders. Interview invitations contain a booking link to the
+                interviewer&apos;s scheduling tool, which processes the details you enter when booking a slot.
+              </p>
+            </Subsection>
+
+            <Subsection title="Legal bases">
+              <ul>
+                <li>
+                  Reviewing your application, interviews, our decision and the related emails are steps you request
+                  before joining the Club (Article 6(1)(b) GDPR).
+                </li>
+                <li>
+                  Spam protection, rate limiting, reminders, reply tracking and keeping a record of your consent and
+                  of our decisions are based on our legitimate interests in a secure, reliable and well-documented
+                  admission process (Article 6(1)(f) GDPR).
+                </li>
+              </ul>
+            </Subsection>
+
+            <Subsection title="Service providers and storage">
+              <p>
+                Vercel hosts our application form and recruiting platform. We store applications and private CVs
+                in Supabase, on servers in the European Union (Ireland). After submission, we process uploads in an
+                isolated Vercel Sandbox, convert DOCX files to PDF and compress PDFs. We remove the temporary upload
+                after processing. Reviewers access the resulting PDF through short-lived links.
+              </p>
+              <p>
+                We use Google Workspace to send recruiting emails and receive replies through our recruiting group.
+                The platform uses email headers to track replies and stop automated reminders.
+              </p>
+            </Subsection>
+
+            <Subsection title="Cloudflare Turnstile">
+              <p>
+                We use Cloudflare Turnstile on the final step of the membership application to prevent automated
+                submissions. The check runs in the background. Cloudflare processes technical information such as
+                your IP address and browser signals. Our server checks the verification token with Cloudflare.
+                See the <a href={LINKS.turnstilePrivacy}>Cloudflare Turnstile Privacy Addendum</a>.
+              </p>
+              <p>To limit repeated submissions, we use a salted hash of your IP address as a rate limit identifier.</p>
+            </Subsection>
+
+            <Subsection title="Retention and deletion">
+              <p>
+                We do not delete applications after a fixed period. We keep your application, CV, the reviews,
+                interview notes, decisions and related correspondence as a record of our recruiting and admission
+                decisions, including when you apply again.
+              </p>
+              <p>
+                You can ask us to delete your application data at any time by writing to {email}. We will then
+                delete it without undue delay, unless we must keep specific parts to comply with a legal obligation
+                or to establish, exercise or defend legal claims. In that case we keep only those parts and use them
+                only for that purpose.
+              </p>
+              <p>
+                Withdrawing your application with the link in your confirmation email ends the application process
+                but does not delete your data. If you also want your data deleted, please tell us.
+              </p>
+            </Subsection>
           </Section>
 
           <Section title="Contact Form Addendum">
@@ -175,33 +306,6 @@ export default function PrivacyPolicy() {
               Data is stored for up to 2 years or until a partnership is formally declined, whichever is sooner.
               Data is submitted via Tally, with access restricted to authorized members of the Club.
             </p>
-          </Section>
-
-          <Section title="Analytics and Tracking Technologies">
-            <h3 className="font-heading text-xl font-bold">Use of Strapi (Data Management System)</h3>
-            <p>
-              We use a self-hosted instance of Strapi, an open-source content management system (CMS), to manage
-              and store personal data submitted through our website and online forms.
-            </p>
-            <p>
-              Strapi is used solely for internal data processing purposes, including managing contact inquiries,
-              applications, and event-related submissions.
-            </p>
-            <p>
-              All data submitted via our website that is stored in Strapi is hosted on servers fully controlled
-              by {LEGAL_NAME} No third party (including Strapi.io or any cloud provider) has access to this data
-              unless otherwise stated in this policy.
-            </p>
-            <p>
-              Under Article 6(1)(b) GDPR, processing is necessary for handling your inquiry or pre-contractual
-              communication. Article 6(1)(f) GDPR covers our legitimate interest in maintaining and organizing
-              internal data flows securely.
-            </p>
-            <p>
-              We implement appropriate technical and organizational measures to secure data stored in our Strapi
-              system against unauthorized access, alteration, or deletion.
-            </p>
-            <p>For more information, see <a href={LINKS.strapiPrivacy}>Strapi’s privacy policy</a>.</p>
           </Section>
         </div>
       </article>
