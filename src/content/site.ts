@@ -49,6 +49,7 @@ export const LINKS = {
   privacyPolicy: "/privacy-policy",
   turnstilePrivacy: "https://www.cloudflare.com/turnstile-privacy-policy/",
   tallyPrivacy: "https://tally.so/help/privacy-policy",
+  mailgunPrivacy: "https://www.mailgun.com/legal/privacy-policy/",
   /** Bavarian State Office for Data Protection Supervision, the club's supervisory authority. */
   supervisoryAuthority: "https://www.lda.bayern.de/",
   youtubeVideos: "https://www.youtube.com/@TUMBlockchainClub/videos",

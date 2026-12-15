@@ -100,14 +100,17 @@ export default function PrivacyPolicy() {
                 For membership applications we use Vercel, Supabase, Google Workspace and Cloudflare, as described
                 under <a href="#membership">Membership applications</a>.
               </li>
+              <li>
+                For our newsletter we use Mailgun, as described under <a href="#newsletter-privacy">Newsletter</a>.
+              </li>
               <li>If required by law, legal process, or to protect the Club’s legitimate interests.</li>
             </ul>
           </Section>
 
           <Section title="Transfers Outside the EU">
             <p>
-              Some of our service providers are based in the United States (Vercel, Supabase, Google and
-              Cloudflare), so personal data may be accessed from or transferred to countries outside the European
+              Some of our service providers are based in the United States (Vercel, Supabase, Google, Cloudflare
+              and Mailgun), so personal data may be accessed from or transferred to countries outside the European
               Union and the European Economic Area. Where this happens, the transfer is based on an adequacy
               decision of the European Commission (Article 45 GDPR), for the United States the EU-U.S. Data Privacy
               Framework where the recipient is certified under it, or otherwise on the EU Standard Contractual
@@ -117,8 +120,10 @@ export default function PrivacyPolicy() {
 
           <Section title="Data Retention">
             <p>
-              We keep personal data for the period stated in the section for each form below. You can ask us to
-              delete your data at any time, as described under <a href="#rights">Your Rights</a>.
+              Unless a section below states a specific period, we do not delete personal data after a fixed
+              period. We keep it as long as it serves the purpose for which it was collected, as described in each
+              section. You can ask us to delete your data at any time, as described
+              under <a href="#rights">Your Rights</a>.
             </p>
             <p>Non-personal, aggregated, or anonymized data may be retained indefinitely.</p>
           </Section>
@@ -277,13 +282,46 @@ export default function PrivacyPolicy() {
             </Subsection>
           </Section>
 
+          <Section title="Newsletter" id="newsletter-privacy">
+            <p>
+              You can sign up for our newsletter with your email address in the website footer. We use a double
+              opt-in: we first send you a confirmation email, and we add your address to our mailing list only
+              after you click the link in it. The link expires after 48 hours. Until then we do not store your
+              signup.
+            </p>
+            <p>
+              When you confirm, we store your email address together with the time you signed up and confirmed,
+              where on our website you signed up and the version of the consent text you agreed to. We use your
+              address to send you information about our events, initiatives and activities.
+            </p>
+            <p>
+              We send the newsletter through <a href={LINKS.mailgunPrivacy}>Mailgun</a> (Mailgun Technologies,
+              Inc.), using Mailgun&apos;s EU region. Mailgun records whether each email was delivered and whether
+              it was opened and which links in it were clicked. We copy these delivery events to our member
+              platform (Supabase) to check that our newsletters arrive and to see which content is of interest.
+            </p>
+            <p>
+              The legal basis for sending the newsletter and for the delivery, open and click tracking is your
+              consent (Article 6(1)(a) GDPR and, for the tracking, Section 25(1) of the German
+              Telecommunications Digital Services Data Protection Act, TDDDG). We keep the record of your consent
+              based on our legitimate interest in being able to prove it (Article 6(1)(f) GDPR).
+            </p>
+            <p>
+              You can withdraw your consent and unsubscribe at any time with the link in every newsletter or by
+              writing to {email}. We keep your address on the list until you unsubscribe. After that we keep it
+              marked as unsubscribed, so that we do not email you again, together with the record of your
+              consent. You can ask us to delete these as well.
+            </p>
+          </Section>
+
           <Section title="Contact Form Addendum">
             <p>Our <a href={LINKS.contactForm}>contact form</a> collects your name, email address and message or inquiry content.</p>
             <p>We use this information to respond to inquiries and provide follow-up communication.</p>
             <p>The legal basis is Article 6(1)(f) GDPR – legitimate interest in handling contact requests.</p>
             <p>
-              Data is retained for up to 12 months after the last communication, unless required longer for
-              legal or accountability reasons. Data is submitted via <a href={LINKS.tallyPrivacy}>Tally</a> and stored securely.
+              We do not delete contact requests after a fixed period. We keep them as a record of our
+              correspondence. You can ask us to delete them at any time by writing to {email}. Data is submitted
+              via <a href={LINKS.tallyPrivacy}>Tally</a> and stored securely.
             </p>
           </Section>
 
