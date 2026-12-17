@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, createContext, useContext, forwardRef, useRef } from "react";
+import React, { useState, useEffect, createContext, useContext, useRef } from "react";
 import { cva, VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
@@ -47,15 +47,18 @@ export interface SlideshowRootProps extends SlideshowVariantProps, Pick<React.Co
   autoSlideInterval?: number;
 }
 
-const SlideshowRoot = forwardRef<HTMLDivElement, SlideshowRootProps>(({ children, orientation = "vertical", className, autoSlideInterval = 5000, ...divProps }, ref ) => {
+const SlideshowRoot = ({
+  children,
+  orientation = "vertical",
+  className,
+  autoSlideInterval = 5000,
+  ...divProps
+}: SlideshowRootProps) => {
   const [openIndex, setOpenIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
-  ref = useRef<HTMLDivElement>(null);
-  const compRef = ref as React.RefObject<HTMLDivElement>;
-  if (!orientation) {
-    orientation = "vertical";
-  }
+  const compRef = useRef<HTMLDivElement>(null);
+  orientation ??= "vertical";
 
   useEffect(() => {
     if (isPaused) return;
@@ -79,7 +82,7 @@ const SlideshowRoot = forwardRef<HTMLDivElement, SlideshowRootProps>(({ children
     updateDimensions();
 
     return () => window.removeEventListener("resize", updateDimensions);
-  }, [compRef, compRef.current?.offsetWidth, compRef.current?.offsetHeight]);
+  }, []);
 
   return (
     <SlideshowContext.Provider value={{ openIndex, setOpenIndex, orientation, setIsPaused, count: React.Children.count(children), width: dimensions.width, height: dimensions.height }}>
@@ -94,8 +97,7 @@ const SlideshowRoot = forwardRef<HTMLDivElement, SlideshowRootProps>(({ children
       </div>
     </SlideshowContext.Provider>
   );
-});
-SlideshowRoot.displayName = "SlideshowRoot";
+};
 
 export interface SlideshowItemProps extends Pick<React.ComponentPropsWithoutRef<'div'>, 'id' | 'style' | 'className' | 'children'> {
   index: number;
@@ -103,7 +105,7 @@ export interface SlideshowItemProps extends Pick<React.ComponentPropsWithoutRef<
   image?: string;
 }
 
-export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, image, children }) => {
+const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, image, children }) => {
   const context = useContext(SlideshowContext);
   if (!context) {
     throw new Error("SlideshowItem must be used within an SlideshowRoot");
@@ -165,7 +167,7 @@ export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, imag
 
 export type SlideshowContentProps = Pick<React.ComponentPropsWithoutRef<'div'>, 'id' | 'style' | 'className' | 'children'>
 
-export const SlideshowContent: React.FC<SlideshowContentProps> = ({ children, className, ...divProps }) => {
+const SlideshowContent: React.FC<SlideshowContentProps> = ({ children, className, ...divProps }) => {
   const context = useContext(SlideshowContext);
   const itemContext = useContext(SlideshowItemContext);
   if (!context || !itemContext) {

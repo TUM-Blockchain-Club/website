@@ -172,7 +172,8 @@ export const JoinDialog = ({
   useEffect(() => {
     if (!deadlineDate || isDeadlinePassed) return;
     
-    // Initialize time left
+    // Start the countdown after mount, so server and client render the same markup.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setTimeLeft(calculateTimeLeft(deadlineDate));
     
     // Update timer every second

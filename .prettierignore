@@ -1,0 +1,19 @@
+# Generated or vendored files
+pnpm-lock.yaml
+.next/
+out/
+build/
+storybook-static/
+next-env.d.ts
+*.tsbuildinfo
+
+# Static assets and the design source
+public/
+design/
+
+# Member pictures copied at build time
+public/members/
+
+# Prose
+docs/
+*.md
