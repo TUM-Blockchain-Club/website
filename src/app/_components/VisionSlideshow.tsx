@@ -39,7 +39,7 @@ export const VisionSlideshow = () => {
                     href={item.link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-fit min-h-11 inline-flex items-center font-bold underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="w-fit min-h-11 inline-flex items-center font-bold underline underline-offset-4 hover:decoration-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {item.link.label}
                   </a>

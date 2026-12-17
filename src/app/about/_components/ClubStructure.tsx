@@ -38,7 +38,7 @@ export const ClubStructure = ({ departments }: ClubStructureProps) => {
         <h3 className="text-accent text-center uppercase font-heading font-bold tracking-widest">
           How We Work
         </h3>
-        <h1 className="text-3xl text-center lg:text-5xl font-heading font-bold leading-tight">
+        <h1 className="text-3xl text-center lg:text-5xl font-heading font-bold leading-tight lg:leading-none">
           Club Structure
         </h1>
       </div>

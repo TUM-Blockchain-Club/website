@@ -4,8 +4,6 @@ import React, { useState, useEffect, createContext, useContext, forwardRef, useR
 import { cva, VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-import "./slideshow.css";
-
 const SlideshowContext = createContext<{
   openIndex: number;
   setOpenIndex: (index: number) => void;
@@ -153,8 +151,8 @@ export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, imag
           )}></div>
         }
         <div className={cn("text-lg font-bold font-heading uppercase tracking-widest transition-all duration-300 absolute", {
-          "accordion-title-vertical": orientation === "vertical",
-          "accordion-title-horizontal": orientation === "horizontal",
+          "left-4 top-1/2 -translate-y-1/2": orientation === "vertical",
+          "bottom-4 left-1/2 -translate-x-1/2 rotate-180 [writing-mode:vertical-rl]": orientation === "horizontal",
           "opacity-0": openIndex === index,
         })}>
           {title}

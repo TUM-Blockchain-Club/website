@@ -26,7 +26,7 @@ export const PartnerLogos = ({ partners, className }: PartnerLogosProps) => (
           target="_blank"
           rel="noopener noreferrer"
           title={partner.name}
-          className="group flex min-h-11 items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className="group flex min-h-11 items-center rounded-sm focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
           <Image
             src={partner.logo.src}
@@ -34,7 +34,7 @@ export const PartnerLogos = ({ partners, className }: PartnerLogosProps) => (
             width={partner.logo.width}
             height={partner.logo.height}
             style={{ ["--logo-h" as string]: `${logoHeight(partner)}px` } as React.CSSProperties}
-            className="h-[calc(var(--logo-h)*0.8)] w-auto object-contain opacity-60 brightness-0 invert transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:h-[var(--logo-h)]"
+            className="h-[calc(var(--logo-h)*0.8)] w-auto object-contain opacity-60 brightness-0 invert transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:h-(--logo-h)"
           />
         </a>
       </li>

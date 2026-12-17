@@ -51,7 +51,7 @@ export const Team = ({ members }: TeamProps) => {
         <h3 className="text-accent text-center uppercase font-heading font-bold tracking-widest">
           Creating Together
         </h3>
-        <h1 className="text-3xl text-center lg:text-5xl font-heading font-bold leading-tight">
+        <h1 className="text-3xl text-center lg:text-5xl font-heading font-bold leading-tight lg:leading-none">
           Meet the Team
         </h1>
       </div>

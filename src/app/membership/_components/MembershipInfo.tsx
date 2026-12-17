@@ -80,7 +80,7 @@ export function MembershipInfo() {
 
       {/* Community statistics */}
       <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">
-        <h2 className="pb-4 text-2xl lg:text-4xl font-heading font-bold mb-2 text-foreground drop-shadow">
+        <h2 className="pb-4 text-2xl lg:text-4xl font-heading font-bold mb-2 text-foreground drop-shadow-sm">
           Community Statistics
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -108,7 +108,7 @@ export function MembershipInfo() {
 
       {/* What awaits you */}
       <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">
-        <h2 className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow">
+        <h2 className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow-sm">
           What awaits you
         </h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -121,12 +121,12 @@ export function MembershipInfo() {
               transition={{ duration: 0.5, delay: i * 0.05 }}
             >
               <Card className="bg-[#1d1b36]/70 backdrop-blur-md h-[240px] flex items-center">
-                <CardContent className="p-6 items-start space-y-4">
+                <CardContent className="p-6 items-start">
                   <Icon size={32} className="text-foreground absolute top-6" />
-                  <h3 className="text-lg font-semibold text-white font-heading absolute top-1/4">
+                  <h3 className="text-lg font-semibold text-white font-heading absolute top-1/4 mt-4">
                     {label}
                   </h3>
-                  <p className="text-sm text-white leading-relaxed font-body absolute top-1/2">
+                  <p className="text-sm text-white leading-relaxed font-body absolute top-1/2 mt-4">
                     {desc.split("\n").map((line, idx, array) => (
                       <Fragment key={idx}>
                         {line.trim()}
@@ -143,7 +143,7 @@ export function MembershipInfo() {
 
       {/* Admission criteria */}
       <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">
-        <h2 className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow">
+        <h2 className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow-sm">
           Admission criteria
         </h2>
         <motion.ul

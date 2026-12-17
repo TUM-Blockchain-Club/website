@@ -1,8 +1,8 @@
+import "./globals.css";
+
 import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/header";
-
-import "./globals.css";
 import type { MenuLink } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JoinDialog } from "@/components/join-dialog";
@@ -84,7 +84,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-mode="dark" className={`${manrope.variable} ${inter.variable} antialiased bg-background overflow-x-hidden max-w-screen`}>
+    <html lang="en" data-mode="dark" className={`${manrope.variable} ${inter.variable} antialiased bg-background overflow-x-hidden`}>
       <body>
         {/* Analytics is off unless NEXT_PUBLIC_ANALYTICS_SRC points at a script. */}
         {analyticsSrc && (

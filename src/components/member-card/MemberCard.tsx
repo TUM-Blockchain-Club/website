@@ -61,9 +61,9 @@ const Ribbon = React.forwardRef<HTMLDivElement, RibbonProps>(({ text, color }, r
             <div className={`absolute -left-2 top-0 w-2 h-full bg-transparent`}>
                 {/* Triangles: the colour comes first so that cn() keeps the transparent side. */}
                 {/* Top triangle */}
-                <div className={cn(ribbonVariants({ borderColor: color }), "absolute bottom-0 left-0 h-1/2 w-[10px] border-r-[10px] border-t-[10px] border-t-transparent")}></div>
+                <div className={cn(ribbonVariants({ borderColor: color }), "absolute bottom-0 left-0 h-1/2 w-[10px] border-r-10 border-t-10 border-t-transparent")}></div>
                 {/* Bottom triangle */}
-                <div className={cn(ribbonVariants({ borderColor: color }), "absolute left-0 top-0 h-1/2 w-[10px] border-b-[10px] border-r-[10px] border-b-transparent")}></div>
+                <div className={cn(ribbonVariants({ borderColor: color }), "absolute left-0 top-0 h-1/2 w-[10px] border-b-10 border-r-10 border-b-transparent")}></div>
             </div>
         </div>
     )
@@ -81,7 +81,7 @@ export const MemberCard = React.forwardRef<HTMLDivElement, MemberCardProps>(({ m
             </div>
             
             {/* Left column for mobile (Avatar) */}
-            <div className="flex-shrink-0">
+            <div className="shrink-0">
                 <Avatar.Root className="w-20 h-20 lg:w-36 lg:h-36 rounded-full border flex items-center justify-center relative">
                     {member.profile_picture && 
                         <Avatar.Image asChild src={member.profile_picture.url} alt={member.name}>

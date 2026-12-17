@@ -2,20 +2,19 @@ import React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-
-import "./button.css";
+import styles from "./Button.module.css";
 
 const buttonVariants = cva(
-  "button font-sans flex justify-center items-center gap-2 transition-all duration-200 select-none",
+  "font-sans flex justify-center items-center gap-2 transition-all duration-200 select-none",
   {
     variants: {
       buttonType: {
-        cta: "tbc-button-cta",
-        outline: "tbc-button-outline",
-        primary: "tbc-button-primary",
-        secondary: "tbc-button-secondary",
-        link: "tbc-button-link",
-        glow: "tbc-button-glow",
+        cta: styles.cta,
+        outline: styles.outline,
+        primary: styles.primary,
+        secondary: styles.secondary,
+        link: styles.link,
+        glow: styles.glow,
       },
     },
     defaultVariants: {
@@ -48,10 +47,7 @@ export const Button = React.forwardRef<ButtonElement, ButtonProps>(
         {...buttonProps}
         disabled={disabled}
         className={buttonVariants({
-          className: cn(className, {
-            "opacity-50 cursor-not-allowed": disabled,
-            "with-icon": Boolean(Icon),
-          }),
+          className: cn(className, disabled && "opacity-50 cursor-not-allowed"),
           buttonType,
         })}
         ref={ref}

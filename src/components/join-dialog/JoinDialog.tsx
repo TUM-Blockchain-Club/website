@@ -7,9 +7,8 @@ import { Button } from '@/components/button';
 import { BRAND_NAME, LINKS } from '@/content/site';
 import Image from 'next/image';
 import type { StaticImageData } from 'next/image';
-
-// Import the CSS file
-import './JoinDialog.css';
+import { cn } from '@/lib/utils';
+import styles from './JoinDialog.module.css';
 
 // Import the images
 import metamaskImg from '@/assets/stickers/metamask.png';
@@ -230,14 +229,13 @@ export const JoinDialog = ({
     >
       <Dialog.Portal forceMount>
         <Dialog.Overlay 
-          className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-50 ${
-            animatingOut ? 'animate-fade-out' : 'animate-fade-in'
-          }`} 
+          className={cn('fixed inset-0 bg-black/50 backdrop-blur-xs z-50', animatingOut ? styles.fadeOut : styles.fadeIn)}
         />
         <Dialog.Content 
-          className={`fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-violet-2 text-foreground px-10 py-6 lg:px-20 lg:py-10 w-[90vw] max-w-2xl z-50 shadow-xl bg-background border border-border flex flex-col gap-8 ${
-            animatingOut ? 'animate-scale-out' : 'animate-scale-in'
-          } dialog-container`}
+          className={cn(
+            'fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-foreground px-10 py-6 lg:px-20 lg:py-10 w-[90vw] max-w-2xl z-50 shadow-xl bg-background border flex flex-col gap-8',
+            animatingOut ? styles.scaleOut : styles.scaleIn,
+          )}
           onPointerDownOutside={(e) => {
             if (animatingOut) {
               e.preventDefault();
@@ -260,9 +258,7 @@ export const JoinDialog = ({
           {Object.values(ornaments).map((ornament, index) => (
             <div 
               key={index} 
-              className={`absolute w-32 h-32 ornament-wrapper ${
-                animatingOut ? '' : 'animate-ornament-entry'
-              }`}
+              className={cn('absolute w-32 h-32', styles.ornament, !animatingOut && styles.ornamentEntry)}
               style={{
                 left: ornament.position.x,
                 top: ornament.position.y,
@@ -274,7 +270,7 @@ export const JoinDialog = ({
                 alt={ornament.alt} 
                 width={ornament.width} 
                 height={ornament.height}
-                className="animate-float ornament-image" 
+                className={cn(styles.float, styles.ornamentImage)}
                 style={{ 
                   transform: `rotate(${ornament.rotation}deg)`,
                   '--rotation': `${ornament.rotation}deg`,

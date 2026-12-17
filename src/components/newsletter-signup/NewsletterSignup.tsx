@@ -115,7 +115,7 @@ export function NewsletterSignup({
       >
         <input
           id={emailId}
-          className="min-w-0 flex-1 bg-transparent px-4 py-3 font-body text-sm text-white outline-none placeholder:text-white/45"
+          className="min-w-0 flex-1 bg-transparent px-4 py-3 font-body text-sm text-white outline-hidden placeholder:text-white/45"
           type="email"
           name="email"
           placeholder="you@example.com"

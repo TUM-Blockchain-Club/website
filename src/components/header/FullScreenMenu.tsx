@@ -36,7 +36,7 @@ export const FullScreenMenu = forwardRef<HTMLDivElement, MenuProps>((props, ref)
                     <Cross1Icon />
                 </button>
             </div>
-            <div className="flex flex-col gap-4 w-48 max-w-4/5 bg-accent">
+            <div className="flex flex-col gap-4 w-48 bg-accent">
                 {menuLinks.map((link) => (
                     <Button asChild key={link.name} buttonType={link.buttonType}>
                         <Link href={link.url} className={`text-sm w-full`} target={link.target} onClick={() => setIsOpen(false)}>{link.name}</Link>

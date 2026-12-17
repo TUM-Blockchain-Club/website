@@ -1,16 +1,13 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap");
 
+/* next/font is not available in Storybook: load the fonts from Google Fonts instead. */
 :root {
   --font-manrope: "Manrope", sans-serif;
   --font-inter: "Inter", sans-serif;
 }
 
 body {
-  @apply !bg-background;
+  background-color: var(--background) !important;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

@@ -5,22 +5,16 @@ import * as RadixAccordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
 import { cn } from "@/lib/utils";
 
-import "./accordion.css";
-
 type AccordionRootElement = React.ComponentRef<typeof RadixAccordion.Root>;
 export type AccordionRootProps = 
   | (RadixAccordion.AccordionSingleProps & React.RefAttributes<HTMLDivElement>)
   | (RadixAccordion.AccordionMultipleProps & React.RefAttributes<HTMLDivElement>);
 
 const AccordionRoot = React.forwardRef<AccordionRootElement, AccordionRootProps>(
-  (props, ref) => {
+  ({ className, children, ...rootProps }, ref) => {
     return (
-      <RadixAccordion.Root
-        ref={ref}
-        className={cn("accordion-root", props.className)}
-        {...props}
-      >
-        {props.children}
+      <RadixAccordion.Root ref={ref} className={cn("w-full", className)} {...rootProps}>
+        {children}
       </RadixAccordion.Root>
     );
   }
@@ -40,11 +34,11 @@ const AccordionItem = React.forwardRef<AccordionItemElement, AccordionItemProps>
     return (
         <RadixAccordion.Item
             ref={ref}
-            className={cn("accordion-item group", className)}
+            className={cn("group mt-4 overflow-hidden first:mt-0", className)}
             value={value}
             {...itemProps}
         >
-            <div className="accordion-item-inner">
+            <div className="bg-elevation-1">
                 {children}
             </div>
         </RadixAccordion.Item>
@@ -61,14 +55,17 @@ const AccordionTrigger = React.forwardRef<AccordionTriggerElement, AccordionTrig
     const { children, className, ...triggerProps } = props;
 
     return (
-      <RadixAccordion.Header className="accordion-header">
+      <RadixAccordion.Header className="flex justify-between px-6 font-heading font-bold transition-all duration-300 hover:bg-elevation-2">
         <RadixAccordion.Trigger
           ref={ref}
-          className={cn("accordion-trigger", className)}
+          className={cn("flex w-full items-center justify-between py-4 text-left font-medium text-foreground transition-all", className)}
           {...triggerProps}
         >
           {children}
-          <ChevronDownIcon className="accordion-chevron" aria-hidden />
+          <ChevronDownIcon
+            className="h-5 w-5 shrink-0 text-foreground transition-transform duration-300 group-data-[state=open]:rotate-180"
+            aria-hidden
+          />
         </RadixAccordion.Trigger>
       </RadixAccordion.Header>
     );
@@ -86,10 +83,13 @@ const AccordionContent = React.forwardRef<AccordionContentElement, AccordionCont
     return (
       <RadixAccordion.Content
         ref={ref}
-        className={cn("accordion-content", className)}
+        className={cn(
+          "overflow-hidden font-body text-foreground data-[state=closed]:animate-slideUp data-[state=open]:animate-slideDown",
+          className,
+        )}
         {...contentProps}
       >
-        <div className="accordion-content-inner">
+        <div className="px-6 py-4">
           {children}
         </div>
       </RadixAccordion.Content>

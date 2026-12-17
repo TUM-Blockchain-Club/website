@@ -42,7 +42,7 @@ export default function EventsPage() {
             href={LINKS.youtubeVideos}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 w-fit items-center font-body font-bold text-white underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-11 w-fit items-center font-body font-bold text-white underline underline-offset-4 hover:decoration-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Watch talks on YouTube
           </a>

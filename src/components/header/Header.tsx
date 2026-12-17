@@ -6,11 +6,14 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { BRAND_NAME } from "@/content/site";
-import "./Header.css";
 import { FullScreenMenu } from "./FullScreenMenu";
 import type { MenuLink } from "./types";
 
 
+
+// Dark gradient behind the header; on large screens it slides down a little on hover.
+const gradientBackdrop =
+    "before:absolute before:bottom-0 before:left-0 before:z-[-1] before:h-full before:w-full before:bg-linear-to-b/srgb before:from-[#030007] before:via-[rgba(3,0,7,0.75)] before:to-[rgba(3,0,7,0)] before:content-[''] lg:before:h-[150px] lg:before:transition-all lg:before:duration-300 lg:hover:before:bottom-[-30px]";
 
 export type HeaderElement = React.ComponentRef<"header">;
 export interface HeaderProps extends React.ComponentPropsWithoutRef<"header"> {
@@ -24,10 +27,9 @@ export const Header = forwardRef<HeaderElement, HeaderProps>((props, ref) => {
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
+        // scrollY is only negative while overscrolling (e.g. iOS rubber-banding);
+        // otherwise the header keeps its 60px top padding.
         const handleScroll = () => {
-
-            // If we're scrolling down (currentScrollY > lastScrollY) then add padding.
-            // If we're scrolling up (currentScrollY <= lastScrollY), remove padding.
             if (window.scrollY < 0) {
                 setScrolled(true);
             } else {
@@ -44,7 +46,8 @@ export const Header = forwardRef<HeaderElement, HeaderProps>((props, ref) => {
         <header 
             ref={ref} 
             className={cn(
-                "web-header z-20 fixed w-screen",
+                gradientBackdrop,
+                "z-20 fixed w-screen",
                 { 'pt-[35px]': scrolled, 'pt-[60px]': !scrolled },
                 className
             )}

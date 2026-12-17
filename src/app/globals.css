@@ -1,6 +1,86 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:is([data-mode="dark"] *));
+
+/* Keep Tailwind 3 hover behaviour: hover styles also apply on touch devices. */
+@custom-variant hover (&:hover);
+
+@theme {
+  --font-heading: var(--font-manrope), sans;
+  --font-body: var(--font-inter), sans;
+  --font-sans: var(--font-inter), sans;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-interactive: var(--interactive);
+
+  --color-elevation-1: var(--elevation-1);
+  --color-elevation-2: var(--elevation-2);
+  --color-elevation-3: var(--elevation-3);
+
+  --color-accent: var(--accent);
+
+  /*
+   * Tailwind 3 values of the palette colours the site uses. Tailwind 4's OKLCH
+   * palette is more saturated (e.g. blue-600); these keep the look unchanged.
+   */
+  --color-blue-600: #2563eb;
+  --color-emerald-300: #6ee7b7;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-green-600: #16a34a;
+  --color-orange-600: #ea580c;
+  --color-red-300: #fca5a5;
+  --color-violet-100: #ede9fe;
+  --color-yellow-600: #ca8a04;
+  --color-zinc-700: #3f3f46;
+
+  --animate-slideDown: slideDown 300ms cubic-bezier(0.87, 0, 0.13, 1);
+  --animate-slideUp: slideUp 300ms cubic-bezier(0.87, 0, 0.13, 1);
+
+  @keyframes slideDown {
+    from {
+      height: 0px;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes slideUp {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0px;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind 3 preflight gave buttons a pointer cursor; v4 uses the browser default. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 :root {
   --violet-1: #fdfcff;
@@ -158,17 +238,6 @@ html[data-mode="dark"] {
       --violet-track: oklch(45.6% 0.1958 297.5);
     }
   }
-}
-
-/* Side gallery mask - only applied on large screens */
-@screen lg {
-  #side-gallery {
-    mask: linear-gradient(280deg, #000000 20%, rgba(0, 0, 0, 0) 85%) add;
-  }
-}
-
-#bottom-gallery {
-  mask: linear-gradient(180deg, #000000 40%, rgba(0, 0, 0, 0) 91%) add;
 }
 
 @media (max-width: 639px) {

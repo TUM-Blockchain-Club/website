@@ -1,0 +1,111 @@
+/* Join dialog: overlay/dialog enter and exit animations and the floating sticker ornaments. */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Only scale: the dialog is centred with the Tailwind translate utilities (CSS `translate`). */
+@keyframes scaleIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    transform: scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+}
+
+/* --rotation keeps each sticker's tilt while it floats. */
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(var(--rotation, 0deg));
+  }
+  50% {
+    transform: translateY(calc(-1 * var(--float-amplitude, 10px))) rotate(var(--rotation, 0deg));
+  }
+  100% {
+    transform: translateY(0) rotate(var(--rotation, 0deg));
+  }
+}
+
+@keyframes ornamentEntry {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.fadeIn {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.fadeOut {
+  animation: fadeOut 0.3s ease-in forwards;
+}
+
+.scaleIn {
+  animation: scaleIn 0.3s ease-out forwards;
+}
+
+.scaleOut {
+  animation: scaleOut 0.3s ease-in forwards;
+}
+
+/* --float-offset and --float-duration are set per sticker inline. */
+.float {
+  --float-amplitude: 10px;
+  --float-offset: 0deg;
+  --float-duration: 4s;
+  animation-name: float;
+  animation-duration: var(--float-duration);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-delay: calc(var(--float-offset) * 0.01s);
+}
+
+.ornamentEntry {
+  animation: ornamentEntry 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.ornamentImage {
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+/* The stickers fade out together with the dialog. */
+.scaleOut .ornament {
+  animation: fadeOut 0.3s ease-in forwards;
+}

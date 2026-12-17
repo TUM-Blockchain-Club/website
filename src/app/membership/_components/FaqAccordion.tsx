@@ -88,7 +88,7 @@ export const FaqAccordion = ({ activeMembers }: FaqAccordionProps) => {
         <h3 className="text-accent text-center uppercase font-heading font-bold tracking-widest">
           Frequently Asked Questions
         </h3>
-        <h1 className="text-3xl text-center lg:text-5xl font-heading font-bold leading-tight">
+        <h1 className="text-3xl text-center lg:text-5xl font-heading font-bold leading-tight lg:leading-none">
           Club FAQs
         </h1>
       </div>
@@ -100,7 +100,6 @@ export const FaqAccordion = ({ activeMembers }: FaqAccordionProps) => {
         collapsible
         value={activeItem}
         onValueChange={setActiveItem}
-        className="space-y-4"
       >
         {faqs.map((faq, index) => (
           <Accordion.Item

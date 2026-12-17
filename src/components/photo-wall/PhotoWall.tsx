@@ -2,7 +2,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import type { SiteImage } from "@/content/site";
 
-import "./photo-wall.css";
+import styles from "./PhotoWall.module.css";
 
 export interface PhotoWallProps {
   rows: SiteImage[][];
@@ -14,11 +14,11 @@ export interface PhotoWallProps {
  * directions; with reduced motion they stand still and can be scrolled sideways.
  */
 export const PhotoWall = ({ rows, className }: PhotoWallProps) => (
-  <div className={cn("photo-wall flex w-full flex-col gap-3 md:gap-4", className)}>
+  <div className={cn("flex w-full flex-col gap-3 md:gap-4", className)}>
     {rows.map((row, rowIndex) => (
-      <div key={rowIndex} className="photo-wall__row overflow-hidden">
+      <div key={rowIndex} className={cn(styles.row, "overflow-hidden")}>
         <ul
-          className="photo-wall__track flex w-max gap-3 md:gap-4"
+          className={cn(styles.track, "flex w-max gap-3 md:gap-4")}
           data-direction={rowIndex % 2 === 1 ? "reverse" : undefined}
           style={{ ["--wall-duration" as string]: `${row.length * 14}s` }}
         >

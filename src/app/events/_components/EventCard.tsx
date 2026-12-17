@@ -4,7 +4,7 @@ import type { ClubEvent } from "@/content/site";
 export const EventCard = ({ event }: { event: ClubEvent }) => (
   <li className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1d1b36]/70">
     {event.image && (
-      <div className="relative aspect-[16/9] w-full">
+      <div className="relative aspect-video w-full">
         <Image
           src={event.image.src}
           alt={event.image.alt}
@@ -23,7 +23,7 @@ export const EventCard = ({ event }: { event: ClubEvent }) => (
         href={event.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-auto inline-flex min-h-11 w-fit items-center font-body text-sm font-bold text-white underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="mt-auto inline-flex min-h-11 w-fit items-center font-body text-sm font-bold text-white underline underline-offset-4 hover:decoration-2 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {event.linkLabel}
         <span className="sr-only">: {event.title}</span>
