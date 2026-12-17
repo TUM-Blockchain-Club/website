@@ -1,7 +1,7 @@
 import React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, VariantProps } from "class-variance-authority";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 
 import "./button.css";
 
@@ -48,7 +48,7 @@ export const Button = React.forwardRef<ButtonElement, ButtonProps>(
         {...buttonProps}
         disabled={disabled}
         className={buttonVariants({
-          className: classNames(className, {
+          className: cn(className, {
             "opacity-50 cursor-not-allowed": disabled,
             "with-icon": Boolean(Icon),
           }),

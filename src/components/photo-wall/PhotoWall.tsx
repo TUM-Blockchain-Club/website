@@ -1,5 +1,5 @@
 import Image from "next/image";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import type { SiteImage } from "@/content/site";
 
 import "./photo-wall.css";
@@ -14,7 +14,7 @@ export interface PhotoWallProps {
  * directions; with reduced motion they stand still and can be scrolled sideways.
  */
 export const PhotoWall = ({ rows, className }: PhotoWallProps) => (
-  <div className={classNames("photo-wall flex w-full flex-col gap-3 md:gap-4", className)}>
+  <div className={cn("photo-wall flex w-full flex-col gap-3 md:gap-4", className)}>
     {rows.map((row, rowIndex) => (
       <div key={rowIndex} className="photo-wall__row overflow-hidden">
         <ul
@@ -28,7 +28,7 @@ export const PhotoWall = ({ rows, className }: PhotoWallProps) => (
               <li
                 key={`${String(photo.src)}-${copy ? "copy" : "main"}`}
                 aria-hidden={copy || undefined}
-                className={classNames("shrink-0 overflow-hidden rounded-xl", copy && "motion-reduce:hidden")}
+                className={cn("shrink-0 overflow-hidden rounded-xl", copy && "motion-reduce:hidden")}
               >
                 <Image
                   src={photo.src}

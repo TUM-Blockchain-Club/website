@@ -7,7 +7,7 @@ import type { MenuLink } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { JoinDialog } from "@/components/join-dialog";
 import Script from "next/script";
-import { BRAND_NAME, CTA, LINKS, isRecruitingOpen, recruiting } from "@/content/site";
+import { BRAND_NAME, CTA, LINKS, SITE_DOMAIN, isRecruitingOpen, recruiting } from "@/content/site";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -88,7 +88,7 @@ export default function RootLayout({
       <body>
         {/* Analytics is off unless NEXT_PUBLIC_ANALYTICS_SRC points at a script. */}
         {analyticsSrc && (
-          <Script defer data-domain="tum-blockchain.com" src={analyticsSrc} strategy="afterInteractive" />
+          <Script defer data-domain={SITE_DOMAIN} src={analyticsSrc} strategy="afterInteractive" />
         )}
         <Header menuLinks={menuLinks} logo="/images/brand/tbc-wordmark.png"/>
         <main className="text-foreground pb-24">

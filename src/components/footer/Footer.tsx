@@ -15,8 +15,8 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import Link from "next/link";
-import classNames from "classnames";
-import { ADDRESS, BRAND_NAME, LINKS, SOCIAL_LINKS, SocialPlatform } from "@/content/site";
+import { cn } from "@/lib/utils";
+import { ADDRESS, BRAND_NAME, LINKS, NEWSLETTER_ANCHOR_ID, SOCIAL_LINKS, type SocialPlatform } from "@/content/site";
 
 const socialIcons: Record<SocialPlatform, IconDefinition> = {
   x: faXTwitter,
@@ -29,9 +29,6 @@ const socialIcons: Record<SocialPlatform, IconDefinition> = {
   medium: faMedium,
 };
 
-/** id of the footer newsletter form, e.g. for "Get notified" buttons. */
-export const NEWSLETTER_ANCHOR_ID = "newsletter";
-
 export type FooterElement = React.ComponentRef<"footer">;
 export type FooterProps = React.ComponentPropsWithoutRef<"footer">;
 
@@ -40,7 +37,7 @@ export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
   return (
     <footer
       {...footerProps}
-      className={classNames(className, "bg-accent px-4 pt-[2em]")}
+      className={cn(className, "bg-accent px-4 pt-[2em]")}
       ref={ref}
     >
       <Container className="flex min-h-[calc(480px-2em)] flex-col justify-between gap-10 py-4 lg:min-h-[calc(360px-2em)]">

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import React, { useEffect, useState, useMemo, useCallback, useRef } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Button } from '@/components/button';
+import { BRAND_NAME, LINKS } from '@/content/site';
 import Image from 'next/image';
 import type { StaticImageData } from 'next/image';
 
@@ -56,7 +57,7 @@ const calculateTimeLeft = (deadline: Date) => {
 };
 
 export const JoinDialog = ({
-  joinUrl = 'https://tum-blockchain.com/join',
+  joinUrl = LINKS.join,
   deadline,
 }: JoinDialogProps) => {
   // Using a simpler approach with only one state for dialog visibility
@@ -288,7 +289,7 @@ export const JoinDialog = ({
 
           {/* Content */}
           <Dialog.Title className="text-3xl font-heading font-bold text-center">
-            Apply for TUM Blockchain Club
+            Apply for {BRAND_NAME}
           </Dialog.Title>
           <Dialog.Description className="text-center">
             Become a part of our community and join us on our journey to explore blockchain technology.

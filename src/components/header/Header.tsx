@@ -3,8 +3,9 @@
 import React, { forwardRef, useState, useEffect } from "react";
 import { Button } from "@/components/button";
 import Link from "next/link";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
+import { BRAND_NAME } from "@/content/site";
 import "./Header.css";
 import { FullScreenMenu } from "./FullScreenMenu";
 import type { MenuLink } from "./types";
@@ -42,7 +43,7 @@ export const Header = forwardRef<HeaderElement, HeaderProps>((props, ref) => {
     return (
         <header 
             ref={ref} 
-            className={classNames(
+            className={cn(
                 "web-header z-20 fixed w-screen",
                 { 'pt-[35px]': scrolled, 'pt-[60px]': !scrolled },
                 className
@@ -52,7 +53,7 @@ export const Header = forwardRef<HeaderElement, HeaderProps>((props, ref) => {
             <div className="container mx-auto lg:-translate-x-2 max-w-6xl flex items-center justify-between px-4 lg:px-0">
                 {/* Logo */}
                 <Link href="/" className="font-bold text-xl w-36 h-12 relative">
-                    <Image src={logo ?? ""} alt="TUM Blockchain Club" fill className="object-contain"/>
+                    <Image src={logo ?? ""} alt={BRAND_NAME} fill className="object-contain"/>
                 </Link>
 
                 {/* Desktop Menu */}

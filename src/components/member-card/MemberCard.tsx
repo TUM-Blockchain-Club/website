@@ -5,7 +5,7 @@ import Link from "next/link";
 import * as Avatar from "@radix-ui/react-avatar";
 import { faGithub, faLinkedin, faXTwitter, faFacebook, faInstagram, faYoutube, faTiktok } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon, FontAwesomeIconProps } from "@fortawesome/react-fontawesome";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import { cva } from "class-variance-authority";
 
 export interface MemberCardProps {
@@ -56,13 +56,14 @@ interface RibbonProps {
 
 const Ribbon = React.forwardRef<HTMLDivElement, RibbonProps>(({ text, color }, ref) => {
     return (
-        <div className={classNames(`relative text-foreground px-2 py-0.5 text-sm text-end w-fit overflow-visible`, ribbonVariants({ backgroundColor: color, borderColor: color }))} ref={ref}>
+        <div className={cn(`relative text-foreground px-2 py-0.5 text-sm text-end w-fit overflow-visible`, ribbonVariants({ backgroundColor: color, borderColor: color }))} ref={ref}>
             <div className="relative z-10">{text}</div>
             <div className={`absolute -left-2 top-0 w-2 h-full bg-transparent`}>
+                {/* Triangles: the colour comes first so that cn() keeps the transparent side. */}
                 {/* Top triangle */}
-                <div className={classNames(`absolute bottom-0 left-0 w-[10px] h-1/2 border-r-[10px] border-t-[10px] border-t-transparent`, ribbonVariants({ borderColor: color }))}></div>
+                <div className={cn(ribbonVariants({ borderColor: color }), "absolute bottom-0 left-0 h-1/2 w-[10px] border-r-[10px] border-t-[10px] border-t-transparent")}></div>
                 {/* Bottom triangle */}
-                <div className={classNames(`absolute top-0 left-0 w-[10px] h-1/2 border-r-[10px] border-b-[10px] border-b-transparent`, ribbonVariants({ borderColor: color }))}></div>
+                <div className={cn(ribbonVariants({ borderColor: color }), "absolute left-0 top-0 h-1/2 w-[10px] border-b-[10px] border-r-[10px] border-b-transparent")}></div>
             </div>
         </div>
     )

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, createContext, useContext, forwardRef, useRef } from "react";
 import { cva, VariantProps } from "class-variance-authority";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 
 import "./slideshow.css";
 
@@ -87,7 +87,7 @@ const SlideshowRoot = forwardRef<HTMLDivElement, SlideshowRootProps>(({ children
     <SlideshowContext.Provider value={{ openIndex, setOpenIndex, orientation, setIsPaused, count: React.Children.count(children), width: dimensions.width, height: dimensions.height }}>
       <div
         ref={compRef}
-        className={slideshowVariants({ orientation , className: classNames(className, "w-full h-full text-white") })}
+        className={slideshowVariants({ orientation , className: cn(className, "w-full h-full text-white") })}
         role="tablist"
         aria-orientation={orientation}
         {...divProps}
@@ -119,7 +119,7 @@ export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, imag
   return (
     <SlideshowItemContext.Provider value={{ index }}>
       <div
-        className={classNames("overflow-hidden transition-max-height duration-300 w-full h-full relative", {
+        className={cn("overflow-hidden transition-max-height duration-300 w-full h-full relative", {
           "max-h-full": openIndex === index && orientation === "vertical",
           "max-h-16": openIndex !== index && orientation === "vertical",
           "max-w-full": openIndex === index && orientation === "horizontal",
@@ -134,7 +134,7 @@ export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, imag
       >      
           {image && (
           <div
-            className={classNames("absolute inset-0 transition-all duration-300 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2",
+            className={cn("absolute inset-0 transition-all duration-300 left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2",
                 {"grayscale brightness-75": openIndex !== index}
             )}
             style={{
@@ -147,12 +147,12 @@ export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, imag
           />
         )}
         {
-          <div className={classNames("absolute inset-0 bg-[#0A0016] duration-300", 
+          <div className={cn("absolute inset-0 bg-[#0A0016] duration-300", 
             {"opacity-75": openIndex !== index},
             {"opacity-0": openIndex === index}
           )}></div>
         }
-        <div className={classNames("text-lg font-bold font-heading uppercase tracking-widest transition-all duration-300 absolute", {
+        <div className={cn("text-lg font-bold font-heading uppercase tracking-widest transition-all duration-300 absolute", {
           "accordion-title-vertical": orientation === "vertical",
           "accordion-title-horizontal": orientation === "horizontal",
           "opacity-0": openIndex === index,
@@ -178,7 +178,7 @@ export const SlideshowContent: React.FC<SlideshowContentProps> = ({ children, cl
 
   return (
     <div
-      className={classNames("absolute w-full h-full transition-all duration-200", className, {
+      className={cn("absolute w-full h-full transition-all duration-200", className, {
         // Hidden slides must not keep focusable or clickable links.
         "opacity-0 invisible": openIndex !== index,
       })}

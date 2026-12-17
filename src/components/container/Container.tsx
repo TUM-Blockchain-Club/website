@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import { Slot } from "@radix-ui/react-slot";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 
 export interface ContainerProps {
   children?: React.ReactNode;
@@ -15,7 +15,7 @@ export const Container = forwardRef<HTMLDivElement, ContainerProps>(
     return (
       <Comp
         ref={ref}
-        className={classNames(
+        className={cn(
           "mx-auto max-w-5xl",
           "lg:overflow-visible overflow-hidden xl:px-0 px-4",
           className

@@ -1,6 +1,6 @@
 "use client";
 
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { CatmullRomCurve3, Vector3 } from "three";
@@ -158,7 +158,7 @@ export const Globe = ({ className, rotationSpeed = 0.001, flyingDotCount = 25 }:
     };
   }, [rotationSpeed, flyingDotCount]);
 
-  return <div ref={containerRef} className={classNames(className, "overflow-x-hidden", "flex items-center justify-center w-screen")} />;
+  return <div ref={containerRef} className={cn(className, "overflow-x-hidden", "flex items-center justify-center w-screen")} />;
 };
 
 function getRendererSize(): number {

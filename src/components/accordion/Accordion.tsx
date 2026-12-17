@@ -3,7 +3,7 @@
 import React from "react";
 import * as RadixAccordion from "@radix-ui/react-accordion";
 import { ChevronDownIcon } from "@radix-ui/react-icons";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 
 import "./accordion.css";
 
@@ -17,7 +17,7 @@ const AccordionRoot = React.forwardRef<AccordionRootElement, AccordionRootProps>
     return (
       <RadixAccordion.Root
         ref={ref}
-        className={classNames("accordion-root", props.className)}
+        className={cn("accordion-root", props.className)}
         {...props}
       >
         {props.children}
@@ -40,7 +40,7 @@ const AccordionItem = React.forwardRef<AccordionItemElement, AccordionItemProps>
     return (
         <RadixAccordion.Item
             ref={ref}
-            className={classNames("accordion-item group", className)}
+            className={cn("accordion-item group", className)}
             value={value}
             {...itemProps}
         >
@@ -64,7 +64,7 @@ const AccordionTrigger = React.forwardRef<AccordionTriggerElement, AccordionTrig
       <RadixAccordion.Header className="accordion-header">
         <RadixAccordion.Trigger
           ref={ref}
-          className={classNames("accordion-trigger", className)}
+          className={cn("accordion-trigger", className)}
           {...triggerProps}
         >
           {children}
@@ -86,7 +86,7 @@ const AccordionContent = React.forwardRef<AccordionContentElement, AccordionCont
     return (
       <RadixAccordion.Content
         ref={ref}
-        className={classNames("accordion-content", className)}
+        className={cn("accordion-content", className)}
         {...contentProps}
       >
         <div className="accordion-content-inner">

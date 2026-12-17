@@ -4,7 +4,7 @@ import React, { forwardRef, useState } from "react";
 import { Button } from "@/components/button";
 import Link from "next/link";
 import { Cross1Icon, HamburgerMenuIcon } from "@radix-ui/react-icons";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import type { MenuLink } from "./types";
 
 export interface MenuProps extends React.ComponentPropsWithoutRef<"div"> {
@@ -28,7 +28,7 @@ export const FullScreenMenu = forwardRef<HTMLDivElement, MenuProps>((props, ref)
     }
 
     return (
-        <div ref={ref} className={classNames("fixed inset-0 z-50 bg-accent flex justify-center items-center w-screen h-screen", className)} {...rest}>
+        <div ref={ref} className={cn("fixed inset-0 z-50 bg-accent flex justify-center items-center w-screen h-screen", className)} {...rest}>
             <div className="fixed top-0 right-0 mt-[35px] me-4 text-foreground">
                 <button onClick={() => setIsOpen(false)}
                     aria-label="Close menu"

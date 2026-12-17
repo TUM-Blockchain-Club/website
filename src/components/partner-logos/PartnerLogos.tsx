@@ -1,5 +1,5 @@
 import Image from "next/image";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import type { Partner } from "@/content/site";
 
 export interface PartnerLogosProps {
@@ -18,7 +18,7 @@ const logoHeight = (partner: Partner) => {
 
 /** Static partner logo grid: two rows of five on desktop, two columns on mobile. */
 export const PartnerLogos = ({ partners, className }: PartnerLogosProps) => (
-  <ul className={classNames("grid grid-cols-2 items-center gap-x-8 gap-y-10 sm:grid-cols-5", className)}>
+  <ul className={cn("grid grid-cols-2 items-center gap-x-8 gap-y-10 sm:grid-cols-5", className)}>
     {partners.map((partner) => (
       <li key={partner.name} className="flex h-12 items-center justify-center">
         <a

@@ -16,6 +16,8 @@ import type { StaticImageData } from "next/image";
 export const BRAND_NAME = "TUM Blockchain Club";
 /** Registered legal name. */
 export const LEGAL_NAME = `${BRAND_NAME} e.V.`;
+/** Public domain of this website, e.g. for the analytics script. */
+export const SITE_DOMAIN = "tum-blockchain.com";
 
 export const ADDRESS = {
   street: "Arcisstraße 21",
@@ -37,6 +39,8 @@ export const CONTACT = {
 } as const;
 
 export const LINKS = {
+  /** Default target of the join dialog's "Join us" button. */
+  join: `https://${SITE_DOMAIN}/join`,
   partnerForm: "https://apply.tum-blockchain.com/partner",
   contactForm: "https://forms.tum-blockchain.com/contact",
   privacyPolicy: "https://drive.google.com/file/d/1TcXdGF5jARyVKreqJ4ht3Q2ICGOEuyPt/view",
@@ -171,6 +175,9 @@ export const IMPRINT_REPRESENTATIVES = [
 /* -------------------------------------------------------------------------- */
 /* Calls to action                                                            */
 /* -------------------------------------------------------------------------- */
+
+/** id of the footer newsletter form, the target of "Get notified" buttons. */
+export const NEWSLETTER_ANCHOR_ID = "newsletter";
 
 export interface CtaLink {
   label: string;
@@ -378,6 +385,12 @@ export const UPCOMING_EVENTS: ClubEvent[] = [
     image: PHOTOS.tradingChallenge,
   },
 ];
+
+/** Ecosystem calendar on /events, embedded from Yard (curated by Pulse). */
+export const YARD_CALENDAR = {
+  scriptSrc: "https://remote.yard.global/yard.js",
+  authcode: "ljiF3y90",
+} as const;
 
 export const RECENT_EVENTS: ClubEvent[] = [
   {

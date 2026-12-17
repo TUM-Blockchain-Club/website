@@ -2,7 +2,7 @@
 
 import Link, { LinkProps } from "next/link";
 import { forwardRef } from "react";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import { FontAwesomeIcon, FontAwesomeIconProps } from "@fortawesome/react-fontawesome";
 
 export interface SocialProps extends Pick<LinkProps, "href">, Pick<FontAwesomeIconProps, "icon"> {
@@ -20,7 +20,7 @@ export const Social = forwardRef<HTMLAnchorElement, SocialProps>(
                 rel="noopener noreferrer"
                 title={title}
                 aria-label={title}
-                className={classNames(
+                className={cn(
                     "inline-flex items-center justify-center w-10 h-10 rounded-full duration-150 transition-all",
                     "bg-white text-accent hover:bg-violet-100",
                     "transition-colors duration-200",

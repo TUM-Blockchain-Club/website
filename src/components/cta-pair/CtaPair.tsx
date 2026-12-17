@@ -1,5 +1,5 @@
 import Link from "next/link";
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/button";
 import type { CtaLink } from "@/content/site";
 
@@ -33,7 +33,7 @@ const CtaButton = ({ link, buttonType }: { link: CtaLink; buttonType: "cta" | "o
  */
 export const CtaPair = ({ primary, secondary, centered = false, className }: CtaPairProps) => (
   <div
-    className={classNames(
+    className={cn(
       "flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center",
       centered ? "sm:justify-center" : "sm:justify-center lg:justify-start",
       className,

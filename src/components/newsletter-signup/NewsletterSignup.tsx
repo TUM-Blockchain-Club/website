@@ -1,6 +1,6 @@
 "use client";
 
-import classNames from "classnames";
+import { cn } from "@/lib/utils";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
 import React from "react";
 
@@ -72,7 +72,7 @@ export function NewsletterSignup({
   return (
     <form
       id={id}
-      className={classNames("flex flex-col gap-3", className)}
+      className={cn("flex flex-col gap-3", className)}
       onSubmit={handleSubmit}
     >
       <div className="flex flex-col gap-1">
@@ -108,7 +108,7 @@ export function NewsletterSignup({
         />
       </div>
       <div
-        className={classNames(
+        className={cn(
           "flex min-h-12 overflow-hidden rounded-xl border bg-white/10",
           status === "error" ? "border-red-300" : "border-white/25",
         )}

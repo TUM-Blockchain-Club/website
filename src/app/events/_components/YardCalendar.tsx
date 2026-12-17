@@ -2,9 +2,10 @@
 
 import Script from "next/script";
 import { useEffect, useRef } from "react";
+import { YARD_CALENDAR } from "@/content/site";
 
 export function YardCalendar() {
-  const authcode = "ljiF3y90";
+  const { authcode, scriptSrc } = YARD_CALENDAR;
   const yardRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export function YardCalendar() {
   return (
     <>
       <Script
-        src="https://remote.yard.global/yard.js"
+        src={scriptSrc}
         strategy="afterInteractive"
       />
       <div
