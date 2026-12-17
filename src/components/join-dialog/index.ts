@@ -1,1 +1,1 @@
-export { JoinDialog, type JoinDialogProps } from "./JoinDialog";
+export { JoinDialog, type JoinDialogProps } from './JoinDialog'

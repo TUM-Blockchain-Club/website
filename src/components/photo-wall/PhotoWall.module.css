@@ -7,7 +7,7 @@
   animation: drift var(--wall-duration, 120s) linear infinite;
 }
 
-.track[data-direction="reverse"] {
+.track[data-direction='reverse'] {
   animation-direction: reverse;
 }
 

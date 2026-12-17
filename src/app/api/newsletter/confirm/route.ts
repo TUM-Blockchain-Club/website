@@ -1,26 +1,26 @@
-export const dynamic = "force-dynamic";
-export const runtime = "nodejs";
-export const maxDuration = 10;
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
+export const maxDuration = 10
 
-import { NextResponse } from "next/server";
-import { addMailgunListMember } from "@/lib/mailgunNewsletter";
-import { parseNewsletterToken } from "@/lib/newsletterToken";
+import { NextResponse } from 'next/server'
+import { addMailgunListMember } from '@/lib/mailgunNewsletter'
+import { parseNewsletterToken } from '@/lib/newsletterToken'
 
 export const GET = async (request: Request): Promise<NextResponse> => {
-  const token = new URL(request.url).searchParams.get("token");
-  const secret = process.env.NEWSLETTER_CONFIRMATION_SECRET;
+  const token = new URL(request.url).searchParams.get('token')
+  const secret = process.env.NEWSLETTER_CONFIRMATION_SECRET
 
   if (!token || !secret) {
     return renderConfirmationPage({
-      heading: "Confirmation link is invalid",
-      message: "Please request a new newsletter confirmation email.",
+      heading: 'Confirmation link is invalid',
+      message: 'Please request a new newsletter confirmation email.',
       status: 400,
-    });
+    })
   }
 
   try {
-    const payload = parseNewsletterToken(token, secret);
-    const confirmedAt = new Date().toISOString();
+    const payload = parseNewsletterToken(token, secret)
+    const confirmedAt = new Date().toISOString()
 
     await addMailgunListMember(payload.email, {
       consentTextVersion: payload.consentTextVersion,
@@ -29,31 +29,31 @@ export const GET = async (request: Request): Promise<NextResponse> => {
       requestedAt: payload.requestedAt,
       source: payload.source,
       subscribedAt: confirmedAt,
-    });
+    })
 
     return renderConfirmationPage({
-      heading: "Subscription confirmed",
-      message: "You are now on the TUM Blockchain Club update list.",
+      heading: 'Subscription confirmed',
+      message: 'You are now on the TUM Blockchain Club update list.',
       status: 200,
-    });
+    })
   } catch (error) {
-    console.error("Newsletter confirmation failed", error);
+    console.error('Newsletter confirmation failed', error)
     return renderConfirmationPage({
-      heading: "Confirmation link expired",
-      message: "Please submit your email again to receive a fresh link.",
+      heading: 'Confirmation link expired',
+      message: 'Please submit your email again to receive a fresh link.',
       status: 400,
-    });
+    })
   }
-};
+}
 
 function renderConfirmationPage({
   heading,
   message,
   status,
 }: {
-  heading: string;
-  message: string;
-  status: number;
+  heading: string
+  message: string
+  status: number
 }): NextResponse {
   return new NextResponse(
     `<!doctype html>
@@ -100,16 +100,16 @@ function renderConfirmationPage({
 </html>`,
     {
       status,
-      headers: { "Content-Type": "text/html; charset=utf-8" },
+      headers: { 'Content-Type': 'text/html; charset=utf-8' },
     },
-  );
+  )
 }
 
 function escapeHtml(value: string): string {
   return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;')
 }

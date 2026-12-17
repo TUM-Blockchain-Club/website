@@ -1,22 +1,19 @@
-import type { Metadata } from "next";
-import { Container } from "@/components/container";
-import { BRAND_NAME, LINKS, RECENT_EVENTS, UPCOMING_EVENTS } from "@/content/site";
-import { EventGroup } from "./_components/EventGroup";
-import { YardCalendar } from "./_components/YardCalendar";
+import type { Metadata } from 'next'
+import { Container } from '@/components/container'
+import { BRAND_NAME, LINKS, RECENT_EVENTS, UPCOMING_EVENTS } from '@/content/site'
+import { EventGroup } from './_components/EventGroup'
+import { YardCalendar } from './_components/YardCalendar'
 
 export const metadata: Metadata = {
-  title: "Events",
+  title: 'Events',
   description:
-    "Discover upcoming blockchain events, hackathons, conferences, and community gatherings from across the ecosystem.",
-};
+    'Discover upcoming blockchain events, hackathons, conferences, and community gatherings from across the ecosystem.',
+}
 
 export default function EventsPage() {
   return (
     <div>
-      <Container
-        asChild
-        className="pt-[200px] relative text-foreground flex flex-col"
-      >
+      <Container asChild className="pt-[200px] relative text-foreground flex flex-col">
         <section>
           <div className="flex flex-col gap-2 lg:gap-4 mb-12">
             <h1 className="text-4xl text-left lg:text-start lg:text-[64px] font-heading font-bold leading-tight">
@@ -65,5 +62,5 @@ export default function EventsPage() {
         </section>
       </Container>
     </div>
-  );
+  )
 }

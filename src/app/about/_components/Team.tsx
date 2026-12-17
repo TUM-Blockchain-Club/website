@@ -1,56 +1,54 @@
-"use client";
+'use client'
 
-import React, { useState, useMemo } from 'react';
-import { MemberCard } from '@/components/member-card';
-import type { PublicMember } from '@/lib/memberData';
-import { DEPARTMENTS } from '@/content/site';
+import React, { useState, useMemo } from 'react'
+import { MemberCard } from '@/components/member-card'
+import type { PublicMember } from '@/lib/memberData'
+import { DEPARTMENTS } from '@/content/site'
 
 export interface TeamProps {
-  members: PublicMember[];
+  members: PublicMember[]
 }
 
 export const Team = ({ members }: TeamProps) => {
-  const [selectedDepartment, setSelectedDepartment] = useState('');
+  const [selectedDepartment, setSelectedDepartment] = useState('')
 
   // The filter chips are the current departments, not whatever names occur
   // in the member data.
-  const allDepartments: readonly string[] = DEPARTMENTS;
+  const allDepartments: readonly string[] = DEPARTMENTS
 
   const filteredMembers = useMemo(() => {
     // President, then Vice President, then the rest of the board.
     const boardRank = (member: PublicMember) =>
-      member.title === 'President' ? 0 : member.title === 'Vice President' ? 1 : member.is_board ? 2 : 3;
+      member.title === 'President' ? 0 : member.title === 'Vice President' ? 1 : member.is_board ? 2 : 3
 
     // fetchMembers already limits the list to publicly visible statuses.
-    return members.filter(member =>
-      !selectedDepartment || member.departments.some(dep => dep.name === selectedDepartment)
-    ).sort((a, b) => {
-      if (boardRank(a) !== boardRank(b)) return boardRank(a) - boardRank(b);
+    return members
+      .filter((member) => !selectedDepartment || member.departments.some((dep) => dep.name === selectedDepartment))
+      .sort((a, b) => {
+        if (boardRank(a) !== boardRank(b)) return boardRank(a) - boardRank(b)
 
-      const statusOrder: Record<string, number> = {
-        advisor: 1,
-        core: 2,
-        alumni: 4,
-      };
+        const statusOrder: Record<string, number> = {
+          advisor: 1,
+          core: 2,
+          alumni: 4,
+        }
 
-      const statusA = a.membership_status ? (statusOrder[a.membership_status] ?? 99) : 99;
-      const statusB = b.membership_status ? (statusOrder[b.membership_status] ?? 99) : 99;
+        const statusA = a.membership_status ? (statusOrder[a.membership_status] ?? 99) : 99
+        const statusB = b.membership_status ? (statusOrder[b.membership_status] ?? 99) : 99
 
-      if (statusA !== statusB) {
-          return statusA - statusB;
-      }
+        if (statusA !== statusB) {
+          return statusA - statusB
+        }
 
-      // Within a group, members with a photo come first. Ties keep the database name order.
-      return Number(!a.profile_picture) - Number(!b.profile_picture);
-    });
-  }, [selectedDepartment, members]);
+        // Within a group, members with a photo come first. Ties keep the database name order.
+        return Number(!a.profile_picture) - Number(!b.profile_picture)
+      })
+  }, [selectedDepartment, members])
 
   return (
     <div className="flex flex-col gap-6 justify-center items-center text-foreground">
       <div className="flex flex-col gap-2 w-full justify-center items-center">
-        <h3 className="text-accent text-center uppercase font-heading font-bold tracking-widest">
-          Creating Together
-        </h3>
+        <h3 className="text-accent text-center uppercase font-heading font-bold tracking-widest">Creating Together</h3>
         <h1 className="text-3xl text-center lg:text-5xl font-heading font-bold leading-tight lg:leading-none">
           Meet the Team
         </h1>
@@ -58,7 +56,6 @@ export const Team = ({ members }: TeamProps) => {
 
       {/* FILTERS */}
       <div className="flex flex-col lg:flex-row items-center justify-between gap-4">
-
         <div className="flex flex-wrap justify-center gap-2">
           <button
             onClick={() => setSelectedDepartment('')}
@@ -88,10 +85,10 @@ export const Team = ({ members }: TeamProps) => {
 
       {/* TEAM GRID */}
       <div className="flex flex-wrap justify-center gap-4 w-full">
-        {filteredMembers.map(member => (
+        {filteredMembers.map((member) => (
           <MemberCard key={member.id} member={member} />
         ))}
       </div>
     </div>
-  );
-};
+  )
+}

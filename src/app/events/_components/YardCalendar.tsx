@@ -1,27 +1,27 @@
-"use client";
+'use client'
 
-import Script from "next/script";
-import { useEffect, useRef } from "react";
-import { YARD_CALENDAR } from "@/content/site";
+import Script from 'next/script'
+import { useEffect, useRef } from 'react'
+import { YARD_CALENDAR } from '@/content/site'
 
 export function YardCalendar() {
-  const { authcode, scriptSrc } = YARD_CALENDAR;
-  const yardRef = useRef<HTMLDivElement | null>(null);
+  const { authcode, scriptSrc } = YARD_CALENDAR
+  const yardRef = useRef<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    const host = yardRef.current;
-    if (!host) return;
+    const host = yardRef.current
+    if (!host) return
 
     const applyFix = () => {
-      const shadow = host.shadowRoot;
-      if (!shadow) return false;
+      const shadow = host.shadowRoot
+      if (!shadow) return false
 
       if (shadow.querySelector('style[data-yard-text-fix="1"]')) {
-        return true;
+        return true
       }
 
-      const style = document.createElement("style");
-      style.setAttribute("data-yard-text-fix", "1");
+      const style = document.createElement('style')
+      style.setAttribute('data-yard-text-fix', '1')
       style.textContent = `
         .yard-event-title,
         .yard-event-title a,
@@ -33,27 +33,24 @@ export function YardCalendar() {
         .yard-event * {
           text-shadow: none !important;
         }
-      `;
+      `
 
-      shadow.appendChild(style);
-      return true;
-    };
+      shadow.appendChild(style)
+      return true
+    }
 
     const tryApply = () => {
       if (!applyFix()) {
-        requestAnimationFrame(tryApply);
+        requestAnimationFrame(tryApply)
       }
-    };
+    }
 
-    tryApply();
-  }, [authcode]);
+    tryApply()
+  }, [authcode])
 
   return (
     <>
-      <Script
-        src={scriptSrc}
-        strategy="afterInteractive"
-      />
+      <Script src={scriptSrc} strategy="afterInteractive" />
       <div
         ref={yardRef}
         key={authcode}
@@ -63,5 +60,5 @@ export function YardCalendar() {
         style={{ minHeight: 700 }}
       />
     </>
-  );
+  )
 }

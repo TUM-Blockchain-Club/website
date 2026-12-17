@@ -1,12 +1,12 @@
-'use client';
+'use client'
 
-import React, { useRef, useState } from 'react';
-import { Accordion } from '@/components/accordion';
-import { CONTACT, DEPARTMENTS, DepartmentName, EXTERNAL_RELATIONS, MEMBERSHIP_FEE } from '@/content/site';
+import React, { useRef, useState } from 'react'
+import { Accordion } from '@/components/accordion'
+import { CONTACT, DEPARTMENTS, DepartmentName, EXTERNAL_RELATIONS, MEMBERSHIP_FEE } from '@/content/site'
 
 interface Faq {
-  question: string;
-  answer: string;
+  question: string
+  answer: string
 }
 
 // Departments in the order of DEPARTMENTS (src/content/site.ts).
@@ -14,23 +14,23 @@ const departmentAnswers: Record<DepartmentName, string> = {
   [EXTERNAL_RELATIONS]:
     "The team is tasked with expanding and nurturing the organization's network through targeted outreach and partnership development. This includes engaging with university clubs, securing and maintaining partnerships, exploring new collaboration opportunities and fundraising for conferences. The department also runs the TBC Trading Challenge.",
   Industry:
-    "Industry is a mission-driven department that organizes web3 projects for student teams in cooperation with partners from the industry.",
-  "IT & Development":
+    'Industry is a mission-driven department that organizes web3 projects for student teams in cooperation with partners from the industry.',
+  'IT & Development':
     "IT & Development builds and runs the club's platforms and infrastructure: the website, the membership platform and access management, and this term the platform for the TBC Trading Challenge. The department also runs technical workshops on Ethereum and the EVM.",
-  "Legal & Finance":
-    "The department oversees financial management, including budgeting and accounting, and handles legal aspects such as contracts and taxation.",
+  'Legal & Finance':
+    'The department oversees financial management, including budgeting and accounting, and handles legal aspects such as contracts and taxation.',
   Marketing:
-    "The marketing team creates campaigns for events and takes care of branding and content creation, including for social media. The team is also responsible for creating merch and marketing materials.",
+    'The marketing team creates campaigns for events and takes care of branding and content creation, including for social media. The team is also responsible for creating merch and marketing materials.',
   Research:
     "Research runs part-time research collaborations with universities, research institutes and companies. Small teams of mostly master's students work on open problems in cryptography, distributed systems and, soon, quantitative finance, with the goal of publishing an academic paper.",
-  "Web3 Talents":
-    "Web3 Talents runs our free Blockchain Fundamentals program for anyone who wants to learn about blockchain, and connects participants with people from the industry.",
-};
+  'Web3 Talents':
+    'Web3 Talents runs our free Blockchain Fundamentals program for anyone who wants to learn about blockchain, and connects participants with people from the industry.',
+}
 
 const buildFaqs = (activeMembers: number | null): Faq[] => [
   {
     question: 'What departments are there?',
-    answer: DEPARTMENTS.map((name) => `${name}: ${departmentAnswers[name]}`).join("\n\n"),
+    answer: DEPARTMENTS.map((name) => `${name}: ${departmentAnswers[name]}`).join('\n\n'),
   },
   {
     question: 'How many members do you have?',
@@ -44,26 +44,29 @@ const buildFaqs = (activeMembers: number | null): Faq[] => [
   },
   {
     question: 'What kind of study do I have to do to join the club?',
-    answer: 'Any kind of study is right to join our club. The only thing that matters is your motivation and eagerness to learn more about blockchain technologies.'
+    answer:
+      'Any kind of study is right to join our club. The only thing that matters is your motivation and eagerness to learn more about blockchain technologies.',
   },
   {
     question: 'How much time do I have to spend for the Club?',
-    answer: 'There\'s no formal time requirement for the club. However, to get the most out of the experience, consider being actively involved in key events, discussions, and projects. It\'s also important to know that we are a team of highly motivated individuals passionate about becoming the leading student Blockchain club worldwide! While we don\'t have rigid working hours, our members consistently put in around 10 hours a week – and often much more – because the impact of our work drives them.  Of course, we understand that your schedule can fluctuate, and we\'ll always be flexible, especially during exam periods.'
+    answer:
+      "There's no formal time requirement for the club. However, to get the most out of the experience, consider being actively involved in key events, discussions, and projects. It's also important to know that we are a team of highly motivated individuals passionate about becoming the leading student Blockchain club worldwide! While we don't have rigid working hours, our members consistently put in around 10 hours a week – and often much more – because the impact of our work drives them.  Of course, we understand that your schedule can fluctuate, and we'll always be flexible, especially during exam periods.",
   },
   {
     question: 'What does the application process look like?',
-    answer: 'The current process of recruiting is simple, with two steps. The first step of the recruiting is the written application phase, where each candidate has to fill out a set of questions in the application form. After an initial screening of written applications, the selected candidates move on for a face-to-face interview with TUM Blockchain Club members. After the final round of interviews, the candidates who make the cut are invited to join our community.'
+    answer:
+      'The current process of recruiting is simple, with two steps. The first step of the recruiting is the written application phase, where each candidate has to fill out a set of questions in the application form. After an initial screening of written applications, the selected candidates move on for a face-to-face interview with TUM Blockchain Club members. After the final round of interviews, the candidates who make the cut are invited to join our community.',
   },
   {
-    question: 'I can\'t be there for the kickoff event, should I still apply?',
-    answer: 'At the onboarding event, you will get to know all active members and new joiners and be onboarded to all IT tools. You will also learn everything you need to know about your membership and get to know the department you will be working in. That\'s why it\'s super important that you are there in person for the entire period! If you can\'t be there and have a really good reason for this, please let us know when you submit your application.'
+    question: "I can't be there for the kickoff event, should I still apply?",
+    answer:
+      "At the onboarding event, you will get to know all active members and new joiners and be onboarded to all IT tools. You will also learn everything you need to know about your membership and get to know the department you will be working in. That's why it's super important that you are there in person for the entire period! If you can't be there and have a really good reason for this, please let us know when you submit your application.",
   },
   {
     question: 'How can I reach out to the TBC?',
-    answer: `Email us at ${CONTACT.general} and we will get back to you promptly.`
-  }
-
-];
+    answer: `Email us at ${CONTACT.general} and we will get back to you promptly.`,
+  },
+]
 
 /**
  * FAQ accordion component.
@@ -73,13 +76,13 @@ const buildFaqs = (activeMembers: number | null): Faq[] => [
  */
 export interface FaqAccordionProps {
   /** Board plus members, from the member data. null when unavailable. */
-  activeMembers: number | null;
+  activeMembers: number | null
 }
 
 export const FaqAccordion = ({ activeMembers }: FaqAccordionProps) => {
-  const faqs = buildFaqs(activeMembers);
-  const [activeItem, setActiveItem] = useState<string | undefined>();
-  const accordionRef = useRef<HTMLDivElement>(null);
+  const faqs = buildFaqs(activeMembers)
+  const [activeItem, setActiveItem] = useState<string | undefined>()
+  const accordionRef = useRef<HTMLDivElement>(null)
 
   return (
     <div className="px-4 md:px-8 lg:px-16 text-white">
@@ -94,23 +97,16 @@ export const FaqAccordion = ({ activeMembers }: FaqAccordionProps) => {
       </div>
 
       {/* Accordion */}
-      <Accordion.Root
-        ref={accordionRef}
-        type="single"
-        collapsible
-        value={activeItem}
-        onValueChange={setActiveItem}
-      >
+      <Accordion.Root ref={accordionRef} type="single" collapsible value={activeItem} onValueChange={setActiveItem}>
         {faqs.map((faq, index) => (
-          <Accordion.Item
-            key={index}
-            value={`item-${index}`}
-          >
+          <Accordion.Item key={index} value={`item-${index}`}>
             <Accordion.Trigger>{faq.question}</Accordion.Trigger>
-            <Accordion.Content><p className='whitespace-pre-line'>{faq.answer}</p></Accordion.Content>
+            <Accordion.Content>
+              <p className="whitespace-pre-line">{faq.answer}</p>
+            </Accordion.Content>
           </Accordion.Item>
         ))}
       </Accordion.Root>
     </div>
-  );
-};
+  )
+}

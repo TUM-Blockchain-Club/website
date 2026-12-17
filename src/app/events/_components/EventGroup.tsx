@@ -1,5 +1,5 @@
-import type { ClubEvent } from "@/content/site";
-import { EventCard } from "./EventCard";
+import type { ClubEvent } from '@/content/site'
+import { EventCard } from './EventCard'
 
 export const EventGroup = ({ title, events }: { title: string; events: ClubEvent[] }) => (
   <div className="flex flex-col gap-4">
@@ -10,4 +10,4 @@ export const EventGroup = ({ title, events }: { title: string; events: ClubEvent
       ))}
     </ul>
   </div>
-);
+)

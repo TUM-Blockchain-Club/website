@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import { Container } from "@/components/container";
-import Image from "next/image";
-import { fetchMembers, fetchDepartments } from "@/lib/memberData";
-import { ClubStructure } from "./_components/ClubStructure";
-import { Team } from "./_components/Team";
-import { PHOTOS } from "@/content/site";
+import type { Metadata } from 'next'
+import { Container } from '@/components/container'
+import Image from 'next/image'
+import { fetchMembers, fetchDepartments } from '@/lib/memberData'
+import { ClubStructure } from './_components/ClubStructure'
+import { Team } from './_components/Team'
+import { PHOTOS } from '@/content/site'
 
 export const metadata: Metadata = {
-  title: "About",
+  title: 'About',
   description:
-    "Advancing the student blockchain ecosystem and creating a community of academics, students and professionals supporting each other on their missions to use blockchain for good.",
-};
+    'Advancing the student blockchain ecosystem and creating a community of academics, students and professionals supporting each other on their missions to use blockchain for good.',
+}
 
 export default async function AboutPage() {
-  const departments = await fetchDepartments();
-  const members = await fetchMembers(departments);
+  const departments = await fetchDepartments()
+  const members = await fetchMembers(departments)
 
   return (
     <div>
@@ -55,6 +55,5 @@ export default async function AboutPage() {
         </section>
       </Container>
     </div>
-  );
+  )
 }
-

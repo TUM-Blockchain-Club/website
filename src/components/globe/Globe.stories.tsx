@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { Globe } from './Globe';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite'
+import { Globe } from './Globe'
 
 const meta = {
   title: 'Globe',
@@ -12,14 +12,14 @@ const meta = {
     flyingDotCount: { control: { type: 'number' }, defaultValue: 25 },
   },
   tags: ['autodocs'],
-} satisfies Meta;
+} satisfies Meta
 
-export default meta;
-type Story = StoryObj;
+export default meta
+type Story = StoryObj
 
 export const Default: Story = {
   args: {
     rotationSpeed: 0.001,
     flyingDotCount: 25,
   },
-};
+}

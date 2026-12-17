@@ -1,1 +1,1 @@
-export { PhotoWall, type PhotoWallProps } from "./PhotoWall";
+export { PhotoWall, type PhotoWallProps } from './PhotoWall'

@@ -1,1 +1,1 @@
-export { Slideshow, type SlideshowContentProps, type SlideshowItemProps, type SlideshowRootProps } from "./Slideshow";
+export { Slideshow, type SlideshowContentProps, type SlideshowItemProps, type SlideshowRootProps } from './Slideshow'

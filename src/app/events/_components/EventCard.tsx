@@ -1,5 +1,5 @@
-import Image from "next/image";
-import type { ClubEvent } from "@/content/site";
+import Image from 'next/image'
+import type { ClubEvent } from '@/content/site'
 
 export const EventCard = ({ event }: { event: ClubEvent }) => (
   <li className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1d1b36]/70">
@@ -30,4 +30,4 @@ export const EventCard = ({ event }: { event: ClubEvent }) => (
       </a>
     </div>
   </li>
-);
+)

@@ -1,21 +1,21 @@
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/button";
-import type { CtaLink } from "@/content/site";
+import Link from 'next/link'
+import { cn } from '@/lib/utils'
+import { Button } from '@/components/button'
+import type { CtaLink } from '@/content/site'
 
 export interface CtaPairProps {
-  primary: CtaLink;
-  secondary?: CtaLink;
+  primary: CtaLink
+  secondary?: CtaLink
   /** Center on all screens instead of left-aligning from `lg` up. */
-  centered?: boolean;
-  className?: string;
+  centered?: boolean
+  className?: string
 }
 
-const isExternal = (href: string) => /^https?:\/\//.test(href);
+const isExternal = (href: string) => /^https?:\/\//.test(href)
 
 // Button's Slot merges its classes into the direct child, so the anchor has
 // to be that child.
-const CtaButton = ({ link, buttonType }: { link: CtaLink; buttonType: "cta" | "outline" }) => (
+const CtaButton = ({ link, buttonType }: { link: CtaLink; buttonType: 'cta' | 'outline' }) => (
   <Button asChild buttonType={buttonType} className="min-h-11 text-center">
     {isExternal(link.href) ? (
       <a href={link.href} target="_blank" rel="noopener noreferrer">
@@ -25,7 +25,7 @@ const CtaButton = ({ link, buttonType }: { link: CtaLink; buttonType: "cta" | "o
       <Link href={link.href}>{link.label}</Link>
     )}
   </Button>
-);
+)
 
 /**
  * One solid primary and one outlined secondary call to action, the same
@@ -34,12 +34,12 @@ const CtaButton = ({ link, buttonType }: { link: CtaLink; buttonType: "cta" | "o
 export const CtaPair = ({ primary, secondary, centered = false, className }: CtaPairProps) => (
   <div
     className={cn(
-      "flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center",
-      centered ? "sm:justify-center" : "sm:justify-center lg:justify-start",
+      'flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center',
+      centered ? 'sm:justify-center' : 'sm:justify-center lg:justify-start',
       className,
     )}
   >
     <CtaButton link={primary} buttonType="cta" />
     {secondary && <CtaButton link={secondary} buttonType="outline" />}
   </div>
-);
+)

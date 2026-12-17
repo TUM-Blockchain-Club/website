@@ -1,23 +1,23 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/button";
-import { isRecruitingOpen, NEWSLETTER_ANCHOR_ID, recruiting } from "@/content/site";
+import Link from 'next/link'
+import { cn } from '@/lib/utils'
+import { Button } from '@/components/button'
+import { isRecruitingOpen, NEWSLETTER_ANCHOR_ID, recruiting } from '@/content/site'
 
-const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1)
 
 /** Scrolls to the footer newsletter form and puts the cursor in its email field. */
 const focusNewsletter = () => {
-  const form = document.getElementById(NEWSLETTER_ANCHOR_ID);
-  if (!form) return;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  form.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-  form.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true });
-};
+  const form = document.getElementById(NEWSLETTER_ANCHOR_ID)
+  if (!form) return
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  form.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })
+  form.querySelector<HTMLInputElement>('input[type="email"]')?.focus({ preventScroll: true })
+}
 
 export interface ApplicationStatusProps {
-  className?: string;
+  className?: string
 }
 
 /**
@@ -27,33 +27,33 @@ export interface ApplicationStatusProps {
 export const ApplicationStatus = ({ className }: ApplicationStatusProps) => {
   if (isRecruitingOpen() && recruiting.applyUrl) {
     return (
-      <div className={cn("flex flex-col items-center gap-3", className)}>
+      <div className={cn('flex flex-col items-center gap-3', className)}>
         <Button asChild buttonType="cta" className="min-h-11 px-8 text-xl">
           <a href={recruiting.applyUrl} target="_blank" rel="noopener noreferrer">
             Apply now
           </a>
         </Button>
       </div>
-    );
+    )
   }
 
   return (
-    <div className={cn("flex flex-col items-center gap-4", className)}>
+    <div className={cn('flex flex-col items-center gap-4', className)}>
       <p className="max-w-xl text-center font-body text-white/90">
-        Applications for the {recruiting.currentIntake} are closed. The next intake is the{" "}
+        Applications for the {recruiting.currentIntake} are closed. The next intake is the{' '}
         {lowerFirst(recruiting.nextIntake)}; applications usually open in {recruiting.usuallyOpens}.
       </p>
       <Button asChild buttonType="cta" className="min-h-11 px-8">
         <Link
           href={`#${NEWSLETTER_ANCHOR_ID}`}
           onClick={(event) => {
-            event.preventDefault();
-            focusNewsletter();
+            event.preventDefault()
+            focusNewsletter()
           }}
         >
           Get notified
         </Link>
       </Button>
     </div>
-  );
-};
+  )
+}

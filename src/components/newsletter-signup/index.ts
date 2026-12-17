@@ -1,1 +1,1 @@
-export { NewsletterSignup, type NewsletterSignupProps } from "./NewsletterSignup";
+export { NewsletterSignup, type NewsletterSignupProps } from './NewsletterSignup'

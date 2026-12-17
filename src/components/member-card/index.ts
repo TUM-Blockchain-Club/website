@@ -1,1 +1,1 @@
-export { MemberCard, type MemberCardProps } from "./MemberCard";
+export { MemberCard, type MemberCardProps } from './MemberCard'

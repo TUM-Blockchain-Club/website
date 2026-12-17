@@ -1,56 +1,69 @@
-"use client";
-import { motion } from "framer-motion";
-import { COMMUNITY_STATS } from "@/content/site";
-import { ApplicationStatus } from "./ApplicationStatus";
-import { CalendarHeart, Users, Trophy, Lightbulb, Code, BookText } from "lucide-react";
-import { Fragment, HTMLAttributes, ReactNode } from "react";
-
+'use client'
+import { motion } from 'framer-motion'
+import { COMMUNITY_STATS } from '@/content/site'
+import { ApplicationStatus } from './ApplicationStatus'
+import { CalendarHeart, Users, Trophy, Lightbulb, Code, BookText } from 'lucide-react'
+import { Fragment, HTMLAttributes, ReactNode } from 'react'
 
 type CardProps = HTMLAttributes<HTMLDivElement> & {
-  className?: string;
-  children: ReactNode;
-};
+  className?: string
+  children: ReactNode
+}
 
-const Card = ({ className = "", children, ...props }: CardProps) => (
-  <div
-    className={`rounded-2xl overflow-hidden border border-white/10 bg-white/5 ${className}`}
-    {...props}
-  >
+const Card = ({ className = '', children, ...props }: CardProps) => (
+  <div className={`rounded-2xl overflow-hidden border border-white/10 bg-white/5 ${className}`} {...props}>
     {children}
   </div>
-);
+)
 
 type CardContentProps = HTMLAttributes<HTMLDivElement> & {
-  className?: string;
-  children: ReactNode;
-};
+  className?: string
+  children: ReactNode
+}
 
-const CardContent = ({ className = "", children, ...props }: CardContentProps) => (
-
+const CardContent = ({ className = '', children, ...props }: CardContentProps) => (
   <div className={`p-6 ${className}`} {...props}>
     {children}
   </div>
-);
+)
 
-
-
-const stats = COMMUNITY_STATS;
+const stats = COMMUNITY_STATS
 
 const awaits = [
-  { icon: Trophy, label: "Hackathons", desc: "Winning teams, intense sprints, \n international hackathon trips and our \n own TUM Blockchain Hackathon" },
-  { icon: Users, label: "Events & Conferences", desc: "TUM Blockchain Conference \n with 1,000+ attendees and \n 150+ speakers" },
-  { icon: Lightbulb, label: "Industry Projects", desc: "Real-world blockchain projects \n with partners like Bitvavo, \n Boerse Stuttgart Digital & StableLab" },
-  { icon: BookText, label: "Research Group", desc: "Explore tech shaping the \n next decade of blockchain" },
-  { icon: CalendarHeart, label: "Internal Lectures & Workshops", desc: "Internal lectures, deep dives \n and hands-on workshops" },
-  { icon: Code, label: "Web3 Dev Projects", desc: "Trading Challenge platform, member NFT, \n DAO delegations and more" },
-];
+  {
+    icon: Trophy,
+    label: 'Hackathons',
+    desc: 'Winning teams, intense sprints, \n international hackathon trips and our \n own TUM Blockchain Hackathon',
+  },
+  {
+    icon: Users,
+    label: 'Events & Conferences',
+    desc: 'TUM Blockchain Conference \n with 1,000+ attendees and \n 150+ speakers',
+  },
+  {
+    icon: Lightbulb,
+    label: 'Industry Projects',
+    desc: 'Real-world blockchain projects \n with partners like Bitvavo, \n Boerse Stuttgart Digital & StableLab',
+  },
+  { icon: BookText, label: 'Research Group', desc: 'Explore tech shaping the \n next decade of blockchain' },
+  {
+    icon: CalendarHeart,
+    label: 'Internal Lectures & Workshops',
+    desc: 'Internal lectures, deep dives \n and hands-on workshops',
+  },
+  {
+    icon: Code,
+    label: 'Web3 Dev Projects',
+    desc: 'Trading Challenge platform, member NFT, \n DAO delegations and more',
+  },
+]
 
 const criteria = [
-  "You are enrolled at a university or in an apprenticeship",
-  "You burn for blockchain ⚡️",
-  "You commit to being an active community member",
-  "You join one of our departments for ≥ 2 semesters",
-];
+  'You are enrolled at a university or in an apprenticeship',
+  'You burn for blockchain ⚡️',
+  'You commit to being an active community member',
+  'You join one of our departments for ≥ 2 semesters',
+]
 
 export function MembershipInfo() {
   return (
@@ -62,7 +75,7 @@ export function MembershipInfo() {
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
+          transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
           className="text-accent text-center uppercase font-heading font-bold tracking-widest pb-4"
         >
           Shape the future of Web3
@@ -71,7 +84,7 @@ export function MembershipInfo() {
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.8, ease: 'easeOut' }}
           className="text-3xl lg:text-5xl font-heading font-bold bg-clip-text text-foreground"
         >
           Participate Directly
@@ -94,9 +107,7 @@ export function MembershipInfo() {
             >
               <Card className="bg-[#1d1b36]/70 shadow-lg h-[160px] flex items-center justify-center text-center">
                 <CardContent className="p-6 items-center space-y-2 flex flex-col justify-center">
-                  <p className="text-4xl font-bold text-foreground font-heading">
-                    {value}
-                  </p>
+                  <p className="text-4xl font-bold text-foreground font-heading">{value}</p>
                   <p className="text-sm text-white font-body">{label}</p>
                 </CardContent>
               </Card>
@@ -104,7 +115,6 @@ export function MembershipInfo() {
           ))}
         </div>
       </section>
-
 
       {/* What awaits you */}
       <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">
@@ -123,11 +133,9 @@ export function MembershipInfo() {
               <Card className="bg-[#1d1b36]/70 backdrop-blur-md h-[240px] flex items-center">
                 <CardContent className="p-6 items-start">
                   <Icon size={32} className="text-foreground absolute top-6" />
-                  <h3 className="text-lg font-semibold text-white font-heading absolute top-1/4 mt-4">
-                    {label}
-                  </h3>
+                  <h3 className="text-lg font-semibold text-white font-heading absolute top-1/4 mt-4">{label}</h3>
                   <p className="text-sm text-white leading-relaxed font-body absolute top-1/2 mt-4">
-                    {desc.split("\n").map((line, idx, array) => (
+                    {desc.split('\n').map((line, idx, array) => (
                       <Fragment key={idx}>
                         {line.trim()}
                         {idx < array.length - 1 && <br />}
@@ -173,19 +181,18 @@ export function MembershipInfo() {
       {/* CTAs */}
       <section className="relative z-10 flex flex-col items-center justify-center pb-24 px-4 text-center space-y-8">
         <p className="max-w-xl text-lg md:text-xl text-white font-body">
-          Does this excite you? Are you ready to commit to an ambitious
-          blockchain community?
+          Does this excite you? Are you ready to commit to an ambitious blockchain community?
         </p>
         <motion.div
           initial={{ scale: 0.9, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
           className="flex flex-col items-center gap-3"
         >
           <ApplicationStatus />
         </motion.div>
       </section>
     </div>
-  );
+  )
 }

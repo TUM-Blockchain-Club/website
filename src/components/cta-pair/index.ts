@@ -1,1 +1,1 @@
-export { CtaPair, type CtaPairProps } from "./CtaPair";
+export { CtaPair, type CtaPairProps } from './CtaPair'

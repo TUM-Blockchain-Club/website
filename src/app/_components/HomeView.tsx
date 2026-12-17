@@ -1,25 +1,17 @@
-"use client";
+'use client'
 
-import { Container } from "@/components/container";
-import { CtaPair } from "@/components/cta-pair";
-import { Globe } from "@/components/globe";
-import { PartnerLogos } from "@/components/partner-logos";
-import { PhotoWall } from "@/components/photo-wall";
-import {
-  BRAND_NAME,
-  CTA,
-  DEPARTMENTS,
-  FEATURED_PARTNERS,
-  PHOTOS,
-  PHOTO_WALL,
-  TUM_RANKING,
-} from "@/content/site";
-import { VisionSlideshow } from "./VisionSlideshow";
-import Image from "next/image";
+import { Container } from '@/components/container'
+import { CtaPair } from '@/components/cta-pair'
+import { Globe } from '@/components/globe'
+import { PartnerLogos } from '@/components/partner-logos'
+import { PhotoWall } from '@/components/photo-wall'
+import { BRAND_NAME, CTA, DEPARTMENTS, FEATURED_PARTNERS, PHOTOS, PHOTO_WALL, TUM_RANKING } from '@/content/site'
+import { VisionSlideshow } from './VisionSlideshow'
+import Image from 'next/image'
 
 export interface HomeViewProps {
   /** Board plus members, from the member data. null when unavailable. */
-  activeMembers: number | null;
+  activeMembers: number | null
 }
 
 export function HomeView({ activeMembers }: HomeViewProps) {
@@ -30,11 +22,14 @@ export function HomeView({ activeMembers }: HomeViewProps) {
         <section>
           <div className="flex flex-col gap-2 lg:gap-4">
             <h1 className="text-4xl text-center lg:text-start lg:text-[64px] font-heading font-bold leading-tight">
-              Empowering<br />People&apos;s Technology
+              Empowering
+              <br />
+              People&apos;s Technology
             </h1>
             <p className="font-body text-center lg:text-start text-md lg:text-xl">
               {BRAND_NAME} is fostering innovation through education,
-              <br className="hidden lg:block" />collaboration, and the transformative power of blockchain.
+              <br className="hidden lg:block" />
+              collaboration, and the transformative power of blockchain.
             </p>
             <CtaPair primary={CTA.join} secondary={CTA.becomePartner} className="mt-10 lg:mt-3" />
           </div>
@@ -70,10 +65,11 @@ export function HomeView({ activeMembers }: HomeViewProps) {
               />
             </div>
             <p className="font-body text-center lg:text-start text-md lg:text-lg">
-              {BRAND_NAME} is a legally registered non-profit organization under German law and an officially accredited student club at the
-              Technical University of Munich. Our mission extends beyond academics: we are committed to shaping the future of blockchain
-              technology through impactful education, events, and collaborations. With a strong foundation and serious intent, we aim to leave a
-              lasting mark on the global blockchain ecosystem.
+              {BRAND_NAME} is a legally registered non-profit organization under German law and an officially accredited
+              student club at the Technical University of Munich. Our mission extends beyond academics: we are committed
+              to shaping the future of blockchain technology through impactful education, events, and collaborations.
+              With a strong foundation and serious intent, we aim to leave a lasting mark on the global blockchain
+              ecosystem.
             </p>
           </div>
           <div className="w-full hidden lg:block mt-20">
@@ -120,8 +116,8 @@ export function HomeView({ activeMembers }: HomeViewProps) {
             </h1>
           </div>
           <p className="font-body text-center lg:text-start text-md lg:text-lg">
-            With {activeMembers ?? "our"} active members across {DEPARTMENTS.length} departments, we are the
-            biggest student-run blockchain club in Germany.
+            With {activeMembers ?? 'our'} active members across {DEPARTMENTS.length} departments, we are the biggest
+            student-run blockchain club in Germany.
           </p>
           <CtaPair primary={CTA.meetTheTeam} secondary={CTA.howToJoin} className="mt-4 lg:mt-3" />
         </Container>
@@ -136,18 +132,19 @@ export function HomeView({ activeMembers }: HomeViewProps) {
               </h3>
               <h1 className="text-3xl text-center lg:text-start lg:text-[48px] font-heading font-bold leading-tight">
                 From the best,
-                <br />For the best
+                <br />
+                For the best
               </h1>
             </div>
             <p className="font-body text-center lg:text-start lg:text-lg">
-              As an accredited student club at the Technical University of Munich (TUM), the {BRAND_NAME} is
-              driven by a team of dedicated TUM students. Our members are distinguished by their excellence in the field,
-              embodying the problem-solving spirit and innovative thinking that TUM is renowned for. {TUM_RANKING}
+              As an accredited student club at the Technical University of Munich (TUM), the {BRAND_NAME} is driven by a
+              team of dedicated TUM students. Our members are distinguished by their excellence in the field, embodying
+              the problem-solving spirit and innovative thinking that TUM is renowned for. {TUM_RANKING}
             </p>
             <CtaPair primary={CTA.becomePartner} className="mt-10 lg:mt-3" />
           </div>
         </section>
       </Container>
     </div>
-  );
+  )
 }
