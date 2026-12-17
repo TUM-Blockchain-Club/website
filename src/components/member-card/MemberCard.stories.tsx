@@ -21,7 +21,7 @@ const mockMember: PublicMember = {
     membership_status: 'core',
     is_board: false,
     profile_picture: {
-        url: 'https://via.placeholder.com/300',
+        url: '/images/wall/ethberlin.webp',
     },
     social_media: [
         {

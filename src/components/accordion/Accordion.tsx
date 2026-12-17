@@ -12,7 +12,7 @@ export type AccordionRootProps =
   | (RadixAccordion.AccordionSingleProps & React.RefAttributes<HTMLDivElement>)
   | (RadixAccordion.AccordionMultipleProps & React.RefAttributes<HTMLDivElement>);
 
-export const AccordionRoot = React.forwardRef<AccordionRootElement, AccordionRootProps>(
+const AccordionRoot = React.forwardRef<AccordionRootElement, AccordionRootProps>(
   (props, ref) => {
     return (
       <RadixAccordion.Root
@@ -33,7 +33,7 @@ export interface AccordionItemProps
   value: string;
 }
 
-export const AccordionItem = React.forwardRef<AccordionItemElement, AccordionItemProps>(
+const AccordionItem = React.forwardRef<AccordionItemElement, AccordionItemProps>(
   (props, ref) => {
     const { children, className, value, ...itemProps } = props;
 
@@ -56,7 +56,7 @@ AccordionItem.displayName = "AccordionItem";
 type AccordionTriggerElement = React.ComponentRef<typeof RadixAccordion.Trigger>;
 export type AccordionTriggerProps = React.ComponentPropsWithoutRef<typeof RadixAccordion.Trigger>
 
-export const AccordionTrigger = React.forwardRef<AccordionTriggerElement, AccordionTriggerProps>(
+const AccordionTrigger = React.forwardRef<AccordionTriggerElement, AccordionTriggerProps>(
   (props, ref) => {
     const { children, className, ...triggerProps } = props;
 
@@ -79,7 +79,7 @@ AccordionTrigger.displayName = "AccordionTrigger";
 type AccordionContentElement = React.ComponentRef<typeof RadixAccordion.Content>;
 export type AccordionContentProps = React.ComponentPropsWithoutRef<typeof RadixAccordion.Content>
 
-export const AccordionContent = React.forwardRef<AccordionContentElement, AccordionContentProps>(
+const AccordionContent = React.forwardRef<AccordionContentElement, AccordionContentProps>(
   (props, ref) => {
     const { children, className, ...contentProps } = props;
 

@@ -210,10 +210,8 @@ const downloadProfilePictures = async (
   }
 
   const devMode = isDevMode();
-  let totalBytesDownloaded = 0;
   let downloadedCount = 0;
   let cachedCount = 0;
-  let failedCount = 0;
   let cursor = 0;
 
   const worker = async () => {
@@ -242,11 +240,9 @@ const downloadProfilePictures = async (
         const filePath = path.join(membersDir, fileName);
 
         await fs.writeFile(filePath, buffer);
-        totalBytesDownloaded += buffer.byteLength;
         downloadedCount++;
         pictureMap.set(row.id, { url: `/members/${fileName}` });
       } catch (error) {
-        failedCount++;
         console.warn(
           `Failed to download profile picture for member #${row.id}:`,
           error instanceof Error ? error.message : String(error),
@@ -257,11 +253,6 @@ const downloadProfilePictures = async (
 
   const workerCount = Math.min(PICTURE_DOWNLOAD_CONCURRENCY, withPictures.length);
   await Promise.all(Array.from({ length: workerCount }, () => worker()));
-
-  const totalMB = (totalBytesDownloaded / (1024 * 1024)).toFixed(2);
-  console.log(
-    `Profile pictures processed: ${downloadedCount} downloaded (${totalBytesDownloaded} bytes / ${totalMB} MB), ${cachedCount} cached, ${failedCount} failed`,
-  );
 
   if (!devMode && downloadedCount === 0 && cachedCount === 0) {
     throw new Error(
@@ -407,7 +398,6 @@ export const fetchMembers = async (
       toPublicMember(row, departmentShortNames, pictureMap),
     );
 
-    console.log(`Fetched ${members.length} members from Supabase public_members`);
     return members;
   } catch (error) {
     if (isDevMode()) {

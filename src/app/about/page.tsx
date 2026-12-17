@@ -18,7 +18,6 @@ export default async function AboutPage() {
 
   return (
     <div>
-      {/* <TeamConstellation className="absolute left-1/2 pt-[0px] -translate-x-1/2 -translate-y-1/4 mix-blend-screen -z-0" /> */}
       <Container asChild className="pt-[200px] relative text-foreground flex flex-col">
         <section>
           <div className="flex flex-col gap-2 lg:gap-4">
@@ -45,11 +44,6 @@ export default async function AboutPage() {
           </div>
         </section>
       </Container>
-      {/* <Container asChild className="py-12 mt-12 xl:mt-24">
-        <section>
-          <Timeline />
-        </section>
-      </Container> */}
       <Container asChild className="py-12 mt-12 xl:mt-24">
         <section>
           <ClubStructure departments={departments} />

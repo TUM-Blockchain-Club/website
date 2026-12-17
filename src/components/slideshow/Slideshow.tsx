@@ -49,7 +49,7 @@ export interface SlideshowRootProps extends SlideshowVariantProps, Pick<React.Co
   autoSlideInterval?: number;
 }
 
-export const SlideshowRoot = forwardRef<HTMLDivElement, SlideshowRootProps>(({ children, orientation = "vertical", className, autoSlideInterval = 5000, ...divProps }, ref ) => {
+const SlideshowRoot = forwardRef<HTMLDivElement, SlideshowRootProps>(({ children, orientation = "vertical", className, autoSlideInterval = 5000, ...divProps }, ref ) => {
   const [openIndex, setOpenIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [dimensions, setDimensions] = useState({ width: 0, height: 0 });
@@ -115,8 +115,6 @@ export const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, imag
   const handleToggle = () => {
     setOpenIndex(index);
   };
-
-  // const sizeAdjustment = `calc(${height}px - ${4 * (count - 1)}rem)`;
 
   return (
     <SlideshowItemContext.Provider value={{ index }}>

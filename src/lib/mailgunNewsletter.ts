@@ -7,13 +7,13 @@ const NEWSLETTER_FROM =
   process.env.NEWSLETTER_FROM ||
   "TUM Blockchain Club <info@tum-blockchain.com>";
 
-export function assertMailgunListConfig(): void {
+function assertMailgunListConfig(): void {
   if (!MAILGUN_API_KEY || !MAILGUN_LIST_ADDRESS) {
     throw new Error("Mailgun newsletter list integration is not configured");
   }
 }
 
-export function assertMailgunConfirmationConfig(): void {
+function assertMailgunConfirmationConfig(): void {
   assertMailgunListConfig();
 
   if (!MAILGUN_DOMAIN) {

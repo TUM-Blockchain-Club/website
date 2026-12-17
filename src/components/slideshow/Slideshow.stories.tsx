@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Slideshow, SlideshowRootProps } from './Slideshow';
 
-// More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 interface SlideshowStoryArgs extends SlideshowRootProps { 
   width: number;
   height: number;
@@ -24,12 +23,11 @@ export default meta;
 type Story = StoryObj<SlideshowStoryArgs>;
 
 const items = [
-  { title: 'Item 1', content: 'Content 1', image: 'https://unsplash.com/photos/yQAuEZ6q2yo/download?ixid=M3wxMjA3fDB8MXxhbGx8fHx8fHx8fHwxNzM1MzMwMTM0fA&force=true&w=1920' },
-  { title: 'Item 2', content: 'Content 2', image: 'https://unsplash.com/photos/k0wXEWatFyc/download?ixid=M3wxMjA3fDB8MXxhbGx8MjB8fHx8fHx8fDE3MzUzMjYwODZ8&force=true&w=1920' },
-  { title: 'Item 3', content: 'Content 3', image: 'https://unsplash.com/photos/pz67hBsfbJ4/download?ixid=M3wxMjA3fDF8MXxhbGx8MzF8fHx8fHx8fDE3MzUzMjk5Mjd8&force=true&w=1920' },
+  { title: 'Item 1', content: 'Content 1', image: '/images/home/tab-conference.webp' },
+  { title: 'Item 2', content: 'Content 2', image: '/images/home/tab-hackathon.webp' },
+  { title: 'Item 3', content: 'Content 3', image: '/images/home/tab-industry-projects.webp' },
 ];
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const Vertical: Story = {
   render: (args) => (
     <div className="block" style={{ width: args.width + "px", height: args.height + "px" }}>

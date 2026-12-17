@@ -18,7 +18,6 @@ export default async function MembershipPage() {
 
     return (
       <div>
-        {/* <TeamConstellation className="absolute left-1/2 pt-[0px] -translate-x-1/2 -translate-y-1/4 mix-blend-screen -z-0" /> */}
         <Container
           asChild
           className="pt-[200px] lg:mb-12 relative text-foreground flex flex-col"
@@ -57,11 +56,6 @@ export default async function MembershipPage() {
             <FaqAccordion activeMembers={activeMembers} />
           </section>
         </Container>
-        {/* <Container asChild className="py-0 mt-12 xl:mt-24">
-          <section>
-            <ContactPage/>
-          </section>
-        </Container> */}
       </div>
     );
   }

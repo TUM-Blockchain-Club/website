@@ -11,7 +11,7 @@ type CardProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
 };
 
-export const Card = ({ className = "", children, ...props }: CardProps) => (
+const Card = ({ className = "", children, ...props }: CardProps) => (
   <div
     className={`rounded-2xl overflow-hidden border border-white/10 bg-white/5 ${className}`}
     {...props}
@@ -25,20 +25,14 @@ type CardContentProps = HTMLAttributes<HTMLDivElement> & {
   children: ReactNode;
 };
 
-export const CardContent = ({ className = "", children, ...props }: CardContentProps) => (
+const CardContent = ({ className = "", children, ...props }: CardContentProps) => (
 
   <div className={`p-6 ${className}`} {...props}>
     {children}
   </div>
 );
 
-{/*const dates = [
-  { title: "Application Start", date: "Wednesday, 16 April 2025", time: "—" },
-  { title: "Application End", date: "Wednesday, 14 May 2025", time: "23:59" },
-  { title: "Acceptance Notification", date: "Monday, 26 May 2025", time: "—" },
-  { title: "Mandatory Welcome Meeting", date: "Thursday, 29 May 2025", time: "19:00" },
-  { title: "Kick‑off Weekend (mandatory)", date: "Fri 6 – Sun 8, Jun 2025", time: "in‑person" },
-];*/}
+
 
 const stats = COMMUNITY_STATS;
 
@@ -111,44 +105,6 @@ export function MembershipInfo() {
         </div>
       </section>
 
-      {/* Important dates Needs to be updated and modernized*/}
-      {/* <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">
-        <h2 className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow">
-          Most important dates
-        </h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {dates.map(({ title, date, time }, i) => (
-            <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-            >
-              <Card className="bg-[#1d1b36]/70 backdrop-blur-md border h-[200px]">
-                <CardContent className="p-6 items-start space-y-4">
-                  <p className="absolute top-4 text-foreground font-medium tracking-wide text-sm font-heading">
-                    {title}
-                  </p>
-                  <p className="pt-8 text-xl font-semibold text-white font-body">
-                    {date.split(",").map((line, idx) => (
-                      <Fragment key={idx}>
-                        {line.trim()}
-                        {idx === 0 && <br />}
-                      </Fragment>
-                    ))}
-                  </p>
-                  {time !== "—" && (
-                    <p className="absolute top-25 text-sm text-white font-body">
-                      {time}
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-      </section> */}
 
       {/* What awaits you */}
       <section className="relative z-10 px-4 md:px-12 lg:px-24 pb-20">

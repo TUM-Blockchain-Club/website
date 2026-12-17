@@ -48,6 +48,6 @@ export const Mobile: Story = {
 export const WithLogo: Story = {
     args: {
         menuLinks,
-        logo: 'https://via.placeholder.com/150x50',
+        logo: '/images/brand/tbc-wordmark.png',
     },
 };
