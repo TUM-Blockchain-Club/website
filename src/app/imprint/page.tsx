@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     `Imprint of ${LEGAL_NAME}: address, contact, representation, registry entry and donation details.`,
 };
 
-export default function Imprint() {
+export default function ImprintPage() {
     return (
         <div>
             <Container asChild className="pt-[200px] relative text-foreground flex flex-col">

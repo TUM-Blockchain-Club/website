@@ -3,7 +3,7 @@
  * To update the site, edit this file; components read from it.
  *
  * Member counts are not stored here: they are computed from the member data
- * (see `fetchActiveMemberCount` in src/service/memberData.ts).
+ * (see `fetchActiveMemberCount` in src/lib/memberData.ts).
  */
 
 import type { StaticImageData } from "next/image";

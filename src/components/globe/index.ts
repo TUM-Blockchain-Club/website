@@ -1,3 +1,1 @@
-"use client"
-
-export { ThreeJSGlobe } from './Globe';
+export { Globe, type GlobeProps } from "./Globe";

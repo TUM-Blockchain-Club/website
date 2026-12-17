@@ -2,7 +2,7 @@ import { Container } from "@/components/container";
 import { forwardRef } from "react";
 import { Social } from "@/components/social";
 import { Button } from "@/components/button";
-import { NewsletterSignup } from "@/components/newsletter";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import {
   faDiscord,
   faGithub,

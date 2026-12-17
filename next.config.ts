@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Brand images moved to public/images in December 2026. Keep the old public URL
+  // working for links outside this repository (emails, other sites, bookmarks).
+  async rewrites() {
+    return [{ source: "/tbc-wordmark.png", destination: "/images/brand/tbc-wordmark.png" }];
+  },
 };
 
 export default nextConfig;

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect, createContext, useContext, forwardRef, useRef } from "react";
 import { cva, VariantProps } from "class-variance-authority";
 import classNames from "classnames";

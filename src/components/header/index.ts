@@ -1,3 +1,3 @@
-"use client"
-
-export {Header, type HeaderProps, FullScreenMenu, type MenuProps} from './Header';
+export { FullScreenMenu, type MenuProps } from "./FullScreenMenu";
+export { Header, type HeaderProps } from "./Header";
+export type { MenuLink } from "./types";

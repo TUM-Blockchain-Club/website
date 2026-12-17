@@ -3,9 +3,9 @@ import { Inter, Manrope } from "next/font/google";
 import { Header } from "@/components/header";
 
 import "./globals.css";
-import { MenuLink } from "@/components/header/Header";
+import type { MenuLink } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { JoinDialog } from "@/components/join_dialog";
+import { JoinDialog } from "@/components/join-dialog";
 import Script from "next/script";
 import { BRAND_NAME, CTA, LINKS, isRecruitingOpen, recruiting } from "@/content/site";
 
@@ -90,7 +90,7 @@ export default function RootLayout({
         {analyticsSrc && (
           <Script defer data-domain="tum-blockchain.com" src={analyticsSrc} strategy="afterInteractive" />
         )}
-        <Header menuLinks={menuLinks} logo="/tbc-wordmark.png"/>
+        <Header menuLinks={menuLinks} logo="/images/brand/tbc-wordmark.png"/>
         <main className="text-foreground pb-24">
           {children}
         </main>

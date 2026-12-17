@@ -3,8 +3,8 @@ export const runtime = "nodejs";
 export const maxDuration = 10;
 
 import { NextResponse } from "next/server";
-import { addMailgunListMember } from "@/util/mailgunNewsletter";
-import { parseNewsletterToken } from "@/util/newsletterToken";
+import { addMailgunListMember } from "@/lib/mailgunNewsletter";
+import { parseNewsletterToken } from "@/lib/newsletterToken";
 
 export const GET = async (request: Request): Promise<NextResponse> => {
   const token = new URL(request.url).searchParams.get("token");

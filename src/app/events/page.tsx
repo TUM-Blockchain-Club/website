@@ -1,56 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Container } from "@/components/container";
-import { BRAND_NAME, ClubEvent, LINKS, RECENT_EVENTS, UPCOMING_EVENTS } from "@/content/site";
-import { YardCalendar } from "./YardCalendar";
+import { BRAND_NAME, LINKS, RECENT_EVENTS, UPCOMING_EVENTS } from "@/content/site";
+import { EventGroup } from "./_components/EventGroup";
+import { YardCalendar } from "./_components/YardCalendar";
 
 export const metadata: Metadata = {
   title: "Events",
   description:
     "Discover upcoming blockchain events, hackathons, conferences, and community gatherings from across the ecosystem.",
 };
-
-const EventCard = ({ event }: { event: ClubEvent }) => (
-  <li className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#1d1b36]/70">
-    {event.image && (
-      <div className="relative aspect-[16/9] w-full">
-        <Image
-          src={event.image.src}
-          alt={event.image.alt}
-          fill
-          sizes="(max-width: 768px) 100vw, 480px"
-          quality={90}
-          className="object-cover"
-        />
-      </div>
-    )}
-    <div className="flex flex-1 flex-col gap-2 p-6">
-      <h3 className="font-heading text-lg font-bold text-white">{event.title}</h3>
-      <p className="font-body text-sm text-white/80">{event.when}</p>
-      {event.description && <p className="font-body text-sm text-white/90">{event.description}</p>}
-      <a
-        href={event.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mt-auto inline-flex min-h-11 w-fit items-center font-body text-sm font-bold text-white underline underline-offset-4 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        {event.linkLabel}
-        <span className="sr-only">: {event.title}</span>
-      </a>
-    </div>
-  </li>
-);
-
-const EventGroup = ({ title, events }: { title: string; events: ClubEvent[] }) => (
-  <div className="flex flex-col gap-4">
-    <h3 className="text-accent font-heading text-sm font-bold uppercase tracking-widest">{title}</h3>
-    <ul className="grid gap-6 md:grid-cols-2">
-      {events.map((event) => (
-        <EventCard key={event.title} event={event} />
-      ))}
-    </ul>
-  </div>
-);
 
 export default function EventsPage() {
   return (

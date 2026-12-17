@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Image from "next/image";
-import { fetchMembers, fetchDepartments } from "@/service/memberData";
-import ClubStructure from "./club-structure/ClubStructure";
-import OurTeam from "./team/Team";
+import { fetchMembers, fetchDepartments } from "@/lib/memberData";
+import { ClubStructure } from "./_components/ClubStructure";
+import { Team } from "./_components/Team";
 import { PHOTOS } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -57,7 +57,7 @@ export default async function AboutPage() {
       </Container>
       <Container asChild className="py-12 mt-12 xl:mt-24">
         <section id="team" className="scroll-mt-32">
-          <OurTeam members={members} departments={departments} />
+          <Team members={members} />
         </section>
       </Container>
     </div>

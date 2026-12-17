@@ -1,15 +1,17 @@
+"use client";
+
 import classNames from "classnames";
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { CatmullRomCurve3, Vector3 } from "three";
 
-interface ThreeJSGlobeProps {
+export interface GlobeProps {
   rotationSpeed?: number;
   flyingDotCount?: number;
   className?: string;
 }
 
-export const ThreeJSGlobe: React.FC<ThreeJSGlobeProps> = ({ className, rotationSpeed = 0.001, flyingDotCount = 25 }) => {
+export const Globe = ({ className, rotationSpeed = 0.001, flyingDotCount = 25 }: GlobeProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

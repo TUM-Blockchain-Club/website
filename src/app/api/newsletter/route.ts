@@ -3,8 +3,8 @@ export const runtime = "nodejs";
 export const maxDuration = 10;
 
 import { NextResponse } from "next/server";
-import { sendNewsletterConfirmationEmail } from "@/util/mailgunNewsletter";
-import { createNewsletterToken } from "@/util/newsletterToken";
+import { sendNewsletterConfirmationEmail } from "@/lib/mailgunNewsletter";
+import { createNewsletterToken } from "@/lib/newsletterToken";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONFIRMATION_TOKEN_TTL_HOURS = 48;

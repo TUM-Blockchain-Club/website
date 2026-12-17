@@ -1,3 +1,5 @@
+"use client";
+
 import Link, { LinkProps } from "next/link";
 import { forwardRef } from "react";
 import classNames from "classnames";

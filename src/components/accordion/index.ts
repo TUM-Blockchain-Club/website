@@ -1,16 +1,1 @@
-"use client"
-
-export { 
-  Accordion, 
-  AccordionRoot, 
-  AccordionItem, 
-  AccordionTrigger, 
-  AccordionContent 
-} from './Accordion';
-
-export type { 
-  AccordionRootProps,
-  AccordionItemProps,
-  AccordionTriggerProps,
-  AccordionContentProps 
-} from './Accordion';
+export { Accordion, type AccordionContentProps, type AccordionItemProps, type AccordionRootProps, type AccordionTriggerProps } from "./Accordion";

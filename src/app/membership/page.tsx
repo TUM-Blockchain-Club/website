@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import Image from 'next/image';
-import  MembershipInfo from "./info/info";
-import FAQ from "./faq/faq";
-// import ContactPage from "./contact/contact_page";
-import { ApplicationStatus } from "./ApplicationStatus";
+import { MembershipInfo } from "./_components/MembershipInfo";
+import { FaqAccordion } from "./_components/FaqAccordion";
+import { ApplicationStatus } from "./_components/ApplicationStatus";
 import { BRAND_NAME, PHOTOS } from "@/content/site";
-import { fetchActiveMemberCount } from "@/service/memberData";
+import { fetchActiveMemberCount } from "@/lib/memberData";
 
 export const metadata: Metadata = {
   title: "Membership",
@@ -55,7 +54,7 @@ export default async function MembershipPage() {
         </Container>
         <Container asChild className="py-0 mt-12 xl:mt-24">
           <section>
-            <FAQ activeMembers={activeMembers} />
+            <FaqAccordion activeMembers={activeMembers} />
           </section>
         </Container>
         {/* <Container asChild className="py-0 mt-12 xl:mt-24">
