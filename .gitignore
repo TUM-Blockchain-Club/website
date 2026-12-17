@@ -48,3 +48,6 @@ public/members
 
 # raw photo originals (full size, with EXIF/GPS); the site uses the processed copies in public/images
 /public/originals/
+
+# storybook build output
+/storybook-static

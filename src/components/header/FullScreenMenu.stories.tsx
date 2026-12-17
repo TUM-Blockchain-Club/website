@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { FullScreenMenu, type MenuProps } from './FullScreenMenu';
 
 const meta: Meta<typeof FullScreenMenu> = {

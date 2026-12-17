@@ -3,7 +3,7 @@ import { withThemeByDataAttribute } from '@storybook/addon-themes'
 import '../src/app/globals.css';
 import './preview.css';
 
-import type { Preview, ReactRenderer } from "@storybook/react";
+import type { Preview, ReactRenderer } from "@storybook/nextjs-vite";
 
 const preview: Preview = {
   parameters: {

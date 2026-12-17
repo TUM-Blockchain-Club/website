@@ -1,0 +1,11 @@
+# pnpm settings (this is not a monorepo).
+# Dependencies allowed to run install scripts; everything else is skipped.
+allowBuilds:
+  core-js-pure: false
+  esbuild: true
+  unrs-resolver: true
+
+# Security fix past what the package asks for (glob ^13 pulls a vulnerable
+# minimatch). Storybook docgen only; drop it once the plugin depends on a patched glob.
+overrides:
+  "@joshwooding/vite-plugin-react-docgen-typescript>glob": ^14.0.9
