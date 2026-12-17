@@ -2,10 +2,10 @@
 
 The team page is a client component, so everything passed to it is readable in the page source.
 
-- `src/service/memberData.ts` reads public member and department data on the server at build time from the Member Platform Supabase project using server-only `SUPABASE_URL` and `SUPABASE_ANON_KEY` (never `NEXT_PUBLIC_`).
+- `src/lib/memberData.ts` reads public member and department data on the server at build time from the Member Platform Supabase project using server-only `SUPABASE_URL` and `SUPABASE_ANON_KEY` (never `NEXT_PUBLIC_`).
 - Members come from the `public.public_members` view (`id, name, group, title, department, picture_url, linkedin, github, twitter, instagram`, ordered by `name`). Only members in a public group (`board`, `core`, `alumni`, `advisor`, `honorary`) are exposed by the view. Honorary members are filtered out again by the website (`group=neq.honorary` and in the mapping): the board decided on 11 Dec 2026 that honorary status stays club-internal. emails and private fields are never selected or accessible to the anon key.
 - Departments come from `cms_departments` (`name, short_name, description`, filtered to `published = true` and ordered by `name`), excluding the `President` and `Vice President` pseudo-departments. `fetchMembers` looks up each member's department `short_name` from `cms_departments`.
-- To show a new field, expose it in `public_members` (or `cms_departments`) and add it to `PublicMember` or `PublicDepartment`. To show a new social platform, add it to `SOCIAL_PLATFORMS` / `PROFILE_BASE_URLS` in `src/service/memberData.ts` and the icon map in `MemberCard`.
+- To show a new field, expose it in `public_members` (or `cms_departments`) and add it to `PublicMember` or `PublicDepartment`. To show a new social platform, add it to `SOCIAL_PLATFORMS` / `PROFILE_BASE_URLS` in `src/lib/memberData.ts` and the icon map in `MemberCard`.
 - `President` and `Vice President` come from `public_members.title` and render as the card ribbon (`is_board` is derived from `group === "board"`, and board members map to `membership_status: "core"`). They are kept out of the department filters and club structure accordion.
 - Department names match the database values. The public department list is limited to the seven current entries in `DEPARTMENTS` in `src/content/site.ts`.
 - `fetchActiveMemberCount` counts board plus core members for the homepage and the Membership FAQ. It returns `null` instead of failing the build.
