@@ -1,0 +1,33 @@
+# Dependabot configuration (active repository).
+# - Security updates: a PR as soon as a vulnerability affecting a dependency is published
+#   (requires "Dependabot security updates" to be enabled in the org or repo settings).
+# - Version updates: one grouped PR per week for minor/patch releases; major releases
+#   arrive as individual PRs. New releases must be 3 days old before Dependabot proposes
+#   them (cooldown), which protects against hijacked or quickly-yanked releases.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Europe/Berlin
+    cooldown:
+      default-days: 3
+    open-pull-requests-limit: 5
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+      timezone: Europe/Berlin
+    groups:
+      github-actions:
+        patterns: ["*"]
