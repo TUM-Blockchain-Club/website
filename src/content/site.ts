@@ -60,7 +60,8 @@ export type SocialPlatform =
   | "telegram"
   | "github"
   | "youtube"
-  | "medium";
+  | "medium"
+  | "luma";
 
 export interface SocialLink {
   platform: SocialPlatform;
@@ -79,10 +80,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { platform: "github", label: "GitHub", href: "https://github.com/TUM-Blockchain-Club" },
   { platform: "youtube", label: "YouTube", href: "https://www.youtube.com/@TUMBlockchainClub/videos" },
   { platform: "medium", label: "Medium", href: "https://medium.com/@tumblockchainclub" },
+  { platform: "luma", label: "Luma", href: "https://luma.com/tumblockchain" },
 ];
 
-/** Platforms offered as "follow us" icons next to the homepage hero calls to action. */
-export const HERO_SOCIALS: SocialPlatform[] = ["x", "instagram", "linkedin"];
+/** Platforms on the "Follow us" line under the homepage hero calls to action. */
+export const HERO_SOCIALS: SocialPlatform[] = ["x", "instagram", "linkedin", "luma"];
 
 /* -------------------------------------------------------------------------- */
 /* Club                                                                       */
