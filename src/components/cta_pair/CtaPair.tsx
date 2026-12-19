@@ -15,8 +15,16 @@ const isExternal = (href: string) => /^https?:\/\//.test(href);
 
 // Button's Slot merges its classes into the direct child, so the anchor has
 // to be that child.
-export const CtaButton = ({ link, buttonType }: { link: CtaLink; buttonType: "cta" | "outline" }) => (
-  <Button asChild buttonType={buttonType} className="min-h-11 text-center">
+export const CtaButton = ({
+  link,
+  buttonType,
+  className,
+}: {
+  link: CtaLink;
+  buttonType: "cta" | "outline";
+  className?: string;
+}) => (
+  <Button asChild buttonType={buttonType} className={classNames("min-h-11 text-center", className)}>
     {isExternal(link.href) ? (
       <a href={link.href} target="_blank" rel="noopener noreferrer">
         {link.label}

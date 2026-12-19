@@ -82,7 +82,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 /** Platforms offered as "follow us" icons next to the homepage hero calls to action. */
-export const HERO_SOCIALS: SocialPlatform[] = ["x", "instagram"];
+export const HERO_SOCIALS: SocialPlatform[] = ["x", "instagram", "linkedin"];
 
 /* -------------------------------------------------------------------------- */
 /* Club                                                                       */
