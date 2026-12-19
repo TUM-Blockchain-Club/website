@@ -2,6 +2,7 @@
 
 import { Container } from "@/components/container";
 import { CtaPair } from "@/components/cta_pair";
+import { HeroCta } from "@/components/hero_cta";
 import { ThreeJSGlobe } from "@/components/globe";
 import { PartnerLogos } from "@/components/partner_logos";
 import { PhotoWall } from "@/components/photo_wall";
@@ -10,6 +11,7 @@ import {
   CTA,
   DEPARTMENTS,
   FEATURED_PARTNERS,
+  HERO_SOCIALS,
   PHOTOS,
   PHOTO_WALL,
   TUM_RANKING,
@@ -30,13 +32,10 @@ export function HomeView({ activeMembers }: HomeViewProps) {
         <section>
           <div className="flex flex-col gap-2 lg:gap-4">
             <h1 className="text-4xl text-center lg:text-start lg:text-[64px] font-heading font-bold leading-tight">
-              Empowering<br />People&apos;s Technology
+              Germany&apos;s Leading Blockchain
+              <br className="hidden sm:block" /> Student Initiative
             </h1>
-            <p className="font-body text-center lg:text-start text-md lg:text-xl">
-              {BRAND_NAME} is fostering innovation through education,
-              <br className="hidden lg:block" />collaboration, and the transformative power of blockchain.
-            </p>
-            <CtaPair primary={CTA.join} secondary={CTA.becomePartner} className="mt-10 lg:mt-3" />
+            <HeroCta primary={CTA.getInTouch} socials={HERO_SOCIALS} className="mt-10 lg:mt-8" />
           </div>
           <div className="flex flex-col gap-4">
             <h3 className="text-accent uppercase font-heading font-bold tracking-widest text-sm text-center lg:text-start">

@@ -3,31 +3,10 @@ import { forwardRef } from "react";
 import { Social } from "@/components/social";
 import { Button } from "@/components/button";
 import { NewsletterSignup } from "@/components/newsletter";
-import {
-  faDiscord,
-  faGithub,
-  faInstagram,
-  faLinkedin,
-  faMedium,
-  faTelegram,
-  faXTwitter,
-  faYoutube,
-} from "@fortawesome/free-brands-svg-icons";
-import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
+import { socialIcons } from "@/components/social/icons";
 import Link from "next/link";
 import classNames from "classnames";
-import { ADDRESS, BRAND_NAME, LINKS, SOCIAL_LINKS, SocialPlatform } from "@/content/site";
-
-const socialIcons: Record<SocialPlatform, IconDefinition> = {
-  x: faXTwitter,
-  instagram: faInstagram,
-  linkedin: faLinkedin,
-  discord: faDiscord,
-  telegram: faTelegram,
-  github: faGithub,
-  youtube: faYoutube,
-  medium: faMedium,
-};
+import { ADDRESS, BRAND_NAME, LINKS, SOCIAL_LINKS } from "@/content/site";
 
 /** id of the footer newsletter form, e.g. for "Get notified" buttons. */
 export const NEWSLETTER_ANCHOR_ID = "newsletter";
