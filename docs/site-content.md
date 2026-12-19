@@ -14,7 +14,8 @@ Facts, numbers, links and labels the pages show live in one typed module: `src/c
 
 Shared UI added with this content model:
 
-- `NewsletterSignup` appears only in the footer (`id="newsletter"`), posts to `/api/newsletter` with the honeypot field as before, and uses unique field ids.
+- `NewsletterSignup` is the footer form (`id="newsletter"`). `NewsletterInline` is the compact hero form. Both use `useNewsletterSignup`, which posts to `/api/newsletter` with the honeypot field and uses unique field ids.
+- `HeroCta`: the homepage hero row (see `docs/homepage-hero-cta.md`).
 - `CtaPair`: solid `cta` plus `outline` Button, same height, stacked on mobile.
 - The Vision tabs show the active image in color and inactive ones in grayscale.
 

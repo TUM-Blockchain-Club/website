@@ -81,6 +81,9 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { platform: "medium", label: "Medium", href: "https://medium.com/@tumblockchainclub" },
 ];
 
+/** Platforms offered as "follow us" icons next to the homepage hero calls to action. */
+export const HERO_SOCIALS: SocialPlatform[] = ["x", "instagram", "linkedin"];
+
 /* -------------------------------------------------------------------------- */
 /* Club                                                                       */
 /* -------------------------------------------------------------------------- */
@@ -180,6 +183,7 @@ export interface CtaLink {
 export const CTA = {
   join: { label: "Join us", href: "/membership" },
   becomePartner: { label: "Become a partner", href: LINKS.partnerForm },
+  getInTouch: { label: "Get in touch", href: LINKS.partnerForm },
   meetTheTeam: { label: "Meet the team", href: "/about#team" },
   howToJoin: { label: "How to join", href: "/membership" },
 } satisfies Record<string, CtaLink>;

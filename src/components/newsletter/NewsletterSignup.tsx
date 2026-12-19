@@ -2,9 +2,7 @@
 
 import classNames from "classnames";
 import { ArrowRight, Check, Loader2 } from "lucide-react";
-import React from "react";
-
-type Status = "idle" | "loading" | "success" | "error";
+import { useNewsletterSignup } from "./useNewsletterSignup";
 
 interface NewsletterSignupProps {
   className?: string;
@@ -24,50 +22,17 @@ export function NewsletterSignup({
   source = "website-footer",
   successMessage = "Successfully sent email.",
 }: NewsletterSignupProps) {
-  // Unique ids, so the form can appear more than once on a page.
-  const fieldId = React.useId();
-  const emailId = `${fieldId}-email`;
-  const honeypotId = `${fieldId}-website`;
-  const [email, setEmail] = React.useState("");
-  const [website, setWebsite] = React.useState("");
-  const [status, setStatus] = React.useState<Status>("idle");
-  const [message, setMessage] = React.useState(initialMessage);
-
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-
-    if (status === "loading") {
-      return;
-    }
-
-    setStatus("loading");
-    setMessage("Sending confirmation email...");
-
-    try {
-      const response = await fetch("/api/newsletter", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, source, website }),
-      });
-
-      const result = (await response.json()) as { error?: string };
-
-      if (!response.ok) {
-        setStatus("error");
-        setMessage(result.error || "Could not subscribe right now.");
-        return;
-      }
-
-      setStatus("success");
-      setMessage(successMessage);
-      setEmail("");
-    } catch {
-      setStatus("error");
-      setMessage("Could not subscribe right now.");
-    }
-  };
+  const {
+    emailId,
+    honeypotId,
+    email,
+    setEmail,
+    website,
+    setWebsite,
+    status,
+    message,
+    handleSubmit,
+  } = useNewsletterSignup({ source, initialMessage, successMessage });
 
   return (
     <form
@@ -120,13 +85,7 @@ export function NewsletterSignup({
           name="email"
           placeholder="you@example.com"
           value={email}
-          onChange={(event) => {
-            setEmail(event.target.value);
-            if (status !== "idle") {
-              setStatus("idle");
-              setMessage(initialMessage);
-            }
-          }}
+          onChange={(event) => setEmail(event.target.value)}
           required
           disabled={status === "loading"}
           autoComplete="email"
