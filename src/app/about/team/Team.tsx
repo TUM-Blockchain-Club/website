@@ -31,8 +31,8 @@ export const OurTeam = ({ members }: OurTeamProps) => {
 
       const statusOrder: Record<string, number> = {
         advisor: 1,
-        core: 2,
-        alumni: 4,
+        honorary: 2,
+        core: 3,
       };
 
       const statusA = a.membership_status ? (statusOrder[a.membership_status] ?? 99) : 99;

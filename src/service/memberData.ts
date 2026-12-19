@@ -3,9 +3,10 @@ import path from "path";
 import { DEPARTMENTS, DEPARTMENT_DESCRIPTIONS, DepartmentName } from "@/content/site";
 
 export type MemberGroup = "board" | "core" | "alumni" | "advisor" | "honorary";
-// Honorary status stays club-internal (board decision, 11 Dec 2026): honorary
-// members are excluded in the query below and never reach the page.
-export type PublicMembershipStatus = "core" | "alumni" | "advisor";
+// Only active members (board and core), advisors and honorary members are shown
+// on the website. Alumni are excluded in the query below and never reach the page.
+export type PublicMembershipStatus = "core" | "advisor" | "honorary";
+const PUBLIC_GROUPS: readonly MemberGroup[] = ["board", "core", "advisor", "honorary"];
 export type BoardTitle = "President" | "Vice President";
 export type SocialPlatform = "linkedin" | "github" | "twitter" | "instagram";
 
@@ -382,7 +383,7 @@ export const fetchMembers = async (
     while (true) {
       const url =
         `${config.baseUrl}/rest/v1/public_members` +
-        `?select=${PUBLIC_MEMBER_COLUMNS}&group=neq.honorary&order=name.asc&limit=${PAGE_SIZE}&offset=${offset}`;
+        `?select=${PUBLIC_MEMBER_COLUMNS}&group=in.(${PUBLIC_GROUPS.join(",")})&order=name.asc&limit=${PAGE_SIZE}&offset=${offset}`;
       const batch = await fetchSupabaseJson<PublicMemberRow[]>(
         url,
         config.headers,
@@ -399,9 +400,9 @@ export const fetchMembers = async (
       );
     }
 
-    // The query already excludes honorary members; this keeps them out even if
-    // the filter is ever dropped from the URL.
-    const publicRows = rows.filter((row) => row.group !== "honorary");
+    // The query already limits rows to the public groups; this keeps alumni (and
+    // any group added later) out even if the filter is ever dropped from the URL.
+    const publicRows = rows.filter((row) => PUBLIC_GROUPS.includes(row.group));
     const pictureMap = await downloadProfilePictures(publicRows);
     const members = publicRows.map((row) =>
       toPublicMember(row, departmentShortNames, pictureMap),
