@@ -1,36 +1,28 @@
 import classNames from "classnames";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { CtaButton } from "@/components/cta_pair";
+import { NewsletterInline } from "@/components/newsletter";
 import { socialIcons } from "@/components/social/icons";
-import { SOCIAL_LINKS, type SocialPlatform } from "@/content/site";
-
-const iconSizes = {
-  sm: "h-9 w-9 text-base",
-  md: "h-10 w-10 text-lg",
-  lg: "h-11 w-11 text-lg",
-  xl: "h-12 w-12 text-lg",
-};
+import { SOCIAL_LINKS, type CtaLink, type SocialPlatform } from "@/content/site";
 
 export interface FollowLinksProps {
   /** Platforms from SOCIAL_LINKS, in display order. */
   platforms: SocialPlatform[];
-  size?: keyof typeof iconSizes;
-  /** Outlined squares like the CTA buttons, or bare icons. */
-  bordered?: boolean;
-  /** Visible text before the icons, e.g. "Follow us". */
+  /** Visible text before the icons. */
   label?: string;
   className?: string;
 }
 
-/** "Follow us" icon links to the club's social accounts. */
-export const FollowLinks = ({ platforms, size = "lg", bordered = true, label, className }: FollowLinksProps) => {
+/** A quiet "Follow us" line of social icon links. */
+export const FollowLinks = ({ platforms, label = "Follow us", className }: FollowLinksProps) => {
   const links = platforms
     .map((platform) => SOCIAL_LINKS.find((link) => link.platform === platform))
     .filter((link) => link !== undefined);
 
   return (
     <div className={classNames("flex items-center justify-center gap-3", className)}>
-      {label && <span className="font-body text-sm text-white/70">{label}</span>}
-      <ul className={classNames("flex items-center", bordered ? "gap-3" : "gap-1")} aria-label={label ?? "Follow us"}>
+      <span className="font-body text-sm text-white/70">{label}</span>
+      <ul className="flex items-center gap-1" aria-label={label}>
         {links.map((link) => (
           <li key={link.platform}>
             <a
@@ -39,13 +31,7 @@ export const FollowLinks = ({ platforms, size = "lg", bordered = true, label, cl
               rel="noopener noreferrer"
               aria-label={`Follow us on ${link.label}`}
               title={`Follow us on ${link.label}`}
-              className={classNames(
-                "flex items-center justify-center text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
-                iconSizes[size],
-                bordered
-                  ? "border border-white/50 hover:border-white hover:bg-white/10"
-                  : "text-white/75 hover:bg-white/10 hover:text-white",
-              )}
+              className="flex h-9 w-9 items-center justify-center text-base text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <FontAwesomeIcon icon={socialIcons[link.platform]} aria-hidden="true" />
             </a>
@@ -55,3 +41,24 @@ export const FollowLinks = ({ platforms, size = "lg", bordered = true, label, cl
     </div>
   );
 };
+
+export interface HeroCtaProps {
+  primary: CtaLink;
+  /** Platforms from SOCIAL_LINKS shown on the "Follow us" line. */
+  socials: SocialPlatform[];
+  className?: string;
+}
+
+/**
+ * Homepage hero calls to action: a solid button and the newsletter email box
+ * in one 48 px row, with a "Follow us" line under it. Stacked on small screens.
+ */
+export const HeroCta = ({ primary, socials, className }: HeroCtaProps) => (
+  <div className={classNames("flex flex-col gap-5", className)}>
+    <div className="flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center sm:justify-center lg:justify-start">
+      <CtaButton link={primary} buttonType="cta" className="min-h-12 px-6" />
+      <NewsletterInline className="sm:w-96" />
+    </div>
+    <FollowLinks platforms={socials} className="lg:justify-start" />
+  </div>
+);

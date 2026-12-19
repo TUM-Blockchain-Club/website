@@ -2,6 +2,7 @@
 
 import { Container } from "@/components/container";
 import { CtaPair } from "@/components/cta_pair";
+import { HeroCta } from "@/components/hero_cta";
 import { ThreeJSGlobe } from "@/components/globe";
 import { PartnerLogos } from "@/components/partner_logos";
 import { PhotoWall } from "@/components/photo_wall";
@@ -10,28 +11,36 @@ import {
   CTA,
   DEPARTMENTS,
   FEATURED_PARTNERS,
+  HERO_SOCIALS,
   PHOTOS,
   PHOTO_WALL,
   TUM_RANKING,
 } from "@/content/site";
 import { SlideShow } from "./slideshow";
-import { HeroSection, type HeroVariant } from "./HeroSection";
 import Image from "next/image";
 
 export interface HomeViewProps {
   /** Board plus members, from the member data. null when unavailable. */
   activeMembers: number | null;
-  /** PREVIEW ONLY: which hero layout to show (?hero=1..5). */
-  heroVariant: HeroVariant;
 }
 
-export function HomeView({ activeMembers, heroVariant }: HomeViewProps) {
+export function HomeView({ activeMembers }: HomeViewProps) {
   return (
     <div>
       <ThreeJSGlobe className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 mix-blend-screen -z-10" />
       <Container asChild className="min-h-[75vh] pt-96 lg:pt-[550px] relative text-foreground flex flex-col gap-28">
         <section>
-          <HeroSection variant={heroVariant} />
+          <div className="flex flex-col gap-5">
+            <h1 className="text-4xl text-center lg:text-start lg:text-[72px] font-heading font-bold leading-[1.05] tracking-tight">
+              Germany&apos;s Leading Blockchain
+              <br className="hidden sm:block" /> Student Initiative
+            </h1>
+            <p className="font-body text-center lg:text-start text-md lg:text-xl text-white/85">
+              {BRAND_NAME} is fostering innovation through education,
+              <br className="hidden lg:block" /> collaboration, and the transformative power of blockchain.
+            </p>
+            <HeroCta primary={CTA.getInTouch} socials={HERO_SOCIALS} className="mt-6" />
+          </div>
           <div className="flex flex-col gap-4">
             <h3 className="text-accent uppercase font-heading font-bold tracking-widest text-sm text-center lg:text-start">
               Collaborated with
