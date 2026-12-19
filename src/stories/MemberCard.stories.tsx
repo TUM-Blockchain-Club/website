@@ -60,13 +60,13 @@ export const WithoutProfilePicture: Story = {
     },
 };
 
-// Honorary Member
-export const HonoraryMember: Story = {
+// Advisor Member
+export const AdvisorMember: Story = {
     args: {
         member: {
             ...mockMember,
             name: 'Jane Smith',
-            membership_status: 'honorary',
+            membership_status: 'advisor',
         },
     },
 };

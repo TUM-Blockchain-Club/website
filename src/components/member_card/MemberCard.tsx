@@ -76,7 +76,6 @@ export const MemberCard = React.forwardRef<HTMLDivElement, MemberCardProps>(({ m
             <div className="absolute top-3 lg:top-6 right-0 flex flex-col gap-1 items-end justify-end">
                 {(member.title || member.is_board) && <Ribbon text={member.title ?? "Board"} color="blue" />}
                 {member.membership_status === 'advisor' && <Ribbon text="Advisor" color="green" />}
-                {member.membership_status === 'honorary' && <Ribbon text="Honorary" color="yellow" />}
             </div>
             
             {/* Left column for mobile (Avatar) */}

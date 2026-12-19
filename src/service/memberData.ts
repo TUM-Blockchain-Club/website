@@ -3,10 +3,11 @@ import path from "path";
 import { DEPARTMENTS, DEPARTMENT_DESCRIPTIONS, DepartmentName } from "@/content/site";
 
 export type MemberGroup = "board" | "core" | "alumni" | "advisor" | "honorary";
-// Only active members (board and core), advisors and honorary members are shown
-// on the website. Alumni are excluded in the query below and never reach the page.
-export type PublicMembershipStatus = "core" | "advisor" | "honorary";
-const PUBLIC_GROUPS: readonly MemberGroup[] = ["board", "core", "advisor", "honorary"];
+// Only active members (board and core) and advisors are shown on the website.
+// Alumni and honorary members are excluded in the query below and never reach the
+// page; honorary status stays club-internal (board decision, 11 Dec 2026).
+export type PublicMembershipStatus = "core" | "advisor";
+const PUBLIC_GROUPS: readonly MemberGroup[] = ["board", "core", "advisor"];
 export type BoardTitle = "President" | "Vice President";
 export type SocialPlatform = "linkedin" | "github" | "twitter" | "instagram";
 
@@ -400,8 +401,9 @@ export const fetchMembers = async (
       );
     }
 
-    // The query already limits rows to the public groups; this keeps alumni (and
-    // any group added later) out even if the filter is ever dropped from the URL.
+    // The query already limits rows to the public groups; this keeps alumni,
+    // honorary members and any group added later out even if the filter is ever
+    // dropped from the URL.
     const publicRows = rows.filter((row) => PUBLIC_GROUPS.includes(row.group));
     const pictureMap = await downloadProfilePictures(publicRows);
     const members = publicRows.map((row) =>
