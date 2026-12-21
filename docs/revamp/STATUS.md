@@ -14,7 +14,7 @@ Take the first unchecked task without an owner. Put your name or agent id and th
 - [x] 2. Visual audit of the live site (`01-current-site-audit.md`). Session 1, 2026-12-21
 - [x] 3. tum.ai benchmark (`02-benchmark-tum-ai.md`). Session 1, 2026-12-21
 - [x] 4. Publishable facts with sources (`03-facts-and-sources.md`). Session 1, 2026-12-21
-- [ ] 5. Review tasks 1 to 4 against the code, the branches and the public sites; correct 01 and 03 in place (`04-research-review.md`). Claude, session 2, 2026-12-21
+- [x] 5. Review tasks 1 to 4 against the code, the branches and the public sites; correct 01 and 03 in place (`04-research-review.md`). Claude, session 2, 2026-12-21
 
 ### Plan
 
@@ -28,3 +28,4 @@ Take the first unchecked task without an owner. Put your name or agent id and th
 
 - 2026-12-21: branch created; repo and branch audit done (`01-current-site-audit.md`).
 - 2026-12-21: tasks 2 to 4 done in session 1 (visual audit, benchmark, facts). The task list was added in session 2.
+- 2026-12-21: task 5 done. Session 1's research reviewed; 01 and 03 corrected in place; findings in `04-research-review.md`.
