@@ -52,6 +52,18 @@ Files, dependencies and "done when" for each package are in `08`, "Working at th
 - [ ] H. Programme pages (after A and B). Owner:
 - [ ] Phases 4 to 6 in `08`, in that order. Owner:
 
+### Iteration 2: more research, then alternatives to choose from
+
+Requested by the repository owner on 2026-12-21: research further, and turn the plan into versions and alternatives, so components can be picked from different versions when building. Planning only, on this branch.
+
+- [ ] 17. Peer benchmark: student blockchain clubs and strong student-initiative sites (`11-research-peers.md`). Claude, session 2, 2026-12-21
+- [ ] 18. Live-site baseline: mobile layout, performance, accessibility, search and link previews (`12-research-baseline.md`). Claude, session 2, 2026-12-21
+- [ ] 19. Audience evidence: what each visitor asks, from public sources, and what only real people can answer (`13-research-audience.md`). Claude, session 2, 2026-12-21
+- [ ] 20. Build options on today's `main`, read against the installed Next.js docs (`14-research-tech.md`). Claude, session 2, 2026-12-21
+- [ ] 21. Component catalogue: every slot with its alternatives, each with an ID (`15-alternatives.md`). Claude, session 2, 2026-12-21
+- [ ] 22. Versions: the logbook plus two more complete concepts, written as picks per slot (`16-versions.md`). Claude, session 2, 2026-12-21
+- [ ] 23. Picks sheet for the repository owner (`17-picks.md`). Claude, session 2, 2026-12-21
+
 ## Log
 
 - 2026-12-21: branch created; repo and branch audit done (`01-current-site-audit.md`).
