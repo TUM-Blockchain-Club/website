@@ -23,6 +23,13 @@ Branch: `revamp/creative-plan` (cut from `main` at 3206d7e). **This repository i
 | `08-delivery.md` | Merge order, phases, how to split the work, checks and open decisions |
 | `09-references-and-components.md` | Outside references, which component to look at for what, and the checklist against a generated look |
 | `10-illustrations-and-images.md` | Dot illustrations, Midjourney prompts, photo and video rules |
+| `11-research-peers.md` | Thirteen other club sites: what works, what to avoid |
+| `12-research-baseline.md` | The live site measured: speed, accessibility, phone layout, search tags, and targets |
+| `13-research-audience.md` | What visitors ask, and what only real people can answer |
+| `14-research-tech.md` | Build options on today's `main` |
+| `15-alternatives.md` | Every part of the site with its alternatives, each with an ID |
+| `16-versions.md` | Three complete versions, written as one pick per part |
+| `17-picks.md` | The sheet on which the repository owner chooses. Ten minutes, no other reading needed |
 | `assets/` | The dot illustration script and its test image |
 
 ## Rules
