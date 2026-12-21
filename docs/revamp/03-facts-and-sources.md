@@ -18,6 +18,10 @@ Every fact here is already public on one of the club's own sites, read on 2026-1
 | BlockSprint for partners: the club turns a problem statement into a project, selects the team, provides a mentor with weekly calls, and runs kick-off, mid-term and final events | industry.tum-blockchain.com/partners |
 | Partner quotes from Bosch, WM Innovation Lab, Solana Beach and Deloitte | industry.tum-blockchain.com/partners |
 | Trading Challenge: online 1 to 21 March 2027, finale 3 April 2027 at TUM Audimax, two rankings (return, Sharpe ratio), virtual capital | trading.tum-blockchain.com |
+| Ways to partner on the conference: request the sponsorship deck, become a community or media partner, apply to speak | conference26.tum-blockchain.com, "Partner With Us" |
+| Ways to partner on the hackathon: sponsor it or run your own track, via sponsors@tum-blockchain.com | hackathon.tum-blockchain.com |
+| The Trading Challenge seeks sponsors for both rankings; individual awards depend on the funding secured. Do not publish the funding goal | trading.tum-blockchain.com, "Prize funding" |
+| Web3 Talents lectures: an industry expert opens each topic with a live lecture; past speakers came from companies and TUM | web3-talents.com, "How Our Courses Work", "Past speakers" |
 | Web3 Talents: free, 20 weeks, 10 topics, online Wednesdays 18:00 Berlin time, peer teaching in teams of three | web3-talents.com |
 | Web3 Talents participant quotes | web3-talents.com |
 | Research collaborations with the TUM Institute for Network Architectures and Services (transaction privacy) and zkSecurity (zero-knowledge virtual machine for industrial control) | `/about` (from `src/content/site.ts`). Live, but `site.ts` still asks the Research lead to confirm the wording |
