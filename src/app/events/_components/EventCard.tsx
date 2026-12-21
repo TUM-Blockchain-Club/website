@@ -10,7 +10,8 @@ export const EventCard = ({ event }: { event: ClubEvent }) => (
           alt={event.image.alt}
           fill
           sizes="(max-width: 768px) 100vw, 480px"
-          quality={90}
+          loading="lazy"
+          decoding="async"
           className="object-cover"
         />
       </div>

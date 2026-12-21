@@ -39,18 +39,23 @@ export function YardCalendar() {
       return true
     }
 
-    const tryApply = () => {
-      if (!applyFix()) {
-        requestAnimationFrame(tryApply)
-      }
-    }
+    if (applyFix()) return
 
-    tryApply()
+    let attempts = 0
+    const MAX_ATTEMPTS = 50
+    const intervalId = window.setInterval(() => {
+      attempts++
+      if (applyFix() || attempts >= MAX_ATTEMPTS) {
+        window.clearInterval(intervalId)
+      }
+    }, 200)
+
+    return () => window.clearInterval(intervalId)
   }, [authcode])
 
   return (
     <>
-      <Script src={scriptSrc} strategy="afterInteractive" />
+      <Script src={scriptSrc} strategy="lazyOnload" />
       <div
         ref={yardRef}
         key={authcode}

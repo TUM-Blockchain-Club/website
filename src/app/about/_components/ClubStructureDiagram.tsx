@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react'
-import { motion } from 'framer-motion'
 import { EXTERNAL_RELATIONS } from '@/content/site'
 
 const NEON = '#672EB3'
@@ -67,13 +66,10 @@ const Card = ({ id, x, y, w = 190, h = 90, label, desc, onSelect }: CardProps) =
   const fontsize = descLines.length === 3 && h === H_MED ? 13 : 12
 
   return (
-    <motion.g
+    <g
       id={id}
-      initial={{ scale: 1, filter: `drop-shadow(0 0 4px ${NEON})` }}
-      whileHover={{ scale: 1.06, filter: `drop-shadow(0 0 8px ${NEON})` }}
-      transition={{ type: 'spring', stiffness: 250, damping: 20 }}
       onClick={() => onSelect?.(id)}
-      style={{ cursor: 'pointer' }}
+      className="cursor-pointer transition-all duration-200 ease-out [transform-box:fill-box] [transform-origin:center] hover:scale-[1.06] drop-shadow-[0_0_4px_#672EB3] hover:drop-shadow-[0_0_8px_#672EB3]"
     >
       <rect x={x} y={y} width={w} height={h} rx={10} fill={CARD_BG} stroke={NEON} strokeWidth={2} />
       <text x={x + w / 2} y={labelY} textAnchor="middle" fontSize={16} fontWeight={700} fill="#ffffff">
@@ -92,7 +88,7 @@ const Card = ({ id, x, y, w = 190, h = 90, label, desc, onSelect }: CardProps) =
           {line}
         </text>
       ))}
-    </motion.g>
+    </g>
   )
 }
 
@@ -174,7 +170,7 @@ export function ClubStructureDiagram({
         </defs>
 
         {/* Core‑Team backdrop */}
-        <motion.rect
+        <rect
           x={110}
           y={210}
           width={880}
@@ -183,8 +179,7 @@ export function ClubStructureDiagram({
           fill="transparent"
           stroke={NEON}
           strokeWidth={2}
-          initial={{ filter: `drop-shadow(0 0 3px ${NEON})` }}
-          animate={{ opacity: 1 }}
+          className="drop-shadow-[0_0_3px_#672EB3]"
         />
 
         {/* Cards */}

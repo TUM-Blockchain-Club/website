@@ -1,5 +1,3 @@
-'use client'
-import { motion } from 'framer-motion'
 import { COMMUNITY_STATS } from '@/content/site'
 import { ApplicationStatus } from './ApplicationStatus'
 import { CalendarHeart, Users, Trophy, Lightbulb, Code, BookText } from 'lucide-react'
@@ -72,23 +70,13 @@ export function MembershipInfo() {
       <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.08),rgba(255,255,255,0)_70%)]"></div>
 
       <header className="lg:pb-28 relative z-10 flex flex-col items-center justify-center px-4 pt-24 pb-12 text-center">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.8, ease: 'easeOut' }}
-          className="text-accent text-center uppercase font-heading font-bold tracking-widest pb-4"
-        >
+        <p className="text-accent text-center uppercase font-heading font-bold tracking-widest pb-4">
           Shape the future of Web3
-        </motion.p>
+        </p>
 
-        <motion.h1
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="text-3xl lg:text-5xl font-heading font-bold bg-clip-text text-foreground"
-        >
+        <h1 className="text-3xl lg:text-5xl font-heading font-bold bg-clip-text text-foreground">
           Participate Directly
-        </motion.h1>
+        </h1>
       </header>
 
       {/* Community statistics */}
@@ -97,21 +85,16 @@ export function MembershipInfo() {
           Community Statistics
         </h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {stats.map(({ value, label }, i) => (
-            <motion.div
+          {stats.map(({ value, label }) => (
+            <Card
               key={label}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
+              className="bg-[#1d1b36]/70 shadow-lg h-[160px] flex items-center justify-center text-center"
             >
-              <Card className="bg-[#1d1b36]/70 shadow-lg h-[160px] flex items-center justify-center text-center">
-                <CardContent className="p-6 items-center space-y-2 flex flex-col justify-center">
-                  <p className="text-4xl font-bold text-foreground font-heading">{value}</p>
-                  <p className="text-sm text-white font-body">{label}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
+              <CardContent className="p-6 items-center space-y-2 flex flex-col justify-center">
+                <p className="text-4xl font-bold text-foreground font-heading">{value}</p>
+                <p className="text-sm text-white font-body">{label}</p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </section>
@@ -122,29 +105,21 @@ export function MembershipInfo() {
           What awaits you
         </h2>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {awaits.map(({ icon: Icon, label, desc }, i) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.05 }}
-            >
-              <Card className="bg-[#1d1b36]/70 backdrop-blur-md h-[240px] flex items-center">
-                <CardContent className="p-6 items-start">
-                  <Icon size={32} className="text-foreground absolute top-6" />
-                  <h3 className="text-lg font-semibold text-white font-heading absolute top-1/4 mt-4">{label}</h3>
-                  <p className="text-sm text-white leading-relaxed font-body absolute top-1/2 mt-4">
-                    {desc.split('\n').map((line, idx, array) => (
-                      <Fragment key={idx}>
-                        {line.trim()}
-                        {idx < array.length - 1 && <br />}
-                      </Fragment>
-                    ))}
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
+          {awaits.map(({ icon: Icon, label, desc }) => (
+            <Card key={label} className="bg-[#1d1b36]/80 h-[240px] flex items-center relative">
+              <CardContent className="p-6 items-start">
+                <Icon size={32} className="text-foreground absolute top-6" />
+                <h3 className="text-lg font-semibold text-white font-heading absolute top-1/4 mt-4">{label}</h3>
+                <p className="text-sm text-white leading-relaxed font-body absolute top-1/2 mt-4">
+                  {desc.split('\n').map((line, idx, array) => (
+                    <Fragment key={idx}>
+                      {line.trim()}
+                      {idx < array.length - 1 && <br />}
+                    </Fragment>
+                  ))}
+                </p>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </section>
@@ -154,28 +129,11 @@ export function MembershipInfo() {
         <h2 className="text-2xl lg:text-4xl font-heading font-bold mb-8 text-foreground drop-shadow-sm">
           Admission criteria
         </h2>
-        <motion.ul
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={{
-            hidden: { opacity: 0, y: 20 },
-            visible: { opacity: 1, y: 0, transition: { staggerChildren: 0.1 } },
-          }}
-          className="space-y-4 list-disc list-inside text-white max-w-3xl font-body"
-        >
+        <ul className="space-y-4 list-disc list-inside text-white max-w-3xl font-body">
           {criteria.map((c) => (
-            <motion.li
-              key={c}
-              variants={{
-                hidden: { opacity: 0, y: 10 },
-                visible: { opacity: 1, y: 0 },
-              }}
-            >
-              {c}
-            </motion.li>
+            <li key={c}>{c}</li>
           ))}
-        </motion.ul>
+        </ul>
       </section>
 
       {/* CTAs */}
@@ -183,15 +141,9 @@ export function MembershipInfo() {
         <p className="max-w-xl text-lg md:text-xl text-white font-body">
           Does this excite you? Are you ready to commit to an ambitious blockchain community?
         </p>
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          whileInView={{ scale: 1, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
-          className="flex flex-col items-center gap-3"
-        >
+        <div className="flex flex-col items-center gap-3">
           <ApplicationStatus />
-        </motion.div>
+        </div>
       </section>
     </div>
   )

@@ -18,7 +18,7 @@ export const VisionSlideshow = () => {
     updateOrientation()
 
     // Add event listener for resize events
-    window.addEventListener('resize', updateOrientation)
+    window.addEventListener('resize', updateOrientation, { passive: true })
 
     // Clean up event listener
     return () => window.removeEventListener('resize', updateOrientation)

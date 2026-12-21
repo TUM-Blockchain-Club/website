@@ -165,9 +165,9 @@ export const JoinDialog = ({ joinUrl = LINKS.join, deadline }: JoinDialogProps) 
     return () => clearTimeout(timer)
   }, [isDeadlinePassed])
 
-  // Update countdown timer every second
+  // Update countdown timer every second only while the dialog is visible
   useEffect(() => {
-    if (!deadlineDate || isDeadlinePassed) return
+    if (!dialogOpen || !deadlineDate || isDeadlinePassed) return
 
     // Start the countdown after mount, so server and client render the same markup.
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -188,7 +188,7 @@ export const JoinDialog = ({ joinUrl = LINKS.join, deadline }: JoinDialogProps) 
     return () => {
       if (intervalId) clearInterval(intervalId)
     }
-  }, [deadlineDate, isDeadlinePassed, closeDialog])
+  }, [dialogOpen, deadlineDate, isDeadlinePassed, closeDialog])
 
   const handleDismiss = () => {
     // Set the dismissal date to the end of today

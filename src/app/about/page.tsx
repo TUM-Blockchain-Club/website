@@ -36,7 +36,6 @@ export default async function AboutPage() {
               alt={PHOTOS.teamBanner.alt}
               width={PHOTOS.teamBanner.width}
               height={PHOTOS.teamBanner.height}
-              quality={95}
               className="w-full h-auto rounded-2xl"
               sizes="(max-width: 1024px) 100vw, 1024px"
               preload

@@ -32,7 +32,6 @@ export default async function MembershipPage() {
                 alt={PHOTOS.membershipGroup.alt}
                 width={PHOTOS.membershipGroup.width}
                 height={PHOTOS.membershipGroup.height}
-                quality={95}
                 className="w-full h-auto rounded-2xl"
                 sizes="(max-width: 1024px) 100vw, 1024px"
                 preload

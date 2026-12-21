@@ -64,6 +64,7 @@ const SlideshowRoot = ({
   useEffect(() => {
     if (isPaused) return
     const interval = setInterval(() => {
+      if (document.hidden) return
       setOpenIndex((prevIndex) => (prevIndex + 1) % React.Children.count(children))
     }, autoSlideInterval)
     return () => clearInterval(interval)
@@ -79,7 +80,7 @@ const SlideshowRoot = ({
       }
     }
 
-    window.addEventListener('resize', updateDimensions)
+    window.addEventListener('resize', updateDimensions, { passive: true })
     updateDimensions()
 
     return () => window.removeEventListener('resize', updateDimensions)
