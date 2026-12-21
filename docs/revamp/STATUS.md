@@ -39,6 +39,8 @@ These fix or test something without committing to the new design.
 - [ ] 15. Globe: stop the animation loop when the page is left, and show a still frame with reduced motion (`08`, package D). Owner:
 - [ ] 16. Throwaway home page mockup that shows D16, D17 and D18 side by side, so the Board and Marketing can decide by looking. Needs the repository owner's go-ahead. Owner:
 
+- [ ] 24. Search hygiene (`13`, R13-10): canonical URLs and `metadataBase`, `robots.txt` and `sitemap.xml` (both 404 today), and redirect or noindex the two vercel.app copies of the main and industry sites, which outrank the real sites in search. Checked by hand on 2026-12-21. Owner:
+
 ### After sign-off
 
 Files, dependencies and "done when" for each package are in `08`, "Working at the same time".
@@ -58,7 +60,7 @@ Requested by the repository owner on 2026-12-21: research further, and turn the 
 
 - [ ] 17. Peer benchmark: student blockchain clubs and strong student-initiative sites (`11-research-peers.md`). Claude, session 2, 2026-12-21
 - [ ] 18. Live-site baseline: mobile layout, performance, accessibility, search and link previews (`12-research-baseline.md`). Claude, session 2, 2026-12-21
-- [ ] 19. Audience evidence: what each visitor asks, from public sources, and what only real people can answer (`13-research-audience.md`). Claude, session 2, 2026-12-21
+- [x] 19. Audience evidence: what each visitor asks, from public sources, and what only real people can answer (`13-research-audience.md`). Claude, session 2, 2026-12-21
 - [ ] 20. Build options on today's `main`, read against the installed Next.js docs (`14-research-tech.md`). Claude, session 2, 2026-12-21
 - [ ] 21. Component catalogue: every slot with its alternatives, each with an ID (`15-alternatives.md`). Claude, session 2, 2026-12-21
 - [ ] 22. Versions: the logbook plus two more complete concepts, written as picks per slot (`16-versions.md`). Claude, session 2, 2026-12-21
@@ -74,3 +76,4 @@ Requested by the repository owner on 2026-12-21: research further, and turn the 
 - 2026-12-21: task 8 done (`07-page-plan.md`). Drafted by a subagent, reviewed in session 2: kept the December hero row it had dropped, fixed a wrong note about `HERO_SOCIALS`, and sourced the partner and lecture rows it had left open.
 - 2026-12-21: task 9 done (`08-delivery.md`): merge order, six phases, checks for every pull request, a content track and 15 open decisions. README now indexes all eight documents. The plan is ready for sign-off.
 - 2026-12-21: tasks 11 to 13 done in session 1. `chore/codebase-cleanup` reached `main` before `feat/recruiting`, so `08` has a new merge order. Three choices from `06` are now decisions: D16 (mono labels), D17 (dot illustrations), D18 (photo corners).
+- 2026-12-21: task 19 done (`13-research-audience.md`). Drafted by a subagent, reviewed in session 2; the missing robots.txt and sitemap and the unindexed vercel.app copies were re-checked with curl. Added task 24 for them.
