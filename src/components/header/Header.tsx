@@ -35,7 +35,7 @@ export const Header = forwardRef<HeaderElement, HeaderProps>((props, ref) => {
       }
     }
 
-    window.addEventListener('scroll', handleScroll)
+    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
@@ -53,7 +53,7 @@ export const Header = forwardRef<HeaderElement, HeaderProps>((props, ref) => {
       <div className="container mx-auto lg:-translate-x-2 max-w-6xl flex items-center justify-between px-4 lg:px-0">
         {/* Logo */}
         <Link href="/" className="font-bold text-xl w-36 h-12 relative">
-          <Image src={logo ?? ''} alt={BRAND_NAME} fill className="object-contain" />
+          <Image src={logo ?? ''} alt={BRAND_NAME} fill sizes="144px" preload className="object-contain" />
         </Link>
 
         {/* Desktop Menu */}

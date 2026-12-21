@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, createContext, useContext, useRef } from 'react'
+import Image from 'next/image'
 import { cva, VariantProps } from 'class-variance-authority'
 import { cn } from '@/lib/utils'
 
@@ -152,13 +153,20 @@ const SlideshowItem: React.FC<SlideshowItemProps> = ({ index, title, image, chil
               { 'grayscale brightness-75': openIndex !== index },
             )}
             style={{
-              backgroundImage: `url(${image})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
               height: orientation === 'vertical' ? `calc(${height}px - ${4 * (count - 1)}rem)` : `${height}px`,
               width: orientation === 'horizontal' ? `calc(${width}px - ${4 * (count - 1)}rem)` : `${width}px`,
             }}
-          />
+          >
+            <Image
+              src={image}
+              alt=""
+              fill
+              loading="lazy"
+              decoding="async"
+              sizes="(max-width: 1024px) 100vw, 1024px"
+              className="object-cover object-center"
+            />
+          </div>
         )}
         {
           <div

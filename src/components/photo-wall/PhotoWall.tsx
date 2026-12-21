@@ -35,8 +35,9 @@ export const PhotoWall = ({ rows, className }: PhotoWallProps) => (
                   alt={copy ? '' : photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  sizes="(min-width: 768px) 400px, 300px"
-                  quality={90}
+                  sizes="(min-width: 768px) 360px, 240px"
+                  loading="lazy"
+                  decoding="async"
                   className="h-[180px] w-auto object-cover md:h-[260px]"
                 />
               </li>
