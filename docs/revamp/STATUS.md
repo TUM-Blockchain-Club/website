@@ -59,7 +59,7 @@ Files, dependencies and "done when" for each package are in `08`, "Working at th
 Requested by the repository owner on 2026-12-21: research further, and turn the plan into versions and alternatives, so components can be picked from different versions when building. Planning only, on this branch.
 
 - [x] 17. Peer benchmark: student blockchain clubs and strong student-initiative sites (`11-research-peers.md`). Claude, session 2, 2026-12-21
-- [ ] 18. Live-site baseline: mobile layout, performance, accessibility, search and link previews (`12-research-baseline.md`). Claude, session 3 (taken over from session 2 at the owner's request), 2026-12-21
+- [x] 18. Live-site baseline: mobile layout, performance, accessibility, search and link previews (`12-research-baseline.md`). Claude, session 3 (taken over from session 2 at the owner's request), 2026-12-21
 - [x] 19. Audience evidence: what each visitor asks, from public sources, and what only real people can answer (`13-research-audience.md`). Claude, session 2, 2026-12-21
 - [x] 20. Build options on today's `main`, read against the installed Next.js docs (`14-research-tech.md`). Claude, session 2, 2026-12-21
 - [ ] 21. Component catalogue: every slot with its alternatives, each with an ID (`15-alternatives.md`). Claude, session 3 (taken over from session 2 at the owner's request), 2026-12-21
@@ -80,3 +80,5 @@ Requested by the repository owner on 2026-12-21: research further, and turn the 
 - 2026-12-21: task 20 done (`14-research-tech.md`). Drafted by a subagent on a scratch worktree of `main` (build passes in 15 s), reviewed in session 2: the font exports, the 124 KB gzip three.js chunk, the missing `metadataBase` and all 24 cited Next.js doc paths were checked. The globe's loop keeps running after leaving the home page (task 15).
 - 2026-12-21: task 17 done (`11-research-peers.md`): 13 peer sites at 1440 and 390 px, 25 catalogue rows. Drafted by a subagent, reviewed in session 2; the Berkeley hex-string artwork that weakens D17's "nobody has this" was checked on the screenshot.
 - 2026-12-21: task 15 done on branch `fix/globe-animation-loop` (from `main` at fcf9b23), not merged yet. One loop instead of one per dot. Measured on a production build in Chromium at 1440 and 390 px, on a 120 Hz display: frame callbacks on the home page went from about 3,100 to 120 per second, and to 0 on `/about` after leaving, while scrolled past the globe, and with reduced motion (still frame, redrawn on resize). Bytes are unchanged; R14-22 to R14-24 in `14` stay open.
+- 2026-12-21: session 3 took over tasks 18 and 21 to 23 at the owner's request.
+- 2026-12-21: task 18 done (`12-research-baseline.md`): five pages measured on an emulated phone, axe at two widths, search tags. Largest finds: 2.3 MB of unresized slideshow images on home, full-size member portraits and 75 unnamed links on `/about`.
