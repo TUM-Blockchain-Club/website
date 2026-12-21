@@ -36,7 +36,7 @@ Do these on a new branch from `main`, never on this one. Claim a line here first
 These fix or test something without committing to the new design.
 
 - [ ] 14. Merge `main` into `feat/recruiting` and resolve about 19 conflicts (`08`, "Before the revamp"). Ask IT & Development first: the branch has an owner. Owner:
-- [ ] 15. Globe: stop the animation loop when the page is left, and show a still frame with reduced motion (`08`, package D). Owner: Claude, session 3, 2026-12-21, branch `fix/globe-animation-loop`
+- [x] 15. Globe: stop the animation loop when the page is left, and show a still frame with reduced motion (`08`, package D). Owner: Claude, session 3, 2026-12-21, branch `fix/globe-animation-loop`
 - [ ] 16. Throwaway home page mockup that shows D16, D17 and D18 side by side, so the Board and Marketing can decide by looking. Needs the repository owner's go-ahead. Owner:
 
 - [ ] 24. Search hygiene (`13`, R13-10): canonical URLs and `metadataBase`, `robots.txt` and `sitemap.xml` (both 404 today), and redirect or noindex the two vercel.app copies of the main and industry sites, which outrank the real sites in search. Checked by hand on 2026-12-21. Owner:
@@ -79,3 +79,4 @@ Requested by the repository owner on 2026-12-21: research further, and turn the 
 - 2026-12-21: task 19 done (`13-research-audience.md`). Drafted by a subagent, reviewed in session 2; the missing robots.txt and sitemap and the unindexed vercel.app copies were re-checked with curl. Added task 24 for them.
 - 2026-12-21: task 20 done (`14-research-tech.md`). Drafted by a subagent on a scratch worktree of `main` (build passes in 15 s), reviewed in session 2: the font exports, the 124 KB gzip three.js chunk, the missing `metadataBase` and all 24 cited Next.js doc paths were checked. The globe's loop keeps running after leaving the home page (task 15).
 - 2026-12-21: task 17 done (`11-research-peers.md`): 13 peer sites at 1440 and 390 px, 25 catalogue rows. Drafted by a subagent, reviewed in session 2; the Berkeley hex-string artwork that weakens D17's "nobody has this" was checked on the screenshot.
+- 2026-12-21: task 15 done on branch `fix/globe-animation-loop` (from `main` at fcf9b23), not merged yet. One loop instead of one per dot. Measured on a production build in Chromium at 1440 and 390 px, on a 120 Hz display: frame callbacks on the home page went from about 3,100 to 120 per second, and to 0 on `/about` after leaving, while scrolled past the globe, and with reduced motion (still frame, redrawn on resize). Bytes are unchanged; R14-22 to R14-24 in `14` stay open.
