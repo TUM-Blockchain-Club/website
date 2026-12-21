@@ -24,6 +24,15 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: '/tbc-wordmark.png', destination: '/images/brand/tbc-wordmark.png' }]
   },
+  // Member avatars are content-hashed at build time (<id>-<hash>.webp) in src/lib/memberData.ts.
+  async headers() {
+    return [
+      {
+        source: '/members/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+    ]
+  },
 }
 
 export default nextConfig

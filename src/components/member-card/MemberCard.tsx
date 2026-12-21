@@ -1,8 +1,9 @@
+'use client'
+
 import React from 'react'
 import { PublicMember } from '@/lib/memberData'
 import Image from 'next/image'
 import Link from 'next/link'
-import * as Avatar from '@radix-ui/react-avatar'
 import {
   faGithub,
   faLinkedin,
@@ -95,6 +96,10 @@ const Ribbon = React.forwardRef<HTMLDivElement, RibbonProps>(({ text, color }, r
 Ribbon.displayName = 'Ribbon'
 
 export const MemberCard = React.forwardRef<HTMLDivElement, MemberCardProps>(({ member }, ref) => {
+  const [failedUrl, setFailedUrl] = React.useState<string | null>(null)
+  const pictureUrl = member.profile_picture?.url ?? null
+  const showImage = Boolean(pictureUrl) && failedUrl !== pictureUrl
+
   return (
     <div
       className="flex flex-row lg:flex-col items-center w-64 lg:w-60 h-auto lg:h-96 relative lg:opacity-80 hover:opacity-100 lg:scale-95 hover:scale-100 transition-all duration-200 font-body text-foreground ease-in-out border p-4 rounded-xl lg:pt-16 before:none lg:before:content-[''] lg:before:absolute lg:before:top-4 lg:before:left-1/2 lg:before:w-10 lg:before:h-2 lg:before:bg-background lg:before:border lg:before:rounded-full lg:before:scale-x-[-1] lg:before:scale-y-100 lg:before:translate-x-[-50%] lg:before:translate-y-[-50%] lg:before:z-[-1] gap-6"
@@ -108,20 +113,23 @@ export const MemberCard = React.forwardRef<HTMLDivElement, MemberCardProps>(({ m
 
       {/* Left column for mobile (Avatar) */}
       <div className="shrink-0">
-        <Avatar.Root className="w-20 h-20 lg:w-36 lg:h-36 rounded-full border flex items-center justify-center relative">
-          {member.profile_picture && (
-            <Avatar.Image asChild src={member.profile_picture.url} alt={member.name}>
-              <Image
-                src={member.profile_picture.url}
-                alt={member.name}
-                fill
-                sizes="(min-width: 1024px) 144px, 80px"
-                className="object-cover rounded-full"
-              />
-            </Avatar.Image>
+        <div className="w-20 h-20 lg:w-36 lg:h-36 rounded-full border overflow-hidden flex items-center justify-center relative bg-background">
+          {showImage && pictureUrl ? (
+            <Image
+              src={pictureUrl}
+              alt={member.name}
+              fill
+              sizes="(min-width: 1024px) 144px, 80px"
+              loading="lazy"
+              decoding="async"
+              unoptimized={pictureUrl.startsWith('/members/')}
+              onError={() => setFailedUrl(pictureUrl)}
+              className="object-cover"
+            />
+          ) : (
+            <span className="text-xl lg:text-3xl font-bold">{getInitials(member.name)}</span>
           )}
-          <Avatar.Fallback className="text-xl lg:text-3xl font-bold">{getInitials(member.name)}</Avatar.Fallback>
-        </Avatar.Root>
+        </div>
       </div>
 
       {/* Right column for mobile (Name, Position, Social) */}

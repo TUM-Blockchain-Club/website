@@ -1,5 +1,7 @@
+import crypto from 'crypto'
 import fs from 'fs/promises'
 import path from 'path'
+import sharp from 'sharp'
 import { DEPARTMENTS, DEPARTMENT_DESCRIPTIONS, DepartmentName } from '@/content/site'
 
 export type MemberGroup = 'board' | 'core' | 'alumni' | 'advisor' | 'honorary'
@@ -81,6 +83,8 @@ const PUBLIC_MEMBER_COLUMNS = [
 const DEPARTMENT_COLUMNS = ['name', 'short_name', 'description'].join(',')
 const PAGE_SIZE = 1000
 const PICTURE_DOWNLOAD_CONCURRENCY = 8
+const MEMBER_AVATAR_SIZE = 288
+const MEMBER_AVATAR_QUALITY = 82
 const ALLOWED_IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif'])
 
 const isDevMode = () => process.env.NODE_ENV === 'development'
@@ -184,6 +188,26 @@ const fetchBufferWithRetry = async (url: string): Promise<{ buffer: Buffer; cont
   throw lastError
 }
 
+const optimizeProfilePicture = async (
+  buffer: Buffer,
+  pictureUrl: string,
+  contentType: string | null,
+): Promise<{ buffer: Buffer; ext: string }> => {
+  try {
+    const optimized = await sharp(buffer)
+      .rotate()
+      .resize(MEMBER_AVATAR_SIZE, MEMBER_AVATAR_SIZE, {
+        fit: 'cover',
+        position: 'attention',
+      })
+      .webp({ quality: MEMBER_AVATAR_QUALITY })
+      .toBuffer()
+    return { buffer: optimized, ext: '.webp' }
+  } catch {
+    return { buffer, ext: inferExtension(pictureUrl, contentType) }
+  }
+}
+
 const downloadProfilePictures = async (rows: PublicMemberRow[]): Promise<Map<number, { url: string }>> => {
   const membersDir = path.join(process.cwd(), 'public', 'members')
   await fs.mkdir(membersDir, { recursive: true })
@@ -199,6 +223,17 @@ const downloadProfilePictures = async (rows: PublicMemberRow[]): Promise<Map<num
   }
 
   const devMode = isDevMode()
+  const devCachedFiles = new Map<number, string>()
+  if (devMode) {
+    const existingFiles = await fs.readdir(membersDir)
+    for (const file of existingFiles) {
+      const match = file.match(/^(\d+)-[0-9a-f]{8}\.webp$/)
+      if (match) {
+        devCachedFiles.set(Number(match[1]), file)
+      }
+    }
+  }
+
   let downloadedCount = 0
   let cachedCount = 0
   let cursor = 0
@@ -207,25 +242,21 @@ const downloadProfilePictures = async (rows: PublicMemberRow[]): Promise<Map<num
     while (cursor < withPictures.length) {
       const row = withPictures[cursor++]
       const pictureUrl = row.picture_url.trim()
-      const initialExt = inferExtension(pictureUrl, null)
-      const cachedFileName = `${row.id}${initialExt}`
-      const cachedFilePath = path.join(membersDir, cachedFileName)
 
       if (devMode) {
-        try {
-          await fs.access(cachedFilePath)
+        const cachedFileName = devCachedFiles.get(row.id)
+        if (cachedFileName) {
           pictureMap.set(row.id, { url: `/members/${cachedFileName}` })
           cachedCount++
           continue
-        } catch {
-          // File not cached yet; download below.
         }
       }
 
       try {
-        const { buffer, contentType } = await fetchBufferWithRetry(pictureUrl)
-        const ext = inferExtension(pictureUrl, contentType)
-        const fileName = `${row.id}${ext}`
+        const { buffer: rawBuffer, contentType } = await fetchBufferWithRetry(pictureUrl)
+        const { buffer, ext } = await optimizeProfilePicture(rawBuffer, pictureUrl, contentType)
+        const hash = crypto.createHash('sha256').update(buffer).digest('hex').slice(0, 8)
+        const fileName = `${row.id}-${hash}${ext}`
         const filePath = path.join(membersDir, fileName)
 
         await fs.writeFile(filePath, buffer)
