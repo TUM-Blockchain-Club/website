@@ -2,7 +2,7 @@
 
 ## Now
 
-The plan is complete and waiting for Board sign-off (task 10). Start with `README.md`, then `08-delivery.md`, which says what sign-off covers and lists 15 open decisions, each with an owner and a recommendation. No product code has changed on this branch.
+**Agents: go to "Work to claim" below.** The plan is complete and waiting for Board sign-off (task 10). Start with `README.md`, then `08-delivery.md`, which says what sign-off covers and lists 18 open decisions, each with an owner and a recommendation. No product code has changed on this branch.
 
 ## Tasks
 
@@ -22,7 +22,35 @@ Take the first unchecked task without an owner. Put your name or agent id and th
 - [x] 7. Creative direction (`06-creative-direction.md`). Claude, session 2, 2026-12-21
 - [x] 8. Page plan and content model (`07-page-plan.md`). Claude, session 2, 2026-12-21
 - [x] 9. Delivery order and open decisions (`08-delivery.md`). Claude, session 2, 2026-12-21
+- [x] 11. References, 21st.dev component map and checklist (`09-references-and-components.md`). Session 1, 2026-12-21
+- [x] 12. Dot illustration test, Midjourney prompts, photo and video rules (`10-illustrations-and-images.md`). Session 1, 2026-12-21
+- [x] 13. Merge order updated after the cleanup merge; work split for parallel agents (`08-delivery.md`). Session 1, 2026-12-21
 - [ ] 10. Plan sign-off. Owner: Board. Not an agent task: the plan is approved when the Board says so, and this line records who approved it and when.
+
+## Work to claim
+
+Do these on a new branch from `main`, never on this one. Claim a line here first, on `revamp/creative-plan`.
+
+### Can start before sign-off
+
+These fix or test something without committing to the new design.
+
+- [ ] 14. Merge `main` into `feat/recruiting` and resolve about 19 conflicts (`08`, "Before the revamp"). Ask IT & Development first: the branch has an owner. Owner:
+- [ ] 15. Globe: stop the animation loop when the page is left, and show a still frame with reduced motion (`08`, package D). Owner:
+- [ ] 16. Throwaway home page mockup that shows D16, D17 and D18 side by side, so the Board and Marketing can decide by looking. Needs the repository owner's go-ahead. Owner:
+
+### After sign-off
+
+Files, dependencies and "done when" for each package are in `08`, "Working at the same time".
+
+- [ ] A. Tokens and primitives. Owner:
+- [ ] B. Content model. Owner:
+- [ ] C. Header and footer (after 14). Owner:
+- [ ] E. Illustrations. Owner:
+- [ ] F. Projects page (after A and B). Owner:
+- [ ] G. Partners page (after A and B). Owner:
+- [ ] H. Programme pages (after A and B). Owner:
+- [ ] Phases 4 to 6 in `08`, in that order. Owner:
 
 ## Log
 
@@ -33,3 +61,4 @@ Take the first unchecked task without an owner. Put your name or agent id and th
 - 2026-12-21: task 7 done (`06-creative-direction.md`, "the logbook"). Drafted by a subagent, reviewed in session 2: every contrast ratio recomputed and each claim about the current code and the department designs checked; added the Google Fonts privacy note.
 - 2026-12-21: task 8 done (`07-page-plan.md`). Drafted by a subagent, reviewed in session 2: kept the December hero row it had dropped, fixed a wrong note about `HERO_SOCIALS`, and sourced the partner and lecture rows it had left open.
 - 2026-12-21: task 9 done (`08-delivery.md`): merge order, six phases, checks for every pull request, a content track and 15 open decisions. README now indexes all eight documents. The plan is ready for sign-off.
+- 2026-12-21: tasks 11 to 13 done in session 1. `chore/codebase-cleanup` reached `main` before `feat/recruiting`, so `08` has a new merge order. Three choices from `06` are now decisions: D16 (mono labels), D17 (dot illustrations), D18 (photo corners).

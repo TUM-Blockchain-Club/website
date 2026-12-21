@@ -2,6 +2,8 @@
 
 Drafted on 2026-12-21 in session 2 and reviewed the same day: contrast values recomputed, claims about the code checked. Planning only: nothing here is approved, and no product code changes until the plan is signed off. It builds on `01` (what to keep), `02` (what is off limits) and `03` (facts we may publish). Contrast ratios are WCAG 2 relative-luminance ratios against `#03000b` unless another background is named.
 
+**Added later, read with this file:** `09` (references, component map, checklist) and `10` (dot illustrations and image prompts). They raise three choices made here for a decision: D16 (mono labels), D17 (dot illustrations) and D18 (square photos) in `08`.
+
 ## 1. Concept: the logbook
 
 The site reads as the club's logbook: a record of work that only grows. Each piece of work is an entry with a date, a place, what it was and one piece of evidence next to it (a result, a public page, a photo). A blockchain is a public, append-only record of dated entries that anyone can check. A student blockchain club that publishes its own work the same way shows what it is without needing a slogan. The logbook raises density in the ways `02` ("Why it works") describes: claims carry evidence, past events and projects build up into an archive, and research entries name the collaborator, status and start year. The look comes from our own parts: bold Manrope, a typed monospaced metadata line, square edges, real photos taped in, stickers and the hard violet shadow. It stays hand-made: students write the logbook, so it should look kept by hand, not polished by an agency. Section 11 checks it against every off-limits item.

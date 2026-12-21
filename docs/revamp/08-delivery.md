@@ -8,15 +8,17 @@ The Board approves the direction: the site map (`05`), the logbook concept and i
 
 ## Before the revamp: land the open branches
 
-Three branches change the same files the revamp will touch. Merging them first avoids rewriting the revamp three times.
+Updated on 2026-12-21 (session 1, second part). `chore/codebase-cleanup` was merged into `main` that day (fcf9b23), before the other two branches. `main` now has Tailwind 4, pnpm and the renamed folders. That changes the work left on the other two:
 
-| Order | Branch | Why first | Owner |
-|---|---|---|---|
-| 1 | `feat/recruiting` | Rebuilds the membership pages and adds `/membership/apply`, `/membership/withdraw` and `/privacy-policy` | IT & Development |
-| 2 | `department-pages` | No common ancestor with `main`: port the routes, Sanity schema and studio by hand, not with `git merge` | IT & Development |
-| 3 | `chore/codebase-cleanup` | Tailwind 4, pnpm, folder renames and CI. Its own notes say it goes right after 1 and 2 | IT & Development |
+| Order | Branch | State | What to do | Owner |
+|---|---|---|---|---|
+| Done | `chore/codebase-cleanup` | Merged at fcf9b23 | Nothing | n/a |
+| 1 | `feat/recruiting` | 16 ahead, 24 behind. A trial merge conflicts in about 19 files: `layout.tsx`, `page.tsx`, `HomeView.tsx`, `globals.css`, `site.ts`, the membership pages, the join dialog, `memberData.ts` and the docs | Merge `main` into it and resolve by hand, then run `scripts/e2e/recruiting-apply.e2e.mjs` before merging. Do this before any revamp work on membership | IT & Development |
+| 2 | `department-pages` | No common ancestor with `main` | Port the routes, Sanity schema and studio by hand, not with `git merge`. Both sides now use Tailwind 4, which makes this easier. Leave its home page and layout behind | IT & Development |
 
-The revamp branches start from `main` after step 3. Phase 1 below can be approved now, but it edits files that steps 1 and 3 also change (`info.tsx`, `faq.tsx`, `site.ts`). Ship it right after step 1 as a copy-only change, or after step 3.
+Revamp branches can start from today's `main` for anything that does not touch the membership pages, the join dialog or the header in `layout.tsx`. Those wait for step 1. Phase 1 edits the membership copy, so ship it right after step 1.
+
+File paths in `01` to `07` that were read before the merge use the old names. The folder map is in `docs/codebase-cleanup-2026-12.md` on `main`, for example `src/components/photo_wall` is now `src/components/photo-wall`, and page-only components live in `_components/` next to their route.
 
 ## Phases
 
@@ -31,11 +33,28 @@ Each phase is one pull request, or a few small ones, and ships on its own. No ph
 | 5. Events, Membership, About | Events archive by semester; membership explained as a semester; About with departments linking to `/departments` | `feat/recruiting` merged; D6, D8, D11, D15 | Archive needs Marketing; timeline needs Board |
 | 6. Department pages | The ported department pages restyled into the shared system, without Lenis, GSAP or per-department fonts (`06`) | D1 | Department text is in Sanity already; stickers need Marketing |
 
+## Working at the same time
+
+Phases 2 and 3 can be split between agents without two of them editing the same files. Each row is one branch and one pull request. Paths are the ones on `main` after the cleanup merge.
+
+| Package | Owns these files | Waits for | Done when |
+|---|---|---|---|
+| A. Tokens and primitives | `src/app/globals.css`, `src/components/button`, new `label`, `entry`, `fact-strip`, `taped-photo`, `hairline-list`, their stories | D2, D3, D16, D18 | Every new component has a story at 390 and 1440 px, with focus and reduced-motion states |
+| B. Content model | `src/content/site.ts` and any file split from it | D4, D14 | The types in `07` exist, the 19 projects and 12 hackathon placements are entered with a `source`, and types pass |
+| C. Header and footer | `src/components/header`, `src/components/footer`, `src/app/layout.tsx` | `feat/recruiting` merged; D9, D10 | Keyboard, Escape and focus rules from `05` work at both widths |
+| D. Globe | `src/components/globe` | Nothing | Still frame with reduced motion; the animation loop stops when the page is left (today it keeps running) |
+| E. Illustrations | `public/images/illustrations`, `docs/revamp/assets` | D17 | One set, same grid, checked side by side |
+| F. Projects page | `src/app/projects` | A, B | Block list in `07` |
+| G. Partners page | `src/app/partners` | A, B | Block list in `07` |
+| H. Programme pages | `src/app/{conference,hackathon,trading-challenge,industry,web3-talents,research}`, `next.config.ts` | A, B | Block list in `07`; the old redirect is removed in the same release |
+
+Order: A, B, D and E start together. C starts once recruiting is merged. F, G and H start once A and B are merged. Only B edits `site.ts`; F, G and H ask B for a field instead of adding it. One git worktree per package, because agents that share a checkout switch each other's branch.
+
 ## Checks for every revamp pull request
 
 - **Sources.** Every number and claim on the page is in `03`, or its `site.ts` entry carries a `source` link. A reviewer opens each new source.
 - **Rules.** Nothing from the off-limits list in `02`. Nothing non-public (see `README.md`).
-- **Look.** Before and after screenshots at 1440 px and 390 px for every page touched.
+- **Look.** Before and after screenshots at 1440 px and 390 px for every page touched. The page passes the checklist in `09`.
 - **Accessibility.** Text uses the tokens in `06` (7:1 or more on the canvas; never below the WCAG AA 4.5:1); one `h1`; labels are not headings; visible focus; works with reduced motion.
 - **Privacy.** No font or script requests to third-party servers on page load: fonts go through `next/font`, and third-party embeds such as the Pulse calendar load only when the visitor asks.
 - **Build.** `pnpm build` passes with the stand-in environment from the cleanup branch's CI.
@@ -79,3 +98,6 @@ Each decision names who makes it, what it blocks and what the plan recommends.
 | D13 | Contact routes for press and for research partners | Until decided, both use the contact form (`LINKS.contactForm`) | Marketing, Research | Phase 3 |
 | D14 | Semester labels: the industry site's "Spring 2026" and "Fall 2025", or TUM's terms | TUM's terms written out ("Summer semester 2026", "Winter semester 2025/26"), as `site.ts` already does for recruiting; map the industry labels once | Marketing, Industry | Phase 3 |
 | D15 | Who can join: "all university students in Munich" or "enrolled at a university or in an apprenticeship" | One wording in `site.ts`, used on every page | Board | Phase 1 if decided early, otherwise phase 5 |
+| D16 | Section labels: set every small label in uppercase mono (`06`, section 6), or only where it carries a date, place or status | Only where it carries information. Uppercase mono labels above every heading are among the most common signs of a generated site (`09`), and avoiding that look is the point of the brief | Marketing | Phase 2 |
+| D17 | Dot illustrations as the one accent illustration per department and on empty pages (`10`) | Yes. They extend the globe, which is already ours, and tum.ai has nothing like them | Marketing | Phase 2 for the style, phase 6 for the set |
+| D18 | Photo corners: square (`06`, section 5) or rounded as today | Try both on the home page and pick by eye. This is the most visible departure from "keep the look" | Marketing | Phase 2 |

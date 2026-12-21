@@ -14,7 +14,7 @@ Every fact here is already public on one of the club's own sites, read on 2026-1
 | Past speakers include Justin Drake (Ethereum), Dr. Friederike Ernst (Gnosis), Benedikt Bünz (Espresso Systems), Paul Brody (EY), Patrick Hansen (Circle), Jordi Baylina (Zisk), Kostas Chalkias (Mysten Labs) | conference26.tum-blockchain.com |
 | Hackathon 2026: EUR 12,000+ in prizes, USD 16,000 in audit credits, four tracks (BSV Association, Cardano, API3, TUM Blockchain Club) | hackathon.tum-blockchain.com |
 | Hackathon 2026 winning projects per track, e.g. Hedgy, Kiko, CreatorPay, AfterLife | hackathon.tum-blockchain.com |
-| Industry projects run as **BlockSprint**: start of each semester, 3 or 6 months, teams of 2 to 4 students, 15 to 20 hours per week, paid ("highly competitive", depends on the project). Do not publish a pay rate | industry.tum-blockchain.com/applicants |
+| Industry projects run as **BlockSprint**: start of each semester, 3 or 6 months, teams of 2 to 4 students, 15 to 20 hours per week, paid ("highly competitive", depends on the project). The industry home page shows an hourly maximum under "Key Facts" while the applicants page gives none, so do not repeat a rate until Industry confirms it | industry.tum-blockchain.com/applicants |
 | BlockSprint for partners: the club turns a problem statement into a project, selects the team, provides a mentor with weekly calls, and runs kick-off, mid-term and final events | industry.tum-blockchain.com/partners |
 | Partner quotes from Bosch, WM Innovation Lab, Solana Beach and Deloitte | industry.tum-blockchain.com/partners |
 | Trading Challenge: online 1 to 21 March 2027, finale 3 April 2027 at TUM Audimax, two rankings (return, Sharpe ratio), virtual capital | trading.tum-blockchain.com |
