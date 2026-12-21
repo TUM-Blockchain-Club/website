@@ -30,7 +30,7 @@ Session 2 checked every claim in `01`, `02` and `03` on 2026-12-21 before buildi
 
 | Was | Now | Why |
 |---|---|---|
-| Industry projects "paid up to EUR 25 per hour" | Paid, "highly competitive", depends on the project; no rate | The industry site gives no rate. One 2024 project deck linked from it does, for that project only |
+| Industry projects paid "up to" a stated hourly rate | Paid, "highly competitive", depends on the project; no rate | The industry site gives no rate. One 2024 project deck linked from it does, for that project only |
 | Industry projects "3 months" | 3 or 6 months, called BlockSprint | industry/applicants |
 | Mobile explorer and Fast Stake Shift partner "Solana" | Solana Beach | Named on both detail pages |
 | "A detail page each" | 17 of 19; the Spring 2024 two link to partner material | industry/projects |
