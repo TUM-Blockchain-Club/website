@@ -18,7 +18,7 @@ Take the first unchecked task without an owner. Put your name or agent id and th
 
 ### Plan
 
-- [ ] 6. Site map and navigation (`05-site-map.md`). Claude, session 2, 2026-12-21
+- [x] 6. Site map and navigation (`05-site-map.md`). Claude, session 2, 2026-12-21
 - [ ] 7. Creative direction (`06-creative-direction.md`). Claude, session 2, 2026-12-21
 - [ ] 8. Page plan and content model (`07-page-plan.md`). Claude, session 2, 2026-12-21
 - [ ] 9. Delivery order and open decisions (`08-delivery.md`). Claude, session 2, 2026-12-21
@@ -29,3 +29,4 @@ Take the first unchecked task without an owner. Put your name or agent id and th
 - 2026-12-21: branch created; repo and branch audit done (`01-current-site-audit.md`).
 - 2026-12-21: tasks 2 to 4 done in session 1 (visual audit, benchmark, facts). The task list was added in session 2.
 - 2026-12-21: task 5 done. Session 1's research reviewed; 01 and 03 corrected in place; findings in `04-research-review.md`.
+- 2026-12-21: task 6 done (`05-site-map.md`). Drafted by a subagent from a shared brief, reviewed in session 2: the `/conference` redirect, `/info-event`, inbound sub-site links and the mobile menu claims were checked against the code and the live sites.
