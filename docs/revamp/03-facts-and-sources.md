@@ -24,6 +24,20 @@ Every fact here is already public on one of the club's own sites, read on 2026-1
 
 Quotes are published on our sub-sites, but ask the person before moving a quote to the main site.
 
+## Industry projects already public
+
+Listed on industry.tum-blockchain.com/projects with a detail page each. This is enough for the first version of a project index without new writing.
+
+| Semester | Projects |
+|---|---|
+| Spring 2026 (listed as current; needs a status update) | Blockchain Strategy, Prototyping and Security Foundations (Herita); Orbitport Platform Expansion (Space Computer); Web3 Loyalty Platform Enhancement |
+| Fall 2025 | Enterprise Blockchain Research; Exchange and Broker Fee Comparison; Digital Currencies Research; ENVITED-X to Etherlink (BMW & ASC-S) |
+| Spring 2025 | AI-Driven DAO Governance (StableLab); Mobile Blockchain Explorer (Solana); Crypto AI Agents Security; Automated Asset Monitoring; Blockchain Testing Infrastructure; Institutional Wallet Connectivity |
+| Fall 2024 | Decentralized Marketplace (Bosch); DeFi Market Research (WM Datenservice); Web3 Community Building (Superteam Germany); Fast Stake Shift (Solana) |
+| Spring 2024 | Digital Product Passport; Client Research (Solana Beach) |
+
+That is 19 projects over five semesters. Name a partner only where its public project page already names it.
+
 ## Needs confirmation
 
 | Item | Problem | Owner |
@@ -31,7 +45,7 @@ Quotes are published on our sub-sites, but ask the person before moving a quote 
 | Hackathon wins | The site says 20+. Other club material differs. Best fix: publish the list, then count it | Marketing |
 | Countries, events organised | Marked unverified in `site.ts` | Marketing |
 | TBC26 attendance | No official figure published. Do not reuse the 2025 number for 2026 | Legal & Finance, Marketing |
-| Industry project names, partners and outcomes | Publish only what each partner has cleared | Industry |
+| Industry project outcomes | The public list has no measured results. Ask each team for one, and clear it with the partner | Industry |
 | Research outputs and authors | Publish only submitted or accepted work the authors have cleared | Research |
 | "Biggest" and "leading" claims | No source. Replace with evidence or remove | Marketing |
 | Founding date and club timeline | Commented-out timeline in the code stops at 2024 | Board |
@@ -42,7 +56,7 @@ Quotes are published on our sub-sites, but ask the person before moving a quote 
 
 These are the pieces that would raise density most, in order:
 
-1. Six to ten industry project write-ups: problem, team size, what was built, result
+1. One measured result and one photo or screenshot for each of the 19 public industry projects
 2. The full hackathon list: event, year, project, placement, repository link
 3. Three to five research entries: question, collaborator, status, output
 4. Eight to twelve short member quotes with name, degree and what they did
