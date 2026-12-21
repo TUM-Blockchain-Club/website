@@ -2,8 +2,29 @@
 
 ## Now
 
-Research in progress (session 1, 2026-12-21). Nothing is approved yet and no product code has changed.
+Planning (session 2, 2026-12-21). Session 1's research is being reviewed against the code, the other branches and the public sites, and the plan documents (05 to 08) are being written. Nothing is approved yet and no product code has changed.
+
+## Tasks
+
+Take the first unchecked task without an owner. Put your name or agent id and the date after it, and commit that change on its own before you start.
+
+### Research
+
+- [x] 1. Repository and branch audit (`01-current-site-audit.md`). Session 1, 2026-12-21
+- [x] 2. Visual audit of the live site (`01-current-site-audit.md`). Session 1, 2026-12-21
+- [x] 3. tum.ai benchmark (`02-benchmark-tum-ai.md`). Session 1, 2026-12-21
+- [x] 4. Publishable facts with sources (`03-facts-and-sources.md`). Session 1, 2026-12-21
+- [ ] 5. Review tasks 1 to 4 against the code, the branches and the public sites; correct 01 and 03 in place (`04-research-review.md`). Claude, session 2, 2026-12-21
+
+### Plan
+
+- [ ] 6. Site map and navigation (`05-site-map.md`). Claude, session 2, 2026-12-21
+- [ ] 7. Creative direction (`06-creative-direction.md`). Claude, session 2, 2026-12-21
+- [ ] 8. Page plan and content model (`07-page-plan.md`). Claude, session 2, 2026-12-21
+- [ ] 9. Delivery order and open decisions (`08-delivery.md`). Claude, session 2, 2026-12-21
+- [ ] 10. Plan sign-off. Owner: Board. Not an agent task: the plan is approved when the Board says so, and this line records who approved it and when.
 
 ## Log
 
 - 2026-12-21: branch created; repo and branch audit done (`01-current-site-audit.md`).
+- 2026-12-21: tasks 2 to 4 done in session 1 (visual audit, benchmark, facts). The task list was added in session 2.
