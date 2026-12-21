@@ -58,7 +58,7 @@ Files, dependencies and "done when" for each package are in `08`, "Working at th
 
 Requested by the repository owner on 2026-12-21: research further, and turn the plan into versions and alternatives, so components can be picked from different versions when building. Planning only, on this branch.
 
-- [ ] 17. Peer benchmark: student blockchain clubs and strong student-initiative sites (`11-research-peers.md`). Claude, session 2, 2026-12-21
+- [x] 17. Peer benchmark: student blockchain clubs and strong student-initiative sites (`11-research-peers.md`). Claude, session 2, 2026-12-21
 - [ ] 18. Live-site baseline: mobile layout, performance, accessibility, search and link previews (`12-research-baseline.md`). Claude, session 2, 2026-12-21
 - [x] 19. Audience evidence: what each visitor asks, from public sources, and what only real people can answer (`13-research-audience.md`). Claude, session 2, 2026-12-21
 - [x] 20. Build options on today's `main`, read against the installed Next.js docs (`14-research-tech.md`). Claude, session 2, 2026-12-21
@@ -78,3 +78,4 @@ Requested by the repository owner on 2026-12-21: research further, and turn the 
 - 2026-12-21: tasks 11 to 13 done in session 1. `chore/codebase-cleanup` reached `main` before `feat/recruiting`, so `08` has a new merge order. Three choices from `06` are now decisions: D16 (mono labels), D17 (dot illustrations), D18 (photo corners).
 - 2026-12-21: task 19 done (`13-research-audience.md`). Drafted by a subagent, reviewed in session 2; the missing robots.txt and sitemap and the unindexed vercel.app copies were re-checked with curl. Added task 24 for them.
 - 2026-12-21: task 20 done (`14-research-tech.md`). Drafted by a subagent on a scratch worktree of `main` (build passes in 15 s), reviewed in session 2: the font exports, the 124 KB gzip three.js chunk, the missing `metadataBase` and all 24 cited Next.js doc paths were checked. The globe's loop keeps running after leaving the home page (task 15).
+- 2026-12-21: task 17 done (`11-research-peers.md`): 13 peer sites at 1440 and 390 px, 25 catalogue rows. Drafted by a subagent, reviewed in session 2; the Berkeley hex-string artwork that weakens D17's "nobody has this" was checked on the screenshot.
