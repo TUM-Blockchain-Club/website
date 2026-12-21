@@ -1,4 +1,1 @@
-"use client"
-
-export { Slideshow, SlideshowItem, SlideshowRoot, SlideshowContent } from './Slideshow';
-export type { SlideshowRootProps, SlideshowItemProps, SlideshowContentProps } from './Slideshow';
+export { Slideshow, type SlideshowContentProps, type SlideshowItemProps, type SlideshowRootProps } from './Slideshow'

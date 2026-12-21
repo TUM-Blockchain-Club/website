@@ -1,32 +1,24 @@
-import { Container } from "@/components/container";
-import { forwardRef } from "react";
-import { Social } from "@/components/social";
-import { Button } from "@/components/button";
-import { NewsletterSignup } from "@/components/newsletter";
-import { socialIcons } from "@/components/social/icons";
-import Link from "next/link";
-import classNames from "classnames";
-import { ADDRESS, BRAND_NAME, LINKS, SOCIAL_LINKS } from "@/content/site";
+import { Container } from '@/components/container'
+import { forwardRef } from 'react'
+import { Social, socialIcons } from '@/components/social'
+import { Button } from '@/components/button'
+import { NewsletterSignup } from '@/components/newsletter-signup'
+import Link from 'next/link'
+import { cn } from '@/lib/utils'
+import { ADDRESS, BRAND_NAME, LINKS, NEWSLETTER_ANCHOR_ID, SOCIAL_LINKS } from '@/content/site'
 
-/** id of the footer newsletter form, e.g. for "Get notified" buttons. */
-export const NEWSLETTER_ANCHOR_ID = "newsletter";
-
-export type FooterElement = React.ComponentRef<"footer">;
-export type FooterProps = React.ComponentPropsWithoutRef<"footer">;
+export type FooterElement = React.ComponentRef<'footer'>
+export type FooterProps = React.ComponentPropsWithoutRef<'footer'>
 
 export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
-  const { className, ...footerProps } = prop;
+  const { className, ...footerProps } = prop
   return (
-    <footer
-      {...footerProps}
-      className={classNames(className, "bg-accent px-4 pt-[2em]")}
-      ref={ref}
-    >
+    <footer {...footerProps} className={cn(className, 'bg-accent px-4 pt-[2em]')} ref={ref}>
       <Container className="flex min-h-[calc(480px-2em)] flex-col justify-between gap-10 py-4 lg:min-h-[calc(360px-2em)]">
         <div className="grid gap-8 lg:grid-cols-[1fr_360px] lg:items-start">
           <div className="flex flex-col gap-1">
             <span className="font-heading text-xl font-bold text-white md:text-3xl lg:text-5xl">
-              {BRAND_NAME}{" "}
+              {BRAND_NAME}{' '}
               <span title="eingetragener Verein" className="cursor-help">
                 e.V.
               </span>
@@ -69,6 +61,6 @@ export const Footer = forwardRef<FooterElement, FooterProps>((prop, ref) => {
         </div>
       </Container>
     </footer>
-  );
-});
-Footer.displayName = "Footer";
+  )
+})
+Footer.displayName = 'Footer'

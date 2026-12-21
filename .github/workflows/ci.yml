@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # The production build needs member data: build against the stand-in API
+      # in scripts/mock-supabase.mjs instead of the real database.
+      SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_ANON_KEY: local-build-placeholder
+      MOCK_SUPABASE_TLS_DIR: /tmp/mock-supabase-tls
+      NODE_EXTRA_CA_CERTS: /tmp/mock-supabase-tls/cert.pem
+      NEXT_TELEMETRY_DISABLED: 1
+      STORYBOOK_DISABLE_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.1.3
+          run_install: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build-storybook
+      - name: Start the mock Supabase API
+        run: |
+          pnpm mock:supabase > /tmp/mock-supabase.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf -H 'apikey: x' 'http://127.0.0.1:54321/rest/v1/cms_departments' > /dev/null && exit 0
+            sleep 1
+          done
+          cat /tmp/mock-supabase.log
+          exit 1
+      - run: pnpm build

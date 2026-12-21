@@ -1,24 +1,23 @@
-import type { Metadata } from "next";
-import { Container } from "@/components/container";
-import Image from "next/image";
-import { fetchMembers, fetchDepartments } from "@/service/memberData";
-import ClubStructure from "./club-structure/ClubStructure";
-import OurTeam from "./team/Team";
-import { PHOTOS } from "@/content/site";
+import type { Metadata } from 'next'
+import { Container } from '@/components/container'
+import Image from 'next/image'
+import { fetchMembers, fetchDepartments } from '@/lib/memberData'
+import { ClubStructure } from './_components/ClubStructure'
+import { Team } from './_components/Team'
+import { PHOTOS } from '@/content/site'
 
 export const metadata: Metadata = {
-  title: "About",
+  title: 'About',
   description:
-    "Advancing the student blockchain ecosystem and creating a community of academics, students and professionals supporting each other on their missions to use blockchain for good.",
-};
+    'Advancing the student blockchain ecosystem and creating a community of academics, students and professionals supporting each other on their missions to use blockchain for good.',
+}
 
 export default async function AboutPage() {
-  const departments = await fetchDepartments();
-  const members = await fetchMembers(departments);
+  const departments = await fetchDepartments()
+  const members = await fetchMembers(departments)
 
   return (
     <div>
-      {/* <TeamConstellation className="absolute left-1/2 pt-[0px] -translate-x-1/2 -translate-y-1/4 mix-blend-screen -z-0" /> */}
       <Container asChild className="pt-[200px] relative text-foreground flex flex-col">
         <section>
           <div className="flex flex-col gap-2 lg:gap-4">
@@ -45,11 +44,6 @@ export default async function AboutPage() {
           </div>
         </section>
       </Container>
-      {/* <Container asChild className="py-12 mt-12 xl:mt-24">
-        <section>
-          <Timeline />
-        </section>
-      </Container> */}
       <Container asChild className="py-12 mt-12 xl:mt-24">
         <section>
           <ClubStructure departments={departments} />
@@ -57,10 +51,9 @@ export default async function AboutPage() {
       </Container>
       <Container asChild className="py-12 mt-12 xl:mt-24">
         <section id="team" className="scroll-mt-32">
-          <OurTeam members={members} departments={departments} />
+          <Team members={members} />
         </section>
       </Container>
     </div>
-  );
+  )
 }
-

@@ -1,0 +1,30 @@
+/* Photo wall: slow, continuous drift. Plain CSS keyframes, no animation library. */
+.row {
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.track {
+  animation: drift var(--wall-duration, 120s) linear infinite;
+}
+
+.track[data-direction='reverse'] {
+  animation-direction: reverse;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+  .row {
+    overflow-x: auto;
+  }
+}

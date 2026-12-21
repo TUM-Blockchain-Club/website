@@ -1,5 +1,7 @@
 # Dependency Security Update (2026-12-08)
 
+> Superseded (December 2026): the project uses pnpm (`pnpm-lock.yaml`), not npm, and the npm overrides are gone. See `docs/codebase-cleanup-2026-12.md`.
+
 Cleared the Dependabot alerts on `package-lock.json`.
 
 - Removed `@million/lint` and `tailwind`. Nothing imported either. `tailwind` is an unrelated server framework, not Tailwind CSS (that is `tailwindcss`, which stays).

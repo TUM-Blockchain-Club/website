@@ -1,9 +1,9 @@
 import { withThemeByDataAttribute } from '@storybook/addon-themes'
 
-import '../src/app/globals.css';
-import './preview.css';
+import '../src/app/globals.css'
+import './preview.css'
 
-import type { Preview, ReactRenderer } from "@storybook/react";
+import type { Preview, ReactRenderer } from '@storybook/nextjs-vite'
 
 const preview: Preview = {
   parameters: {
@@ -16,15 +16,14 @@ const preview: Preview = {
   },
   decorators: [
     withThemeByDataAttribute<ReactRenderer>({
-        themes: {
-            Light: 'light',
-            Dark: 'dark',
-        },
-        defaultTheme: 'Dark',
-        attributeName: 'data-mode',
+      themes: {
+        Light: 'light',
+        Dark: 'dark',
+      },
+      defaultTheme: 'Dark',
+      attributeName: 'data-mode',
     }),
-],
+  ],
+}
 
-};
-
-export default preview;
+export default preview
