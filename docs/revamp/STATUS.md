@@ -61,7 +61,7 @@ Requested by the repository owner on 2026-12-21: research further, and turn the 
 - [ ] 17. Peer benchmark: student blockchain clubs and strong student-initiative sites (`11-research-peers.md`). Claude, session 2, 2026-12-21
 - [ ] 18. Live-site baseline: mobile layout, performance, accessibility, search and link previews (`12-research-baseline.md`). Claude, session 2, 2026-12-21
 - [x] 19. Audience evidence: what each visitor asks, from public sources, and what only real people can answer (`13-research-audience.md`). Claude, session 2, 2026-12-21
-- [ ] 20. Build options on today's `main`, read against the installed Next.js docs (`14-research-tech.md`). Claude, session 2, 2026-12-21
+- [x] 20. Build options on today's `main`, read against the installed Next.js docs (`14-research-tech.md`). Claude, session 2, 2026-12-21
 - [ ] 21. Component catalogue: every slot with its alternatives, each with an ID (`15-alternatives.md`). Claude, session 2, 2026-12-21
 - [ ] 22. Versions: the logbook plus two more complete concepts, written as picks per slot (`16-versions.md`). Claude, session 2, 2026-12-21
 - [ ] 23. Picks sheet for the repository owner (`17-picks.md`). Claude, session 2, 2026-12-21
@@ -77,3 +77,4 @@ Requested by the repository owner on 2026-12-21: research further, and turn the 
 - 2026-12-21: task 9 done (`08-delivery.md`): merge order, six phases, checks for every pull request, a content track and 15 open decisions. README now indexes all eight documents. The plan is ready for sign-off.
 - 2026-12-21: tasks 11 to 13 done in session 1. `chore/codebase-cleanup` reached `main` before `feat/recruiting`, so `08` has a new merge order. Three choices from `06` are now decisions: D16 (mono labels), D17 (dot illustrations), D18 (photo corners).
 - 2026-12-21: task 19 done (`13-research-audience.md`). Drafted by a subagent, reviewed in session 2; the missing robots.txt and sitemap and the unindexed vercel.app copies were re-checked with curl. Added task 24 for them.
+- 2026-12-21: task 20 done (`14-research-tech.md`). Drafted by a subagent on a scratch worktree of `main` (build passes in 15 s), reviewed in session 2: the font exports, the 124 KB gzip three.js chunk, the missing `metadataBase` and all 24 cited Next.js doc paths were checked. The globe's loop keeps running after leaving the home page (task 15).
