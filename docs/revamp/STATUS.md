@@ -36,7 +36,7 @@ Do these on a new branch from `main`, never on this one. Claim a line here first
 These fix or test something without committing to the new design.
 
 - [ ] 14. Merge `main` into `feat/recruiting` and resolve about 19 conflicts (`08`, "Before the revamp"). Ask IT & Development first: the branch has an owner. Owner:
-- [ ] 15. Globe: stop the animation loop when the page is left, and show a still frame with reduced motion (`08`, package D). Owner:
+- [ ] 15. Globe: stop the animation loop when the page is left, and show a still frame with reduced motion (`08`, package D). Owner: Claude, session 3, 2026-12-21, branch `fix/globe-animation-loop`
 - [ ] 16. Throwaway home page mockup that shows D16, D17 and D18 side by side, so the Board and Marketing can decide by looking. Needs the repository owner's go-ahead. Owner:
 
 - [ ] 24. Search hygiene (`13`, R13-10): canonical URLs and `metadataBase`, `robots.txt` and `sitemap.xml` (both 404 today), and redirect or noindex the two vercel.app copies of the main and industry sites, which outrank the real sites in search. Checked by hand on 2026-12-21. Owner:
