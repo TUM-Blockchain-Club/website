@@ -8,4 +8,5 @@ allowBuilds:
 # Security fix past what the package asks for (glob ^13 pulls a vulnerable
 # minimatch). Storybook docgen only; drop it once the plugin depends on a patched glob.
 overrides:
+  'minimatch@11': ^11.0.25
   '@joshwooding/vite-plugin-react-docgen-typescript>glob': ^14.0.9
