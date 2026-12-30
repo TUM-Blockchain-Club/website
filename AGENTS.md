@@ -13,7 +13,7 @@
 
 ## Tooling
 
-- Use `pnpm` (11.1.3, Node 22) for dependency installation and scripts. Do not add a `package-lock.json`.
+- Use `pnpm` (11.28.9, Node 22) for dependency installation and scripts. Do not add a `package-lock.json`.
 - Use a Python virtual environment for any Python work.
 - This is a Next.js and React project styled with Tailwind CSS 4; the theme lives in `@theme` in `src/app/globals.css` (there is no `tailwind.config.ts`).
 - Before committing run `pnpm format`, `pnpm lint` and `pnpm typecheck`. Storybook: `pnpm storybook`, `pnpm build-storybook`.
